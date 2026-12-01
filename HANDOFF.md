@@ -113,3 +113,4 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 
 - Bank questions can now carry their own image: add `"img":["img/file.webp","alt text"]` to the question in `data/bank.json` (`toItem` in `src/app3.js` registers it as `QIMG['bank-<id>']`).
 - `evac-01` (3rd-floor meeting, "probably the drill") → `img/evac-01-meeting.webp` (Laura's artwork, 3:2 source padded to 2:1, not cropped).
+- `evac-02` (2nd floor beside the escalators) → `img/evac-02-escalators.webp` (Laura's artwork, 16:9 source widened to 2:1 by extending the edge columns, not cropped).
