@@ -109,6 +109,7 @@ QIMG.entrance=['img/entrance.webp','Near the main entrance, a visitor lies on th
 QIMG.entrance911=['img/entrance911.webp','A colleague gives the entrance location to the 911 dispatcher while another staff member keeps the doorway clear.'];
 QIMG.callsec=['img/callsec.webp','A colleague makes a calm phone call while seated, next to five blank answer tiles.'];
 QIMG.facilitate=['img/room-workshop.webp','Four workshop participants sit at two tables, one of them using a wheelchair, looking toward the front of the room. An emergency floor plan is posted on the wall beside a closed door.'];
+QIMG.alone=['img/mobility-alone.webp','An empty office in the evening, dark outside the window, with a knee brace left on the desk chair. In the hallway, a fire alarm light flashes beside an open stairwell door.'];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
 /* helpers */

@@ -176,7 +176,7 @@ const L14=()=>[
  bridgeS(4,['Tell your manager or Floor Warden','Two helpers','Elevator lobby, then wait']),
  Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[0],{img:'mobq1'}), Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[1],{img:'mobq2'}),
  Object.assign(BQ('mobility-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
- Object.assign(MS('mobility','alone')||{},{img:''})];
+ MS('mobility','alone')];
 LBY('1-1').flow=L11; LBY('1-2').flow=L12; LBY('1-3').flow=L13; LBY('1-4').flow=L14;
 LBY('1-4').bank=[];
 
