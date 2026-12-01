@@ -146,3 +146,4 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 - `care-26` (hot desk, cracked warm universal power adaptor) → `img/care-26-adaptor.webp` (Laura's artwork, 16:9 source with plain wall-colour side bars to 2:1, not cropped; detailed style).
 - `care-27` (January, colleague slips on slush inside the suite entrance, select all) → `img/care-27-slush-slip.webp` (Laura's artwork, 16:9 source with plain wall-colour side bars to 2:1, not cropped; detailed style).
 - `hazards-01` (warm afternoon, stairwell door wedged open for airflow) → `img/hazards-01-wedged-door.webp` (Laura's artwork, 16:9 source with plain wall-colour side bars to 2:1, not cropped).
+- `hazards-02` (stacking boxes on a shelf under a sprinkler head, how much space to leave) → `img/hazards-02-sprinkler-shelf.webp` (Laura's artwork, 16:9 source with plain wall-colour side bars to 2:1, not cropped).
