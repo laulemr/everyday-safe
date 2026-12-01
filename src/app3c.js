@@ -134,7 +134,7 @@ const L21=()=>[ // Compare → Explain → Transfer
  MSN(['cords'])];
 
 const L22=()=>[ // Problem → Model → Solve
- UST('u-control'),
+ Object.assign(UST('u-control'),{simg:['img/control-cord-walkway.webp','In an open office, a colleague carrying a folder catches her foot on a power cord that runs across the walkway from the shared printer to the desks.']}),
  teachS('u-control',0,1,2),teachS('u-control',1,2,2),
  {type:'model',kicker:'Watch an expert weigh the options',title:'Three fixes for the printer cord',text:"Your team suggests three fixes. Here's how an expert sizes up each one against the hierarchy of controls.",
   steps:[{act:'Move the printer so no cord crosses the walkway.',cue:"Elimination. The hazard is gone, so no one has to remember anything. This is the strongest fix."},
