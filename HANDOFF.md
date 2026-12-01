@@ -18,7 +18,7 @@ Read this first. It replaces the long design conversation this app was built in.
 | `index.html` | The built app (identical to the published v169). Needs a web server so it can fetch `data/bank.json`. |
 | `standalone.html` | Same app with the question bank built in — opens by double-click, offline. Keep `img/` beside it. |
 | `img/` | Every image the app uses (78). Lesson images are standardized to **2:1**. |
-| `data/bank.json` | Question bank: 212 questions + branching cases; each has a `lesson` field ("1.2" etc.) and `format` (sort/order/rank/hotspot/branching/dialogue) or `type` (choice/multi). |
+| `data/bank.json` | Question bank: 211 questions + branching cases; each has a `lesson` field ("1.2" etc.) and `format` (sort/order/rank/hotspot/branching/dialogue) or `type` (choice/multi). |
 | `src/` | Editable source (see below). |
 | `build.py` | Rebuilds `index.html`, `standalone.html`, `build/app.js`, `tests/test.html`. Run `python3 build.py`. |
 | `tests/` | Playwright tests (see below). |
@@ -121,3 +121,4 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 - `evac-07` (alarm stopped, fire trucks leaving, 3:00 meeting) → `img/evac-07-allclear.webp` (Laura's artwork, already 2:1, resized only). Note: the muster point sign is drawn on the pavement right beside the building door in a park-like setting; ESQ's muster point is the upper LRT platform.
 - `evac-08` (alarm at your desk, what to do before the stairs, select all) → `img/evac-08-desk.webp` (Laura's artwork, already 2:1, resized only). Note: one correct option is "close your drawers and file cabinets", and the drawers are drawn closed already; no phone or call is shown.
 - `evac-f01` (alarm while on a call at your desk, put the evacuation in order) → `img/evac-f01-desk-call.webp` (Laura's artwork, already 2:1, resized only). Applies to the bank version of the question; the Lesson 1.1 "Finish Priya's route" step keeps its own image.
+- Removed bank question `plan-05` ("Tap the TWO stairwells you'd use") at Laura's request. The team challenge "Navigate ESQ" used it as round 1; that round now uses `plan-09` (unfamiliar floor) so the challenge keeps three rounds.

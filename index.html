@@ -1853,7 +1853,7 @@ const UFULL={1:'Morning',2:'At your desk',3:'When something happens',4:'With you
 /* m: an existing ESQ lesson (cards + curated practice); cards: [learnKey, index]; bank: extra bank items; n: how many more bank items to draw */
 const LESSONS=[
  {id:'1-1',u:1,title:'Out by the stairs',goal:'Get from your desk to the muster point.',icon:'stairs',m:'evac',mis:'stairs'},
- {id:'1-2',u:1,title:'Read your floor plan',goal:'Find your stairwells, rescue spot and AED.',icon:'path',m:'plan',bank:['plan-05','plan-09'],mis:'stairs'},
+ {id:'1-2',u:1,title:'Read your floor plan',goal:'Find your stairwells, rescue spot and AED.',icon:'path',m:'plan',bank:['plan-09'],mis:'stairs'},
  {id:'1-3',u:1,title:'Spot a fire',goal:'Act in the right order if you find a fire.',icon:'flame',m:'fire'},
  {id:'1-4',u:1,title:'Help a teammate out',goal:"Support a colleague who can't use the stairs.",icon:'help',m:'mobility',bank:['mobility-f01']},
  {id:'2-1',u:2,title:'Spot the hazards',goal:'Find and fix, or report, hazards in a room.',icon:'flip',m:'room',mis:'cords'},
@@ -3076,7 +3076,7 @@ function drawMe(){const el=$('#meBody'); const L_=level();
 
 /* ===== part 5: team challenge, sync, leads, onboarding, boot ===== */
 const TEAM=[
- {q:'Q1',t:'Navigate ESQ',why:'Floor plans, routes and who needs help on the stairs.',items:['plan-05','evac-f01','mobility-f01'],act:'Walk to your second-nearest stairwell together after this meeting.'},
+ {q:'Q1',t:'Navigate ESQ',why:'Floor plans, routes and who needs help on the stairs.',items:['plan-09','evac-f01','mobility-f01'],act:'Walk to your second-nearest stairwell together after this meeting.'},
  {q:'Q2',t:'Hazard Detectives',why:'Find hazards, choose the strongest fix, and decide what to report.',items:['hazards-f01','hazmgmt-13','incidents-f01'],act:'Each of us checks one cord, power bar or blocked exit near our desks this week.'},
  {q:'Q3',t:'The Decision Room',why:'Who to call, and the words that keep speaking up safe.',items:['mix-f01','psych-23','care-23'],act:"Save ESQ Security's number, and thank one person this week for raising a concern."},
  {q:'Q4',t:'A Day at ESQ',why:'One evening that connects getting out, helping each other and heading home.',items:['case-late','final-f01'],act:"If you'll work late this season, check in with Security and plan your way home."}];
