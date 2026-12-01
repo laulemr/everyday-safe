@@ -165,7 +165,7 @@ R.teach=(it,el)=>{const pts=typeof it.c.p==='function'?it.c.p():it.c.p, ttl=type
   el.innerHTML=`<p class="tag">${ic('book',16,3)} Learn · ${it.n} of ${it.of}</p><h2 class="qh">${ttl}</h2>${vis}
    <ul class="tpts">${pts.map(x=>`<li><span class="dot">${ic('check',14,3.2)}</span><span>${x}</span></li>`).join('')}</ul>
    ${xs&&xs.length?`<details class="more"><summary>More detail</summary><ul>${xs.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}`;};
-R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>
+R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>${it.simg?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${it.simg[0]}" alt="${esc(it.simg[1])}"></figure>`:''}
   <ol class="wsteps">${it.steps.map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join('')}<li><b>Your turn.</b> Choose the next step on the next screen.</li></ol>`;};
 R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic('check',16,3)} Learn · done</p><h2 class="qh">Your turn: ${it.nq} practice item${it.nq>1?'s':''}</h2><p class="muted">Keep in mind:</p><ul class="chips">${it.titles.map(t=>`<li>${t}</li>`).join('')}</ul>`;};
 R.story=(it,el)=>{const m=PL.l&&PL.l.m;

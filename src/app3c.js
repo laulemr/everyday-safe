@@ -142,7 +142,7 @@ const L22=()=>[ // Problem → Model → Solve
    {act:'Put up a bright "Watch your step" sign.',cue:"Administrative. It relies on people noticing and remembering. Two people have already tripped, so a sign alone isn't enough."},
    {act:'Pick the highest one you can, then reassess.',cue:"Walk the route again with the fix in place. Is the walkway clear now? Then the risk is acceptable."}]},
  BQ('hazmgmt-13'),
- ...workedSteps('u-control'),
+ ...workedSteps('u-control').map((s,i)=>i===0?Object.assign(s,{simg:['img/control-box-hallway.webp','In a narrow hallway leading to the kitchen, a colleague carrying a hot drink steps around a box of printer paper left on the floor.']}):s),
  {type:'story',time:'New case',title:'The top shelf',text:"A box slid off the top shelf of a tall storage cabinet and landed where a colleague had been standing a second earlier. Nobody was hurt. Your turn to be the expert."},
  BQ('hazmgmt-f01'),BQ('hazmgmt-07'),BQ('hazmgmt-10')];
 
