@@ -128,7 +128,7 @@ const L21=()=>[ // Compare → Explain → Transfer
  teachS('room',1,1,2),teachS('room',2,2,2),
  MI('room',1),
  MI('room',2),MI('room',3),MI('room',4),MI('room',5),MI('room',6),
- {type:'story',time:'New place',title:'Your morning walk',text:"Same habits, different spot. You walk past the stairwell on your floor on the way to your desk."},
+ {type:'story',noimg:1,time:'New place',title:'Your morning walk',text:"Same habits, different spot. You walk past the stairwell on your floor on the way to your desk."},
  BQ('hazards-f02'),BQ('hazards-07'),
  MSN(['cords'])];
 
