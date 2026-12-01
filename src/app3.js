@@ -34,6 +34,7 @@ const weekTheme=()=>BANK&&BANK.weeks.length?BANK.weeks[WEEK()%BANK.weeks.length]
 const epiOf=()=>EPIS[WEEK()%EPIS.length];
 
 function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
+  if(Array.isArray(q.img)&&q.img[0]){QIMG['bank-'+q.id]=q.img; b.img='bank-'+q.id;} // optional question image from bank.json: "img":["img/file.webp","alt text"]
   const f=q.format;
   if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
   const d=q[f];

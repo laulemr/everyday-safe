@@ -108,3 +108,8 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 - "What does Security do" image shows the caller, not Security.
 - Build-your-call image has a column of empty boxes that look like answer tiles.
 - 2.1 story image shows a propped-open door (may pre-reveal a hazard).
+
+## Session 2026-12-01 changes
+
+- Bank questions can now carry their own image: add `"img":["img/file.webp","alt text"]` to the question in `data/bank.json` (`toItem` in `src/app3.js` registers it as `QIMG['bank-<id>']`).
+- `evac-01` (3rd-floor meeting, "probably the drill") → `img/evac-01-meeting.webp` (Laura's artwork, 3:2 source padded to 2:1, not cropped).
