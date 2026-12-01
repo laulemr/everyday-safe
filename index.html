@@ -1969,9 +1969,9 @@ function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
   if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),fb:escR(c.fb||'')}))});
   if(f==='order') return Object.assign(b,{type:'order',items:d.steps.map(escR),extra:d.distractor?[escR(d.distractor)]:[],fb:escR(d.fb||'')});
   if(f==='rank') return Object.assign(b,{type:'rank',items:d.items.map(i=>({t:escR(i.t),reason:escR(i.reason||'')}))});
-  if(f==='hotspot'){const img=/^plan-/.test(q.id)?['plan',q.id==='plan-08'?'3':(S.floor||'2')]:q.id==='alerts-f01'?['qv','redx']:null;
+  if(f==='hotspot'){const img=q.id==='plan-09'?['plan',(S.floor||'2')]:q.id==='alerts-f01'?['qv','redx']:null;
     const opts=shuffle(d.list_alternative).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')}));
-    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',hot:1,img2:img,opts,fb:escR(d.miss_fb||'')});}
+    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',img2:img,opts,fb:escR(d.miss_fb||'')});}
   if(f==='branching') return Object.assign(b,{type:'branch',title:escR(q.title||''),setup:escR(d.setup||''),nodes:d.nodes.map(n=>({id:n.id,prompt:escR(n.prompt),choices:shuffle(n.choices).map(c=>({t:escR(c.t),consequence:escR(c.consequence||''),next:c.next,good:!!c.good}))})),resolution:escR(d.resolution||'')});
   return null;}
 
