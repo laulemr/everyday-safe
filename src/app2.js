@@ -73,7 +73,7 @@ const BADGES=[
  {id:'ret25',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
  {id:'field',n:'Out in the building',d:'Complete a field mission',i:'pin'},
  {id:'field5',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
-const LEVELS=[['Newcomer','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
+const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
 function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return BADGES.find(b=>b.id===id);}
 
