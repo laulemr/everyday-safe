@@ -127,3 +127,4 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 - `fire-02` (copy room door closed on a small fire, pull station by the stairwell, "let's call Security") → `img/fire-02-pullstation.webp` (Laura's artwork, already 2:1, resized only).
 - `fire-03` (in the ESQ parkade when the alarm sounds, car beside you) → `img/fire-03-parkade.webp` (Laura's artwork, already 2:1, resized only). Note: the alarm box is drawn with yellow flash marks; other new images use red.
 - `fire-04` (wastebasket fire, extinguisher on the wall, never trained) → `img/fire-04-wastebasket.webp` (Laura's artwork, already 2:1, resized only).
+- Lesson 2.1 choice step "You can't untie the banner from the sprinklers…" (module `room`, not a bank question) → `img/room-banner-heater.webp` via `QIMG.bannerheater`, attached in `src/app3c.js` right after the `QIMG.callsec` line (Laura's artwork, already 2:1, resized only).
