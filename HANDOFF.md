@@ -160,3 +160,4 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 - `hazmgmt-10` (frayed cord on the team's shared kettle) → `img/hazmgmt-10-kettle-cord.webp` (Laura's artwork, slightly wider than 2:1, thin strips added top and bottom, not cropped).
 - `hazmgmt-07` (you've put controls in place, what should happen next) → `img/hazmgmt-07-controls-in-place.webp` (Laura's artwork, the tidy desk scene without a person; slightly wider than 2:1, thin strips added top and bottom, not cropped).
 - First level renamed from "Newcomer" to "Beginner" (`LEVELS` in `src/app2.js`), from Laura's review comment on the Home screen.
+- `hazmgmt-01` (cord across the walkway to the printer, hazard identified, what's the next step) → `img/hazmgmt-01-cord-identified.webp` (Laura's artwork, slightly wider than 2:1, thin strips added top and bottom, not cropped).
