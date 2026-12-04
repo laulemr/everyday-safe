@@ -34,6 +34,7 @@ const weekTheme=()=>BANK&&BANK.weeks.length?BANK.weeks[WEEK()%BANK.weeks.length]
 const epiOf=()=>EPIS[WEEK()%EPIS.length];
 
 function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
+  if(Array.isArray(q.img)&&q.img[0]){QIMG['bank-'+q.id]=q.img; b.img='bank-'+q.id;} // optional question image from bank.json: "img":["img/file.webp","alt text"]
   const f=q.format;
   if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
   const d=q[f];
@@ -41,9 +42,9 @@ function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
   if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),fb:escR(c.fb||'')}))});
   if(f==='order') return Object.assign(b,{type:'order',items:d.steps.map(escR),extra:d.distractor?[escR(d.distractor)]:[],fb:escR(d.fb||'')});
   if(f==='rank') return Object.assign(b,{type:'rank',items:d.items.map(i=>({t:escR(i.t),reason:escR(i.reason||'')}))});
-  if(f==='hotspot'){const img=/^plan-/.test(q.id)?['plan',q.id==='plan-08'?'3':(S.floor||'2')]:q.id==='alerts-f01'?['qv','redx']:null;
+  if(f==='hotspot'){const img=q.id==='plan-09'?['plan',(S.floor||'2')]:q.id==='alerts-f01'?['qv','redx']:null;
     const opts=shuffle(d.list_alternative).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')}));
-    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',hot:1,img2:img,opts,fb:escR(d.miss_fb||'')});}
+    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',img2:img,opts,fb:escR(d.miss_fb||'')});}
   if(f==='branching') return Object.assign(b,{type:'branch',title:escR(q.title||''),setup:escR(d.setup||''),nodes:d.nodes.map(n=>({id:n.id,prompt:escR(n.prompt),choices:shuffle(n.choices).map(c=>({t:escR(c.t),consequence:escR(c.consequence||''),next:c.next,good:!!c.good}))})),resolution:escR(d.resolution||'')});
   return null;}
 
@@ -164,11 +165,11 @@ R.teach=(it,el)=>{const pts=typeof it.c.p==='function'?it.c.p():it.c.p, ttl=type
   el.innerHTML=`<p class="tag">${ic('book',16,3)} Learn · ${it.n} of ${it.of}</p><h2 class="qh">${ttl}</h2>${vis}
    <ul class="tpts">${pts.map(x=>`<li><span class="dot">${ic('check',14,3.2)}</span><span>${x}</span></li>`).join('')}</ul>
    ${xs&&xs.length?`<details class="more"><summary>More detail</summary><ul>${xs.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}`;};
-R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>
+R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>${it.simg?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${it.simg[0]}" alt="${esc(it.simg[1])}"></figure>`:''}
   <ol class="wsteps">${it.steps.map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join('')}<li><b>Your turn.</b> Choose the next step on the next screen.</li></ol>`;};
 R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic('check',16,3)} Learn · done</p><h2 class="qh">Your turn: ${it.nq} practice item${it.nq>1?'s':''}</h2><p class="muted">Keep in mind:</p><ul class="chips">${it.titles.map(t=>`<li>${t}</li>`).join('')}</ul>`;};
 R.story=(it,el)=>{const m=PL.l&&PL.l.m;
-  el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>${(()=>{const S_=it.simg||(m&&STORYIMG[m]); return S_?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${S_[0]}" alt="${esc(S_[1])}"></figure>`:'';})()}`;};
+  el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>${(()=>{const S_=it.noimg?null:(it.simg||(m&&STORYIMG[m])); return S_?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${S_[0]}" alt="${esc(S_[1])}"></figure>`:'';})()}`;};
 function optBtn(o,k){const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.key=k+1; b.setAttribute('aria-pressed','false'); b.innerHTML=`<span class="key" aria-hidden="true">${'ABCDEFGH'[k]}</span><span class="ot">${o.t}${o.sub?`<span class="sub">${o.sub}</span>`:''}</span>`; return b;}
 R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.className='opts'+(it.type==='dialogue'?' say':''); box.setAttribute('role','group'); box.setAttribute('aria-label','Options'); let sel=null;
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});

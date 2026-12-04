@@ -1,6 +1,6 @@
 /* ===== part 5: team challenge, sync, leads, onboarding, boot ===== */
 const TEAM=[
- {q:'Q1',t:'Navigate ESQ',why:'Floor plans, routes and who needs help on the stairs.',items:['plan-05','evac-f01','mobility-f01'],act:'Walk to your second-nearest stairwell together after this meeting.'},
+ {q:'Q1',t:'Navigate ESQ',why:'Floor plans, routes and who needs help on the stairs.',items:['plan-09','evac-f01','mobility-f01'],act:'Walk to your second-nearest stairwell together after this meeting.'},
  {q:'Q2',t:'Hazard Detectives',why:'Find hazards, choose the strongest fix, and decide what to report.',items:['hazards-f01','hazmgmt-13','incidents-f01'],act:'Each of us checks one cord, power bar or blocked exit near our desks this week.'},
  {q:'Q3',t:'The Decision Room',why:'Who to call, and the words that keep speaking up safe.',items:['mix-f01','psych-23','care-23'],act:"Save ESQ Security's number, and thank one person this week for raising a concern."},
  {q:'Q4',t:'A Day at ESQ',why:'One evening that connects getting out, helping each other and heading home.',items:['case-late','final-f01'],act:"If you'll work late this season, check in with Security and plan your way home."}];

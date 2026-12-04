@@ -16,7 +16,7 @@ const UFULL={1:'Morning',2:'At your desk',3:'When something happens',4:'With you
 /* m: an existing ESQ lesson (cards + curated practice); cards: [learnKey, index]; bank: extra bank items; n: how many more bank items to draw */
 const LESSONS=[
  {id:'1-1',u:1,title:'Out by the stairs',goal:'Get from your desk to the muster point.',icon:'stairs',m:'evac',mis:'stairs'},
- {id:'1-2',u:1,title:'Read your floor plan',goal:'Find your stairwells, rescue spot and AED.',icon:'path',m:'plan',bank:['plan-05','plan-09'],mis:'stairs'},
+ {id:'1-2',u:1,title:'Read your floor plan',goal:'Find your stairwells, rescue spot and AED.',icon:'path',m:'plan',bank:['plan-09'],mis:'stairs'},
  {id:'1-3',u:1,title:'Spot a fire',goal:'Act in the right order if you find a fire.',icon:'flame',m:'fire'},
  {id:'1-4',u:1,title:'Help a teammate out',goal:"Support a colleague who can't use the stairs.",icon:'help',m:'mobility',bank:['mobility-f01']},
  {id:'2-1',u:2,title:'Spot the hazards',goal:'Find and fix, or report, hazards in a room.',icon:'flip',m:'room',mis:'cords'},
@@ -73,7 +73,7 @@ const BADGES=[
  {id:'ret25',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
  {id:'field',n:'Out in the building',d:'Complete a field mission',i:'pin'},
  {id:'field5',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
-const LEVELS=[['Newcomer','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
+const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
 function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return BADGES.find(b=>b.id===id);}
 
