@@ -2554,6 +2554,7 @@ LIMG['u-care-0']=["img/care-three-circles.webp","Three overlapping circles label
 QIMG.boxstairs=["img/care-boxes-stairs.webp","A colleague walks down a staircase carrying a stack of four boxes that reaches above her eyes. She is not holding the handrail."];
 QIMG.pubtable=["img/care-pub-table.webp","An empty pub with a round table and four empty chairs. Behind it, a bar with stools, beer taps and shelves of bottles and glasses."];
 QIMG.swayshelf=["img/rights-f01-swaying-shelf.webp","A tall storage shelving unit loaded with boxes leans to one side. Motion marks at the top show it swaying."];
+QIMG.notnow=["img/psych-not-now.webp","A speech bubble that reads Not now, with a small clock beside it."];
 QIMG.loud=["img/coffee-startled-by-noise.webp","In an office, two colleagues react to a sudden noise. One looks up sharply from a laptop, and the other has stood up from her desk and turns toward the sound with a hand at her chest."];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
@@ -2772,7 +2773,7 @@ const L45=()=>[ // Observe → Interpret → Respond, with repair
  BQ('psych-15'),
  Object.assign(BQ('psych-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
  BQ('psych-23'),
- CH({type:'dialogue',tag:'Repair it',q:'In a rushed meeting, a teammate started to raise a concern and you said, "Not now." Afterwards, you realize how it landed. What do you say?',
+ CH({type:'dialogue',tag:'Repair it',img:'notnow',q:'In a rushed meeting, a teammate started to raise a concern and you said, "Not now." Afterwards, you realize how it landed. What do you say?',
   opts:[{t:'"Earlier I cut you off, and that wasn\'t fair. Can you tell me what you noticed?"',ok:1,fb:'Owning it and asking again repairs the moment. Thanking people and acting keeps speaking up safe.',c:'She explains, you fix the issue before Friday, and next week she raises another one.'},
    {t:"Leave it. She'll bring it up again if it matters.",ok:0,fb:'After being cut off, most people don\'t try again.',c:"She doesn't. The issue comes back later as a bigger problem."},
    {t:'"You know how busy those meetings are. Just email me next time."',ok:0,fb:"It sounds practical, but it signals that raising things openly isn't welcome.",c:'She stops raising things in meetings, and the team loses what she notices.'}]}),
