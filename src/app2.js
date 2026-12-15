@@ -79,8 +79,8 @@ function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return 
 
 /* weekly episodes: a recurring cast, an ordinary ESQ moment, aligned with the bank's weekly themes */
 const EPIS=[
- {who:'Priya',time:'Monday · 8:52 AM',where:'2nd floor',text:"Priya is back from vacation and finds the stairwell she always uses taped off for painting. She stops at your desk: “So… which way would we go now?”"},
- {who:'Malik',time:'Thursday · 5:45 PM',where:'3rd floor',text:"It's already dark out. Malik is staying late to finish a report and asks if anyone else will be around after six."},
+ {who:'a colleague',time:'Monday · 8:52 AM',where:'2nd floor',text:"A colleague is back from vacation and finds the stairwell she always uses taped off for painting. She stops at your desk: “So… which way would we go now?”"},
+ {who:'a colleague',time:'Thursday · 5:45 PM',where:'3rd floor',text:"It's already dark out. A colleague is staying late to finish a report and asks if anyone else will be around after six."},
  {who:'Leila',time:'Tuesday · 7:55 AM',where:'Main floor',text:"Leila comes in through the 103 Street doors, stamping slush off her boots. The forecast says the storm gets worse by noon."},
  {who:'Jae',time:'Wednesday · 10:10 AM',where:'Copy room',text:"Jae is setting up for a workshop. The copy room is crowded with boxes, and someone has borrowed a space heater for the morning."},
  {who:'Raj',time:'Monday · 9:20 AM',where:'Team table',text:"A new light fixture hangs low over the team table. Raj stands up fast, just misses it, and laughs: “Nobody got hurt, right?”"},
