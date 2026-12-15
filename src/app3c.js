@@ -127,6 +127,7 @@ QIMG.boxfell=["img/report-box-fell.webp","A storage room with shelves full of bo
 QIMG.chairfell=["img/report-broken-chair.webp","In an office, a colleague sits on the floor laughing beside an office chair. One of the chair's wheels has snapped off and lies on the floor."];
 QIMG.cutarm=["img/incidents-f02-cut-arm.webp","In a workshop, a colleague sits on the floor beside a toppled stack of boxes, holding her forearm, which has a small cut."];
 LIMG['u-care-0']=["img/care-three-circles.webp","Three overlapping circles labelled Physical, Psychological and Cultural. The word You sits in the centre, where all three overlap."];
+QIMG.boxstairs=["img/care-boxes-stairs.webp","A colleague walks down a staircase carrying a stack of four boxes that reaches above her eyes. She is not holding the handrail."];
 QIMG.loud=["img/coffee-startled-by-noise.webp","In an office, two colleagues react to a sudden noise. One looks up sharply from a laptop, and the other has stood up from her desk and turns toward the sound with a hand at her chest."];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
@@ -284,7 +285,7 @@ const L41=()=>[ // behaviour modelling
   a:{k:'Bystander',bad:1,h:'"Someone else will say something"',pts:['Notices the hazard and says nothing','Waits for HSE or a manager','The next person gets hurt']},
   b:{k:'Safety Champion',h:'"Hold on, let me help"',pts:['Stops unsafe work right away','Alerts the person kindly','Fixes it, or reports it']},
   cue:"You don't need a title to be a Safety Champion. The difference is acting in the moment."},
- ...workedSteps('u-care'),
+ ...workedSteps('u-care').map((s,i)=>i===1?Object.assign(s,{img:'boxstairs'}):s),
  BQ('care-06'),BQ('care-01'),BQ('care-30')];
 
 const L42=()=>[ // Observe → Interpret → Respond
