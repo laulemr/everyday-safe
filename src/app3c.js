@@ -129,6 +129,7 @@ QIMG.cutarm=["img/incidents-f02-cut-arm.webp","In a workshop, a colleague sits o
 LIMG['u-care-0']=["img/care-three-circles.webp","Three overlapping circles labelled Physical, Psychological and Cultural. The word You sits in the centre, where all three overlap."];
 QIMG.boxstairs=["img/care-boxes-stairs.webp","A colleague walks down a staircase carrying a stack of four boxes that reaches above her eyes. She is not holding the handrail."];
 QIMG.pubtable=["img/care-pub-table.webp","An empty pub with a round table and four empty chairs. Behind it, a bar with stools, beer taps and shelves of bottles and glasses."];
+QIMG.swayshelf=["img/rights-f01-swaying-shelf.webp","A tall storage shelving unit loaded with boxes leans to one side. Motion marks at the top show it swaying."];
 QIMG.loud=["img/coffee-startled-by-noise.webp","In an office, two colleagues react to a sudden noise. One looks up sharply from a laptop, and the other has stood up from her desk and turns toward the sound with a hand at her chest."];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
@@ -328,7 +329,7 @@ const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const 
   a:{k:'Raise it and fix it together',h:'An unfamiliar task, no dolly',pts:['Not a serious, immediate threat yet','Ask for the right equipment and a competent worker','Work with your supervisor to make it safe']},
   b:{k:'Refuse',h:'A shelf that sways under you',pts:['A fall could seriously hurt you, right now',"You tried to make it safe with Malik and couldn't",'Confirm the refusal, then call 780-492-5555']},
   cue:"Refusal is for work you reasonably believe is a serious and immediate threat, after you've tried to make it safe with your supervisor."},
- QF('rights-f01',[0,1]),
+ QF('rights-f01',[0,1],{img:'swayshelf'}),
  BQ('rights-05'),BQ('rights-06'),BQ('rights-07'),BQ('rights-08')];};
 
 const L45=()=>[ // Observe → Interpret → Respond, with repair
