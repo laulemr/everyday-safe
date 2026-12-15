@@ -167,3 +167,4 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 ## Session 2026-12-15 changes
 
 - `mobility-03` (how many helpers for each person who needs help on the stairs) → `img/mobility-03-stairs.webp` (Laura's artwork, already 2:1, resized only). Note: the stairs are empty; no person or helpers are shown, and the background is pinker than the cream of the other images.
+- `mobility-f01` (branching story: work through the alarm with Priya) → `img/mobility-f01-hallway-alarm.webp` (Laura's artwork, 2.5:1 source padded top and bottom with ceiling and floor colour to 2:1, not cropped). Notes: Priya is not shown; the background is the pinker peach, not the cream of the earlier images.
