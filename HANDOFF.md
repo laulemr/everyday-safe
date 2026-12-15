@@ -163,3 +163,7 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 - `hazmgmt-01` (cord across the walkway to the printer, hazard identified, what's the next step) → `img/hazmgmt-01-cord-identified.webp` (Laura's artwork, slightly wider than 2:1, thin strips added top and bottom, not cropped).
 - `hazmgmt-02` (hazard very likely to hurt someone and the harm serious, what is the risk level) → `img/hazmgmt-02-wet-floor-stairs.webp` (Laura's artwork, slightly wider than 2:1, thin strips added top and bottom, not cropped). The question names no specific hazard; the picture supplies one (a wet floor at the foot of stairs).
 - `hazmgmt-04` (low new light fixture, team posts a "Watch your head" sign, what type of control) → `img/hazmgmt-04-watch-your-head.webp` (Laura's artwork, already 2:1, resized only).
+
+## Session 2026-12-15 changes
+
+- `mobility-03` (how many helpers for each person who needs help on the stairs) → `img/mobility-03-stairs.webp` (Laura's artwork, already 2:1, resized only). Note: the stairs are empty; no person or helpers are shown, and the background is pinker than the cream of the other images.
