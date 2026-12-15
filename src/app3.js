@@ -151,7 +151,7 @@ const markL=(t,c)=>`<br><span class="mark-l ${c}">${t}</span>`;
 const R={};
 const uc=n=>`var(${(UNITS[n-1]||{c:'--uf'}).c})`;
 R.intro=(it,el)=>{const l=PL.l, u=UNITS[l.u-1];
-  const img=l.m&&INTROIMG[l.m]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${INTROIMG[l.m][0]}" alt="${esc(INTROIMG[l.m][1])}"></figure>`:'';
+  const img=''; // lesson intro pictures removed at Laura's request (Dec 2026); INTROIMG data is kept
   el.style.setProperty('--uc',uc(l.u));
   el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
    <h2 class="qh">${l.title}</h2>

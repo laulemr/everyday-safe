@@ -2078,7 +2078,7 @@ const markL=(t,c)=>`<br><span class="mark-l ${c}">${t}</span>`;
 const R={};
 const uc=n=>`var(${(UNITS[n-1]||{c:'--uf'}).c})`;
 R.intro=(it,el)=>{const l=PL.l, u=UNITS[l.u-1];
-  const img=l.m&&INTROIMG[l.m]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${INTROIMG[l.m][0]}" alt="${esc(INTROIMG[l.m][1])}"></figure>`:'';
+  const img=''; // lesson intro pictures removed at Laura's request (Dec 2026); INTROIMG data is kept
   el.style.setProperty('--uc',uc(l.u));
   el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
    <h2 class="qh">${l.title}</h2>
@@ -2323,12 +2323,12 @@ const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","Hold the
 const FIRE=["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"];
 const L11=()=>[
  {type:'model',kicker:'Demonstrate',title:'Priya gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Priya is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
-  steps:[{img:'grab',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
-   {img:'evac',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
-   {img:'pushbar',act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
-   {img:'levels',act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
-   {img:'outside',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
-   {img:'quiet',act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
+  steps:[{act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
+   {act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
+   {act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
+   {act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
+   {act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
+   {act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Priya's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Stairs only, main floor exit, upper LRT platform, then wait for the All Clear."},
  bridgeS(5,['Stairs, not elevators','Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
