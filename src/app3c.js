@@ -322,12 +322,12 @@ const L43=()=>[ // case comparison
 
 const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const cues=["Most unsafe tasks get fixed here. Refusing is a last resort.","Say it clearly, so you both know the refusal process has started.","HSE helps you and your supervisor through it.","Refusing in good faith is protected.","You know what changed before the work goes ahead.","You can still escalate if the danger remains."];
  return [
- {type:'model',kicker:'Demonstrate',title:'The swaying shelf: refusing, step by step',text:"Malik asks you to climb a storage shelving unit that sways when you touch it. A fall could seriously hurt you. Here's the approved process.",
+ {type:'model',kicker:'Demonstrate',title:'The swaying shelf: refusing, step by step',text:"A coworker asks you to climb a storage shelving unit that sways when you touch it. A fall could seriously hurt you. Here's the approved process.",
   steps:S4.map((t,k)=>({act:escR(t),cue:cues[k]||''})),note:"Never do work you believe is a serious and immediate threat, not even \"just quickly\" while someone holds it steady."},
  teachS('u-rights',3,1,1),
  {type:'compare',title:'Raise it, or refuse it?',
   a:{k:'Raise it and fix it together',h:'An unfamiliar task, no dolly',pts:['Not a serious, immediate threat yet','Ask for the right equipment and a competent worker','Work with your supervisor to make it safe']},
-  b:{k:'Refuse',h:'A shelf that sways under you',pts:['A fall could seriously hurt you, right now',"You tried to make it safe with Malik and couldn't",'Confirm the refusal, then call 780-492-5555']},
+  b:{k:'Refuse',h:'A shelf that sways under you',pts:['A fall could seriously hurt you, right now',"You tried to make it safe with your supervisor and couldn't",'Confirm the refusal, then call 780-492-5555']},
   cue:"Refusal is for work you reasonably believe is a serious and immediate threat, after you've tried to make it safe with your supervisor."},
  QF('rights-f01',[0,1],{img:'swayshelf'}),
  BQ('rights-05'),BQ('rights-06'),BQ('rights-07'),BQ('rights-08')];};
