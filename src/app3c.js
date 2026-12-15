@@ -114,6 +114,7 @@ QIMG.boxhall=['img/control-box-hallway.webp','In a narrow hallway leading to the
 QIMG.lightsout=["img/notfire-lights-out.webp","A workshop room in dim light with the ceiling lights off. An emergency light on the wall glows over empty tables and chairs."];
 QIMG.storm=["img/notfire-storm-window.webp","A large window with a long crack branching across the glass. Outside, trees bend in the wind and leaves blow past."];
 QIMG.shelter=["img/notfire-shelter-in-place.webp","Two panels side by side. On the left, a person stands calmly in a room with the door and window closed. On the right, a container lies tipped over in a hallway, spilling a pool of bright liquid that gives off fumes."];
+QIMG.flood=["img/notfire-kitchenette-leak.webp","A kitchenette with a sink set in a long counter. Water runs out from under the sink cabinet and spreads in a wide pool across the floor."];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
 /* helpers */
