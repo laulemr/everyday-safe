@@ -125,6 +125,7 @@ QIMG.redx=["img/alerts-red-x.webp","A computer monitor. In the bottom-right corn
 QIMG.over=["img/alerts-over-phone.webp","A smartphone with a large question mark on its screen."];
 QIMG.boxfell=["img/report-box-fell.webp","A storage room with shelves full of boxes. One taped box sits on the floor in front of the shelves."];
 QIMG.chairfell=["img/report-broken-chair.webp","In an office, a colleague sits on the floor laughing beside an office chair. One of the chair's wheels has snapped off and lies on the floor."];
+QIMG.cutarm=["img/incidents-f02-cut-arm.webp","In a workshop, a colleague sits on the floor beside a toppled stack of boxes, holding her forearm, which has a small cut."];
 QIMG.loud=["img/coffee-startled-by-noise.webp","In an office, two colleagues react to a sudden noise. One looks up sharply from a laptop, and the other has stood up from her desk and turns toward the sound with a hand at her chest."];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
@@ -262,7 +263,7 @@ const L36=()=>{const S6=QB['incidents-f02']?QB['incidents-f02'].order.steps:[]; 
  {type:'model',kicker:'Demonstrate',title:'A cut during setup, start to finish',text:"Tuesday, 8:40 AM. Setting up a workshop, Priya trips over a stack of boxes and cuts her forearm on a table edge. Here's the full timeline.",
   steps:S6.map((t,k)=>({act:escR(t),cue:cues[k]||''}))},
  teachS('u-report',2,1,2),teachS('u-report',3,2,2),
- QF('incidents-f02',[0,1]),
+ QF('incidents-f02',[0,1],{img:'cutarm'}),
  BQ('incidents-31'),BQ('incidents-32'),
  {type:'story',time:'New place',title:'At a North Campus meeting',text:"You're in a North Campus building, not ESQ, when a colleague collapses."},
  BQ('emergprep-02'),BQ('emergprep-05')];};
