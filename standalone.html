@@ -2553,6 +2553,7 @@ QIMG.boxsusp=["img/threats-box-hallway.webp","A taped cardboard box sits on the 
 QIMG.channels=["img/alerts-channels.webp","Three ways a message can reach you, side by side: a laptop, a smartphone and an envelope."];
 QIMG.redx=["img/alerts-red-x.webp","A computer monitor. In the bottom-right corner of the screen, a bell icon labelled Alertus has a red X beside it."];
 QIMG.over=["img/alerts-over-phone.webp","A smartphone with a large question mark on its screen."];
+QIMG.boxfell=["img/report-box-fell.webp","A storage room with shelves full of boxes. One taped box sits on the floor in front of the shelves."];
 QIMG.loud=["img/coffee-startled-by-noise.webp","In an office, two colleagues react to a sudden noise. One looks up sharply from a laptop, and the other has stood up from her desk and turns toward the sound with a hand at her chest."];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
@@ -2678,7 +2679,7 @@ const L35=()=>[ // contrasting cases
   a:{k:'Near miss',h:'A box lands where you just stood',pts:['Nobody hurt, nothing damaged','It could have hurt someone, so it is an incident','Tell your supervisor and report it the same day']},
   b:{k:'Damage, no injury',h:'A coat rack tips and cracks a monitor',pts:['Nobody hurt, but something is damaged','Tell your supervisor','Report it on the U of A incident form']},
   cue:"Don't ask \"Was anyone hurt?\" Ask \"Could it have hurt someone, or did it damage something?\" If yes, report it."},
- MI('alerts',4),BQ('incidents-f01'),
+ Object.assign(MI('alerts',4)||{},{img:'boxfell'}),BQ('incidents-f01'),
  teachS('u-report',1,2,2),
  ...workedSteps('u-report'),
  BQ('incidents-02'),BQ('incidents-11'),
