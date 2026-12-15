@@ -118,6 +118,7 @@ QIMG.flood=["img/notfire-kitchenette-leak.webp","A kitchenette with a sink set i
 QIMG.icy=["img/notfire-icy-roads.webp","Seen through a wide window, a road glazed with ice curves between snow-covered lawns and trees. A single car sits in a parking area beside it."];
 QIMG.shout=["img/coffee-visitor-shouting.webp","At a reception desk, a visitor leans forward and shouts, stepping toward a staff member who is seated at her laptop with a desk phone beside her."];
 QIMG.bombcheck=["img/threats-checklist.webp","A clipboard holding a blank checklist with four empty tick boxes."];
+QIMG.bomborder=["img/threats-order-steps.webp","Three pages in a row, numbered 1, 2 and 3."];
 QIMG.loud=["img/coffee-startled-by-noise.webp","In an office, two colleagues react to a sudden noise. One looks up sharply from a laptop, and the other has stood up from her desk and turns toward the sound with a hand at her chest."];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
@@ -218,7 +219,7 @@ const L33=()=>[ // Compare → Explain → Transfer
   a:{k:'A threat by phone',h:'Keep them talking',pts:["Stay calm and don't interrupt",'Ask when, where, what it looks like and who they are',"Don't hang up. From another phone: 911, then Security"]},
   b:{k:'A suspicious package',img:'package',h:"Don't touch it",pts:["Don't open or move it",'Tell Security where it is, what it looks like and why it seems off','Then call police non-emergency: 780-423-4567']},
   cue:"A caller is a source of information, so you gather it. A package is a source of danger, so you leave it alone and report it."},
- Object.assign(MI('threats',1)||{},{img:'bombcheck'}),Object.assign(MI('threats',2)||{},{q:"A caller on your desk phone says there's a bomb in the building. Put your response in order, starting while they're still on the line."}),MI('threats',3),
+ Object.assign(MI('threats',1)||{},{img:'bombcheck'}),Object.assign(MI('threats',2)||{},{img:'bomborder',q:"A caller on your desk phone says there's a bomb in the building. Put your response in order, starting while they're still on the line."}),MI('threats',3),
  BQ('threats-f01'),BQ('threats-07'),
  {type:'story',time:'Mixed day',title:'Who do you call first?',text:"Calls, packages, collapses and leaks. Sort a mixed set, the way they'd really arrive."},
  BQ('mix-f01')];
