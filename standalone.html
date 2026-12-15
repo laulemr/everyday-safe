@@ -2648,7 +2648,7 @@ const L33=()=>[ // Compare → Explain → Transfer
   a:{k:'A threat by phone',h:'Keep them talking',pts:["Stay calm and don't interrupt",'Ask when, where, what it looks like and who they are',"Don't hang up. From another phone: 911, then Security"]},
   b:{k:'A suspicious package',img:'package',h:"Don't touch it",pts:["Don't open or move it",'Tell Security where it is, what it looks like and why it seems off','Then call police non-emergency: 780-423-4567']},
   cue:"A caller is a source of information, so you gather it. A package is a source of danger, so you leave it alone and report it."},
- Object.assign(MI('threats',1)||{},{img:'bombcheck'}),MI('threats',2),MI('threats',3),
+ Object.assign(MI('threats',1)||{},{img:'bombcheck'}),Object.assign(MI('threats',2)||{},{q:"A caller on your desk phone says there's a bomb in the building. Put your response in order, starting while they're still on the line."}),MI('threats',3),
  BQ('threats-f01'),BQ('threats-07'),
  {type:'story',time:'Mixed day',title:'Who do you call first?',text:"Calls, packages, collapses and leaks. Sort a mixed set, the way they'd really arrive."},
  BQ('mix-f01')];
