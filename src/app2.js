@@ -16,7 +16,7 @@ const UFULL={1:'Morning',2:'At your desk',3:'When something happens',4:'With you
 /* m: an existing ESQ lesson (cards + curated practice); cards: [learnKey, index]; bank: extra bank items; n: how many more bank items to draw */
 const LESSONS=[
  {id:'1-1',u:1,title:'Out by the stairs',goal:'Get from your desk to the muster point.',icon:'stairs',m:'evac',mis:'stairs'},
- {id:'1-2',u:1,title:'Read your floor plan',goal:'Find your stairwells, rescue spot and AED.',icon:'path',m:'plan',bank:['plan-05','plan-09'],mis:'stairs'},
+ {id:'1-2',u:1,title:'Read your floor plan',goal:'Find your stairwells, rescue spot and AED.',icon:'path',m:'plan',bank:['plan-09'],mis:'stairs'},
  {id:'1-3',u:1,title:'Spot a fire',goal:'Act in the right order if you find a fire.',icon:'flame',m:'fire'},
  {id:'1-4',u:1,title:'Help a teammate out',goal:"Support a colleague who can't use the stairs.",icon:'help',m:'mobility',bank:['mobility-f01']},
  {id:'2-1',u:2,title:'Spot the hazards',goal:'Find and fix, or report, hazards in a room.',icon:'flip',m:'room',mis:'cords'},
@@ -61,26 +61,27 @@ const MISSIONS=[
  {id:'warden',t:'Know your Floor Warden',d:'Ask your manager. The name stays on this device only.',kind:'input',i:'user'}];
 const ALN={ok:'Green check: alerts will reach your computer.',x:'Red X: log an IST ticket so alerts reach your computer.',none:'Not visible: log an IST ticket, and install the MyUAlberta app.'};
 const BADGES=[
- {id:'first',n:'First lesson',d:'Finish any lesson',i:'star'},
- {id:'essentials',n:'First-week essentials',d:'Finish the five essentials lessons',i:'shield'},
- {id:'u1',n:'Know your way out',d:'Finish Unit 1',i:'stairs'},
- {id:'u2',n:'Prevent it',d:'Finish Unit 2',i:'flip'},
- {id:'u3',n:'Get help fast',d:'Finish Unit 3',i:'phone'},
- {id:'u4',n:'Safe to speak up',d:'Finish Unit 4',i:'help'},
- {id:'u5',n:'Heading home',d:'Finish Unit 5',i:'moon'},
- {id:'ready',n:'Everyday Safe',d:'Score 80% or more, first try, in the final challenge',i:'trophy'},
- {id:'kr4',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
- {id:'ret25',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
- {id:'field',n:'Out in the building',d:'Complete a field mission',i:'pin'},
+ {id:'first',img:'img/badge-first.webp',n:'First lesson',d:'Finish any lesson',i:'star'},
+ {id:'essentials',img:'img/badge-essentials.webp',n:'First-week essentials',d:'Finish the five essentials lessons',i:'shield'},
+ {id:'u1',img:'img/badge-u1.webp',n:'Know your way out',d:'Finish Unit 1',i:'stairs'},
+ {id:'u2',img:'img/badge-u2.webp',n:'Prevent it',d:'Finish Unit 2',i:'flip'},
+ {id:'u3',img:'img/badge-u3.webp',n:'Get help fast',d:'Finish Unit 3',i:'phone'},
+ {id:'u4',img:'img/badge-u4.webp',n:'Safe to speak up',d:'Finish Unit 4',i:'help'},
+ {id:'u5',img:'img/badge-u5.webp',n:'Heading home',d:'Finish Unit 5',i:'moon'},
+ {id:'ready',img:'img/badge-ready.webp',n:'Everyday Safe',d:'Score 80% or more, first try, in the final challenge',i:'trophy'},
+ {id:'kr4',img:'img/badge-kr4.webp',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
+ {id:'ret25',img:'img/badge-ret25.webp',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
+ {id:'field',img:'img/badge-field.webp',n:'Out in the building',d:'Complete a field mission',i:'pin'},
  {id:'field5',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
-const LEVELS=[['Newcomer','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
+const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
+const bimg=(b,cls)=>b.img?`<img class="${cls}" src="${b.img}" alt="" width="72" height="72" decoding="async">`:'';
 function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return BADGES.find(b=>b.id===id);}
 
 /* weekly episodes: a recurring cast, an ordinary ESQ moment, aligned with the bank's weekly themes */
 const EPIS=[
- {who:'Priya',time:'Monday · 8:52 AM',where:'2nd floor',text:"Priya is back from vacation and finds the stairwell she always uses taped off for painting. She stops at your desk: “So… which way would we go now?”"},
- {who:'Malik',time:'Thursday · 5:45 PM',where:'3rd floor',text:"It's already dark out. Malik is staying late to finish a report and asks if anyone else will be around after six."},
+ {who:'a colleague',time:'Monday · 8:52 AM',where:'2nd floor',text:"A colleague is back from vacation and finds the stairwell she always uses taped off for painting. She stops at your desk: “So… which way would we go now?”"},
+ {who:'a colleague',time:'Thursday · 5:45 PM',where:'3rd floor',text:"It's already dark out. A colleague is staying late to finish a report and asks if anyone else will be around after six."},
  {who:'Leila',time:'Tuesday · 7:55 AM',where:'Main floor',text:"Leila comes in through the 103 Street doors, stamping slush off her boots. The forecast says the storm gets worse by noon."},
  {who:'Jae',time:'Wednesday · 10:10 AM',where:'Copy room',text:"Jae is setting up for a workshop. The copy room is crowded with boxes, and someone has borrowed a space heater for the morning."},
  {who:'Raj',time:'Monday · 9:20 AM',where:'Team table',text:"A new light fixture hangs low over the team table. Raj stands up fast, just misses it, and laughs: “Nobody got hurt, right?”"},
