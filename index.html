@@ -203,6 +203,7 @@ a{color:var(--blue)}
 .bdg.off .bi{background:var(--canvas);color:var(--muted)}
 .bdg b{font-size:16px}
 .bdg small{color:var(--muted);font-size:14px;line-height:1.35}
+.bimg{width:72px;height:72px;display:block;flex:none}.bimg.sm{width:56px;height:56px}.bdg.off .bimg{filter:grayscale(1);opacity:.45}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line2);background:var(--surface);cursor:pointer;font-weight:600}
 .seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on)}
@@ -1898,20 +1899,21 @@ const MISSIONS=[
  {id:'warden',t:'Know your Floor Warden',d:'Ask your manager. The name stays on this device only.',kind:'input',i:'user'}];
 const ALN={ok:'Green check: alerts will reach your computer.',x:'Red X: log an IST ticket so alerts reach your computer.',none:'Not visible: log an IST ticket, and install the MyUAlberta app.'};
 const BADGES=[
- {id:'first',n:'First lesson',d:'Finish any lesson',i:'star'},
- {id:'essentials',n:'First-week essentials',d:'Finish the five essentials lessons',i:'shield'},
- {id:'u1',n:'Know your way out',d:'Finish Unit 1',i:'stairs'},
- {id:'u2',n:'Prevent it',d:'Finish Unit 2',i:'flip'},
- {id:'u3',n:'Get help fast',d:'Finish Unit 3',i:'phone'},
- {id:'u4',n:'Safe to speak up',d:'Finish Unit 4',i:'help'},
- {id:'u5',n:'Heading home',d:'Finish Unit 5',i:'moon'},
- {id:'ready',n:'Everyday Safe',d:'Score 80% or more, first try, in the final challenge',i:'trophy'},
- {id:'kr4',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
- {id:'ret25',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
- {id:'field',n:'Out in the building',d:'Complete a field mission',i:'pin'},
+ {id:'first',img:'img/badge-first.webp',n:'First lesson',d:'Finish any lesson',i:'star'},
+ {id:'essentials',img:'img/badge-essentials.webp',n:'First-week essentials',d:'Finish the five essentials lessons',i:'shield'},
+ {id:'u1',img:'img/badge-u1.webp',n:'Know your way out',d:'Finish Unit 1',i:'stairs'},
+ {id:'u2',img:'img/badge-u2.webp',n:'Prevent it',d:'Finish Unit 2',i:'flip'},
+ {id:'u3',img:'img/badge-u3.webp',n:'Get help fast',d:'Finish Unit 3',i:'phone'},
+ {id:'u4',img:'img/badge-u4.webp',n:'Safe to speak up',d:'Finish Unit 4',i:'help'},
+ {id:'u5',img:'img/badge-u5.webp',n:'Heading home',d:'Finish Unit 5',i:'moon'},
+ {id:'ready',img:'img/badge-ready.webp',n:'Everyday Safe',d:'Score 80% or more, first try, in the final challenge',i:'trophy'},
+ {id:'kr4',img:'img/badge-kr4.webp',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
+ {id:'ret25',img:'img/badge-ret25.webp',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
+ {id:'field',img:'img/badge-field.webp',n:'Out in the building',d:'Complete a field mission',i:'pin'},
  {id:'field5',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
 const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
+const bimg=(b,cls)=>b.img?`<img class="${cls}" src="${b.img}" alt="" width="72" height="72" decoding="async">`:'';
 function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return BADGES.find(b=>b.id===id);}
 
 /* weekly episodes: a recurring cast, an ordinary ESQ moment, aligned with the bank's weekly themes */
@@ -2865,7 +2867,7 @@ function finish(){PL.done=true; pMain.hidden=false; $('#pBar').style.width='100%
     <h2 class="qh" tabindex="-1">${l.final?(pass?"You've earned Everyday Safe.":'Almost there.'):'You can now '+l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}</h2></div>
    <div class="card"><div class="row2"><span class="icb">${ic('target',22)}</span><div class="t"><b>Right first time: ${l.final?`${PL.right} of ${PL.of}`:`${PL.first} of ${PL.inter}`}</b><span class="muted small">${l.final?acc:Math.round(PL.first/Math.max(PL.inter,1)*100)}%${l.final?' · The Everyday Safe badge takes 80% or more':''}</span></div></div>
     <p class="muted small">${l.final?(pass?'Keep it that way with Keep Ready each week.':'Replay the challenge when you\'re ready. Your Safety Card has every number.'):`Finishing a lesson is a start. ${nAdd?`Its ${nAdd} questions now come back in Keep Ready, `:'Questions come back in Keep Ready, '}and each one counts as <b>Retained</b> once you get it right on two separate days.`}</p></div>
-   ${got.map(b=>`<div class="card"><div class="row2"><span class="icb">${ic(b.i,22)}</span><div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b><span class="muted small">${b.d}</span></div></div></div>`).join('')}
+   ${got.map(b=>`<div class="card"><div class="row2">${b.img?bimg(b,'bimg sm'):`<span class="icb">${ic(b.i,22)}</span>`}<div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b><span class="muted small">${b.d}</span></div></div></div>`).join('')}
    <div class="card recap"><h3>Remember</h3><ul>${lessonRecap(l).map(r=>`<li>${r}</li>`).join('')}</ul></div>
    ${mis?`<div class="card"><p class="eyebrow">${ic('pin',16)} Try it in the building</p><b>${mis.t}</b><p class="muted">${typeof mis.d==='function'?mis.d():mis.d}</p><div><button type="button" class="btn sec sm" data-gomis>Open field missions</button></div></div>`:''}
    ${Ld?`<div class="card"><h3>My next step this week</h3><div class="opts" role="group" aria-label="My next step">${Ld.commit.map((c,k)=>`<button type="button" class="opt" data-commit="${k}" aria-pressed="${!!(S.next&&S.next.t===c)}"><span class="ot">${c}</span></button>`).join('')}</div><p class="muted small">Your next Keep Ready episode will ask how it went.</p></div>`:''}
@@ -2911,7 +2913,7 @@ function finishEpisode(acc){const k='w'+WEEK(); const e=S.ep[k]||{n:0,acc:0}; S.
   pBody.innerHTML=`<div class="done-h"><p class="tag" style="color:var(--green)">${ic('check',16,3)} Episode complete</p><h2 class="qh" tabindex="-1">${PL.first} of ${PL.inter} right first time</h2></div>
    <div class="card"><p><b>You practised:</b> ${topics.map(esc).join(', ')}.</p><p class="muted">${newN?newN.replace('new to you','question'+(/^1 /.test(newN)?'':'s')+' new to you')+'. ':''}Retained now: <b>${ret}</b>${dRet>0?` (+${dRet})`:''}. ${nd?`Next review due ${nd}.`:''}</p>
     <p class="muted small">Missed one? It comes back tomorrow in a new mix. No streaks to keep, and nothing is lost if you skip a week.</p></div>
-   ${got.map(b=>`<div class="card"><div class="row2"><span class="icb">${ic(b.i,22)}</span><div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b></div></div></div>`).join('')}
+   ${got.map(b=>`<div class="card"><div class="row2">${b.img?bimg(b,'bimg sm'):`<span class="icb">${ic(b.i,22)}</span>`}<div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b></div></div></div>`).join('')}
    ${w?`<div class="card"><p class="eyebrow">${ic('pin',16)} One thing to try this week</p><b>${esc(w.mission.t)}</b><p class="muted">${esc(w.mission.detail)}</p></div>`:''}
    ${(S.pulse[k]||[]).length?'':pulseHTML()}
    <div class="card flat"><p class="eyebrow">Next week</p><p><b>${wN?esc(wN.title):''}</b> · ${esc(nxt.text.split('. ')[0])}${/[.?!”]$/.test(nxt.text.split('. ')[0])?'':'.'}</p><p class="muted small">Same time next week?</p></div>`;
@@ -3087,7 +3089,7 @@ function drawMe(){const el=$('#meBody'); const L_=level();
      let acts=''; if(!d){if(m.kind==='copy') acts=`<button type="button" class="btn sm" data-m="save">${ic('copy',18)} Copy number</button>`; if(m.kind==='alertus') acts=`<button type="button" class="btn sm sec" data-m="alertus" data-a="ok">Green check</button><button type="button" class="btn sm sec" data-m="alertus" data-a="x">Red X</button><button type="button" class="btn sm sec" data-m="alertus" data-a="none">I can't see it</button>`; if(m.kind==='input') acts=`<label class="sr" for="wIn">Floor Warden's name</label><input type="text" id="wIn" placeholder="Floor Warden's name" value="${esc(S.warden||'')}"><button type="button" class="btn sm" data-m="warden">Save</button>`; if(m.kind==='confirm') acts=`<button type="button" class="btn sm sec" data-m="${m.id}">I did it</button>`;}
      const note=d?(m.id==='warden'&&S.warden?`Your Floor Warden: ${esc(S.warden)}`:m.id==='alertus'&&S.alertusNote?ALN[S.alertusNote]:'Done'):(typeof m.d==='function'?m.d():m.d);
      return `<div class="mis ${d?'done':''}"><span class="icb">${ic(d?'check':m.i,22)}</span><div class="t"><b>${m.t}</b><p class="muted small">${note}</p>${acts?`<div class="acts">${acts}</div>`:''}</div></div>`;}).join('')}</div></div>
-   <div style="display:grid;gap:10px"><h2>Badges · ${BADGES.filter(b=>S.badges[b.id]).length} of ${BADGES.length}</h2><div class="badges">${BADGES.map(b=>{const on=!!S.badges[b.id]; return `<div class="bdg ${on?'':'off'}"><span class="bi">${ic(on?b.i:'lock',20)}</span><b>${b.n}</b><small>${b.d}</small><small>${on?'Earned '+new Date(S.badges[b.id]).toLocaleDateString('en-CA',{month:'short',day:'numeric'}):'Not yet'}</small></div>`;}).join('')}</div></div>
+   <div style="display:grid;gap:10px"><h2>Badges · ${BADGES.filter(b=>S.badges[b.id]).length} of ${BADGES.length}</h2><div class="badges">${BADGES.map(b=>{const on=!!S.badges[b.id]; return `<div class="bdg ${on?'':'off'}">${b.img?bimg(b,'bimg'):`<span class="bi">${ic(on?b.i:'lock',20)}</span>`}<b>${b.n}</b><small>${b.d}</small><small>${on?'Earned '+new Date(S.badges[b.id]).toLocaleDateString('en-CA',{month:'short',day:'numeric'}):'Not yet'}</small></div>`;}).join('')}</div></div>
    <div class="card"><h2>Readiness</h2><p class="muted small">How ready you felt, from 1 to 5, and how you did. Feeling ready and getting it right aren't the same thing, so both are shown.</p><p>At the start: <b>${S.conf0||'–'}</b> · After the final challenge: <b>${S.conf1||'–'}</b> · Final challenge, first try: <b>${S.finalBest!=null?S.finalBest+'%':'not taken yet'}</b></p></div>
    <div class="card"><h2 id="floorH">Your floor</h2><p class="muted small">Used for your nearest AED, help station and floor plan.</p><div class="seg">${Object.entries(FLOORS).map(([k,f])=>`<button type="button" aria-pressed="${S.floor===k}" data-f="${k}">${f.name}</button>`).join('')}</div></div>
    <div class="card" id="syncCard"></div>

@@ -61,20 +61,21 @@ const MISSIONS=[
  {id:'warden',t:'Know your Floor Warden',d:'Ask your manager. The name stays on this device only.',kind:'input',i:'user'}];
 const ALN={ok:'Green check: alerts will reach your computer.',x:'Red X: log an IST ticket so alerts reach your computer.',none:'Not visible: log an IST ticket, and install the MyUAlberta app.'};
 const BADGES=[
- {id:'first',n:'First lesson',d:'Finish any lesson',i:'star'},
- {id:'essentials',n:'First-week essentials',d:'Finish the five essentials lessons',i:'shield'},
- {id:'u1',n:'Know your way out',d:'Finish Unit 1',i:'stairs'},
- {id:'u2',n:'Prevent it',d:'Finish Unit 2',i:'flip'},
- {id:'u3',n:'Get help fast',d:'Finish Unit 3',i:'phone'},
- {id:'u4',n:'Safe to speak up',d:'Finish Unit 4',i:'help'},
- {id:'u5',n:'Heading home',d:'Finish Unit 5',i:'moon'},
- {id:'ready',n:'Everyday Safe',d:'Score 80% or more, first try, in the final challenge',i:'trophy'},
- {id:'kr4',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
- {id:'ret25',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
- {id:'field',n:'Out in the building',d:'Complete a field mission',i:'pin'},
+ {id:'first',img:'img/badge-first.webp',n:'First lesson',d:'Finish any lesson',i:'star'},
+ {id:'essentials',img:'img/badge-essentials.webp',n:'First-week essentials',d:'Finish the five essentials lessons',i:'shield'},
+ {id:'u1',img:'img/badge-u1.webp',n:'Know your way out',d:'Finish Unit 1',i:'stairs'},
+ {id:'u2',img:'img/badge-u2.webp',n:'Prevent it',d:'Finish Unit 2',i:'flip'},
+ {id:'u3',img:'img/badge-u3.webp',n:'Get help fast',d:'Finish Unit 3',i:'phone'},
+ {id:'u4',img:'img/badge-u4.webp',n:'Safe to speak up',d:'Finish Unit 4',i:'help'},
+ {id:'u5',img:'img/badge-u5.webp',n:'Heading home',d:'Finish Unit 5',i:'moon'},
+ {id:'ready',img:'img/badge-ready.webp',n:'Everyday Safe',d:'Score 80% or more, first try, in the final challenge',i:'trophy'},
+ {id:'kr4',img:'img/badge-kr4.webp',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
+ {id:'ret25',img:'img/badge-ret25.webp',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
+ {id:'field',img:'img/badge-field.webp',n:'Out in the building',d:'Complete a field mission',i:'pin'},
  {id:'field5',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
 const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
+const bimg=(b,cls)=>b.img?`<img class="${cls}" src="${b.img}" alt="" width="72" height="72" decoding="async">`:'';
 function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return BADGES.find(b=>b.id===id);}
 
 /* weekly episodes: a recurring cast, an ordinary ESQ moment, aligned with the bank's weekly themes */
