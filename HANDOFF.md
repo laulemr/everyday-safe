@@ -428,3 +428,4 @@ Publish `index.html` content to the existing URL above with `files` for any new/
   - Still to come from the redo list: `faint` (1.2 step 10) and Batches B to H.
 
 - Home screen ("Good morning / afternoon / evening" card): `img/team2.webp` replaced with Laura's new team picture in the new style (five colleagues, transparent background, 1000×827 after trimming the empty margin; width and height attributes updated in `src/app4.js`). Still decorative, `alt=""`. This is the only place the file is used.
+  - Replaced again the same day with Laura's corrected version (1000×827): the stray hand on the first person's shoulder is gone.
