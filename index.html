@@ -203,6 +203,7 @@ a{color:var(--blue)}
 .bdg.off .bi{background:var(--canvas);color:var(--muted)}
 .bdg b{font-size:16px}
 .bdg small{color:var(--muted);font-size:14px;line-height:1.35}
+.bimg{width:72px;height:72px;display:block;flex:none}.bimg.sm{width:56px;height:56px}.bdg.off .bimg{filter:grayscale(1);opacity:.45}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line2);background:var(--surface);cursor:pointer;font-weight:600}
 .seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on)}
@@ -911,6 +912,75 @@ figure.intro-img img,figure.qimg img,figure.mimg img{display:block;width:100%;he
 .model .mb>.mrow:first-child .ma{padding-top:2px}
 /* Once feedback shows, drop the emptied tile tray so feedback sits right under the answer */
 .tiles:has(~ .fb){display:none}
+/* ===== Responsive pass (2026-12-21): phone 320+, phone on its side, tablet, desktop ===== */
+/* Nothing may force a screen wider than the viewport */
+.tab>*,.tab>*>*,.oin>*,.oin>*>*{min-width:0}
+.tab,.oin{overflow-wrap:break-word}
+.tpts li>span{min-width:0}
+#tab-card .card,#tab-more .card{overflow-wrap:anywhere}
+/* 44px touch targets */
+.hbtn,.ltabs [role=tab]{min-height:44px}
+.srcs li a{display:inline-block;padding-block:12px}
+.srcs ul{gap:0}
+/* Smallest phones (320 to 380 wide): long numbers and emails wrap under their label */
+@media (max-width:380px){
+.numrow{flex-wrap:wrap;row-gap:2px}
+.numrow span{flex:1 1 100%}
+.numrow b{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+.xmore{margin-top:18px;display:grid;gap:8px}
+.xmore .lbtn .num{font-size:20px}
+/* Phone on its side, or any short window: keep the question and the button on screen together */
+@media (max-height:560px) and (orientation:landscape){
+figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;max-height:48vh;margin-inline:auto}
+.ofoot{padding-block:6px calc(6px + env(safe-area-inset-bottom,0px))}
+.ofoot-in .btn{min-height:44px;font-size:16px}
+.otop-in{gap:8px}
+.oin{padding-block:12px 16px}
+}
+/* Desktop: picture and question on the left, answers on the right, so nothing sits below the fold */
+@media (min-width:1024px),(min-width:560px) and (max-height:560px) and (orientation:landscape){
+#player:has(.obody.isq .qcard figure) .otop-in,#player:has(.obody.isq .qcard figure) .ofoot-in,.obody.isq .oin:has(.qcard figure){max-width:1100px}
+.obody.isq .oin>div:has(>.qcard:first-child figure){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:32px;row-gap:0;align-items:start}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>.qcard{grid-column:1;grid-row:1/span 12;position:sticky;top:8px}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>:not(.qcard){grid-column:2}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>:not(.qcard)~:not(.qcard){margin-top:14px}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>.qcard+*{margin-top:118px}
+}
+@media (min-width:560px) and (max-height:560px) and (orientation:landscape){
+.obody.isq .oin>div:has(>.qcard:first-child figure){column-gap:16px}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>.qcard{position:static}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>.qcard+*{margin-top:46px}
+.obody.isq{background:linear-gradient(180deg,#275D38 0,#275D38 104px,#F5F5F5 104px,#F5F5F5 100%) local}
+.obody.isq .oin{gap:8px;padding-top:8px}
+.obody.isq .qcard{margin-top:26px;gap:8px;padding:0 14px 14px}
+.obody.isq .qcard figure.qimg img{width:auto;max-width:100%;max-height:34vh;margin-inline:auto}
+}
+/* Wide desktop: use the width instead of one narrow column */
+@media (min-width:1200px){
+.tab,.top-in{max-width:1040px}
+.ph p{max-width:68ch}
+#homeBody{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
+#homeBody>.hero3{grid-column:1;grid-row:1/span 6}
+#homeBody>:not(.hero3){grid-column:2}
+#meBody,#cardBody{display:block!important;columns:2;column-gap:20px}
+#meBody>*,#cardBody>*{break-inside:avoid;margin:0 0 16px;width:100%}
+#bBody{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#bBody>.bhero{position:sticky;top:76px}
+}
+/* User name (2026-12-21) */
+.ubox{border:1px solid var(--line2);border-radius:8px;padding:14px;margin:10px 0 14px;display:grid;gap:8px}
+.ubtns{display:flex;flex-wrap:wrap;gap:8px}
+.uname{font-weight:700;font-size:20px;overflow-wrap:anywhere;font-variant-ligatures:none}
+.uname.big{font-size:26px;padding:14px 16px;border:2px dashed var(--green);border-radius:8px;text-align:center;margin:8px 0 14px}
+.useg{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}
+.useg button{flex:1 1 140px;min-height:48px;padding:8px 12px;border-radius:6px;border:2px solid var(--line2);background:var(--surface);font-weight:600;cursor:pointer}
+.useg button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:var(--on)}
+#unForm{display:grid;gap:8px}
+#unForm .lbl{margin-top:6px}
+.uerr{color:var(--red);font-weight:600;min-height:1.4em}
+.uerr:empty{min-height:0}
+.ukeep{border-left:4px solid var(--amber);padding:8px 12px;background:var(--surface)}
 </style>
 
 <a class="skip" href="#mainContent">Skip to main content</a>
@@ -1155,7 +1225,7 @@ const SYM={
 const INTROIMG={mobility:['img/intro-mobility.webp','A colleague pushes a teammate in a wheelchair past the stairwell door toward the elevator lobby, marked with a wheelchair sign.'],plan:['img/plan2.webp','Colleagues point out the safety symbols on their floor: the emergency stairwell, the mobility rescue area and the AED cabinet.'],evac:['img/intro-evac2.webp','From desk to muster point: a colleague leaves her desk, goes through the stairwell door with its push bar, and meets others at the green muster point sign.'],fire:['img/fire-intro.webp','A Black woman notices a small wastebasket fire near the copy machine; an alarm and extinguisher are on the wall.'],room:['img/room-hazards.webp','A plus-size Black colleague checks a corridor with a sprinkler, a box near the exit path, and a no-smoking sign.']};
 const STORYIMG={mobility:['img/s-mobility.webp','A teammate on crutches, with a cast on one foot, talks with a colleague near a desk.'],plan:['img/plan2.webp','Colleagues point out the safety symbols on their floor: the emergency stairwell, the mobility rescue area and the AED cabinet.'],evac:['img/stair4.webp','A colleague in a winter coat stands at a stairwell door marked with a red EXIT sign and a Stairwell sign.'],fire:['img/fire-story.webp','A colleague notices smoke and a small flame in a recycling bin inside a copy room.'],room:['img/bf923fc8ed.webp','A person stepping into a meeting room with a table, four chairs, a projector screen and a cord plugged into a wall outlet.']};
 const LIMG={'mobility-1':['img/l-mobility1.webp','A person in a wheelchair waits in the elevator lobby with two helpers as a firefighter arrives.'],'mobility-0':['img/l-mobility0.webp','A person in a wheelchair with two helpers, away from the stairs.'],'room-3':['img/d60cbaae9f.webp','Two panels: piles of paper, red X; a no-smoking sign, labelled Non-smoking: report to Security.'],'room-2':['img/83805de4f0.webp','Three examples: a cord under a rug, red X; a space heater, red X; a power bar with a breaker, green check.'],'room-1':['img/fadb6b1bc1.webp','Comparison: on the left, boxes stacked up to a ceiling sprinkler, labelled Blocked, with a red X; on the right, boxes kept well below the sprinkler so its spray is clear, labelled 18 in. clear, with a green check.'],'room-0':['img/2b1a620c7c.webp','Comparison: on the left, a stairwell door left open with the stairs visible, marked with a red X; on the right, the same door closed, marked with a green check.']};
-const QIMG={crutches:['img/q-crutches.webp','A teammate on crutches, with a cast on one foot, next to her desk.'],missing:['img/missing2.webp','Outside, a worried colleague realizes someone may still be in the washroom inside.'],alarm:['img/alarm3.webp','A colleague on a phone call at their desk looks up, worried, as the alarm bell rings.'],smokestair:['img/smoke-stair.webp','A colleague turns away from a stairwell door with smoke behind its window and heads toward a clear alternate exit.'],quiet:['img/allclear.webp','Two colleagues in winter coats wait outside the stairwell door until the speaker announces the All Clear.'],outside:['img/outside2.webp','A colleague in a winter coat walks across the plaza toward a green muster point sign.'],levels:['img/levels2.webp','At the bottom of the stairs, a colleague in a winter coat pushes through the main floor exit doors, away from the LRT platform.'],pushbar:['img/push2.webp','A colleague in a winter coat holds the push bar on a stairwell door while it beeps.'],escalator:['img/escalator3.webp','Two colleagues stand near the escalators. One points toward them as a way out.'],pass:['img/fire-intro.webp','A small wastebasket fire near the copy machine, with a wall-mounted extinguisher and alarm.'],extinguisher:['img/fire-intro.webp','A colleague notices a small wastebasket fire near a copy machine; an extinguisher is mounted nearby.'],firebin:['img/fire-intro.webp','A small wastebasket fire near the copy machine, with smoke, an alarm and an extinguisher nearby.'],smoking:['img/smoking-scene.webp','An older East Asian colleague stands in a corridor beside a no-smoking sign, holding an unlit cigarette down at his side.'],facilitate:['img/d457568d9c.webp','A facilitator pointing at a flip chart in front of three seated participants, with a door on the right.'],breaker:['img/breaker-scene.webp','A colleague points out an overloaded power strip with a coffee urn and projector, beside an open breaker panel with one breaker tripped.'],cart:['img/cart-scene.webp','A South Asian colleague parks a catering cart beside the wall, leaving the exit door and corridor clear.']};
+const QIMG={crutches:['img/q-crutches.webp','A teammate on crutches, with a cast on one foot, next to her desk.'],missing:['img/missing2.webp','Outside, a worried colleague realizes someone may still be in the washroom inside.'],alarm:['img/alarm3.webp','A person working at a laptop looks up, startled, as a red alarm bell rings on the wall beside her.'],smokestair:['img/smoke-stair.webp','A colleague turns away from a stairwell door with smoke behind its window and heads toward a clear alternate exit.'],quiet:['img/allclear.webp','Four people in coats stand outside a glass office building. One gestures back toward the entrance while the others look unsure. The alarm bell on the wall is quiet.'],outside:['img/outside2.webp','A colleague in a winter coat walks across the plaza toward a green muster point sign.'],levels:['img/levels2.webp','At the bottom of the stairs, a colleague in a winter coat pushes through the main floor exit doors, away from the LRT platform.'],pushbar:['img/push2.webp','A colleague in a winter coat holds the push bar on a stairwell door while it beeps.'],escalator:['img/escalator3.webp','Two colleagues stand near the escalators. One points toward them as a way out.'],pass:['img/fire-intro.webp','A small wastebasket fire near the copy machine, with a wall-mounted extinguisher and alarm.'],extinguisher:['img/fire-intro.webp','A colleague notices a small wastebasket fire near a copy machine; an extinguisher is mounted nearby.'],firebin:['img/fire-intro.webp','A small wastebasket fire near the copy machine, with smoke, an alarm and an extinguisher nearby.'],smoking:['img/smoking-scene.webp','An older East Asian colleague stands in a corridor beside a no-smoking sign, holding an unlit cigarette down at his side.'],facilitate:['img/d457568d9c.webp','A facilitator pointing at a flip chart in front of three seated participants, with a door on the right.'],breaker:['img/breaker-scene.webp','A colleague points out an overloaded power strip with a coffee urn and projector, beside an open breaker panel with one breaker tripped.'],cart:['img/cart-scene.webp','A South Asian colleague parks a catering cart beside the wall, leaving the exit door and corridor clear.']};
 const PLANNOTE={"C": "LRT entrance: red <b>NO EXIT</b> shutter. Take a stairwell up to the main floor exits.", "1": "Exits lead straight outside. AED and first aid: the <b>Security desk</b>.", "2": "<b>Two AEDs</b>: reception (2-500) and the south hallway by the NE escalators. <b>NO EXIT</b> shutter: north side.", "3": "AED: the <b>U of C entrance (3-250)</b>.", "4": "<b>No AED</b> on this floor. Nearest: 3rd floor, U of C entrance (3-250)."};
 const M=[
 {id:'room',icon:'flip',title:'Spot the hazards',blurb:"The everyday rules that stop fires from starting and keep exits clear.",steps:[
@@ -1176,11 +1246,11 @@ const M=[
  {type:'choice',img:'facilitate',q:"You're opening the workshop. What's a 20-second safety habit for facilitators?",opts:[
   {t:"Point out the nearest emergency stairwells",ok:1,fb:"Visitors may not know ESQ. A quick pointer helps if the alarm sounds. (Good practice rather than a written ESQ rule.)"},
   {t:"Leave it to the Floor Warden",fb:"Wardens lead during an alarm, but participants who already know where the stairs are move faster."},
-  {t:"Read the emergency booklet aloud",fb:"Too much. Pointing out the nearest stairwells is enough."}]},
+  {t:"Tell people to follow you if the alarm sounds",fb:"You might not be in the room when it sounds. Pointing out the nearest stairwells lets everyone get out on their own."}]},
  {type:'choice',img:'smoking',q:"During your break, you notice someone smoking in a hallway inside ESQ.",opts:[
   {t:"Report it to Security",ok:1,fb:"ESQ is a non-smoking building, and careless smoking is a major cause of fires."},
   {t:"Ask them to finish it outside, and leave it at that",fb:"Asking may not stop it, and it can happen again. Smoking inside is a fire risk for everyone, so report it to Security."}]}
- ],recap:["Stairwell doors stay closed. Exits and corridors stay clear.","Nothing hangs from sprinklers. Keep 18 inches clear around them.","No cords under rugs, no space heaters. Report what you can't fix to ClikFix."]},
+ ],recap:["Stairwell doors stay closed. Exits and corridors stay clear.","Nothing hangs from sprinklers. Keep stored items 18 inches clear of them.","No cords under rugs. Avoid space heaters. Report what you can't fix to ClikFix."]},
 {id:'fire',icon:'flame',title:'Spot a fire',blurb:"What to do if you discover a fire, and the safety gear around you.",steps:[
  {type:'story',time:'Monday · 3:05 PM',title:'Smoke from the copy room',text:"Walking past the copy room, you see smoke and a small flame coming from a recycling bin."},
  {type:'order',img:'firebin',q:"Put your actions in order.",items:["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"],fb:"The alarm gets everyone moving, and 911 gets the fire department on its way."},
@@ -1192,7 +1262,7 @@ const M=[
  {type:'multi',img:'gear',q:"From your desk, which of these should you be able to find without thinking?",opts:[
   {t:"Your nearest fire alarm pull station",ok:1},{t:"Your nearest exit and stairwell",ok:1},{t:"Your nearest fire extinguisher",ok:1},{t:"Your nearest help station",ok:1},{t:"The Building Manager's office"}],
   fb:"Don't let an emergency be the first time you look for your safety gear."},
- {type:'choice',img:'helpstation',q:"What does a help station do?",opts:[
+ {type:'choice',img:'helpstation',q:"Your phone is dead and a colleague needs Security now. There's a help station on the wall. What does it do?",opts:[
   {t:"Connects you straight to ESQ Security",ok:1,fb:"Use one for medical emergencies, threats, or when you don't have a phone."},
   {t:"Sounds the fire alarm",fb:"That's the red pull station."},
   {t:"Calls 911 automatically",fb:"It connects to the Security desk, which can call for help."}]},
@@ -1227,7 +1297,7 @@ const M=[
   {t:"Go back when the fire trucks leave",fb:"Wait for the building's All Clear, not the trucks."}]},
  {type:'choice',img:'smokestair',q:"Smoke is filling the stairwell you planned to use.",opts:[
   {t:"Use another stairwell or a crossover section, and close the door behind you",ok:1,fb:"Six of ESQ's 8 stairwells have crossover sections for exactly this."},
-  {t:"Cover your mouth and keep going down, since it's the shortest way",fb:"Smoke can overcome you in a few breaths, and it gets thicker as it rises and spreads. Use another stairwell or a crossover."},
+  {t:"Cover your mouth and keep going down, since it's the shortest way",fb:"Don't go through smoke. Use another stairwell or a crossover section."},
   {t:"Take the elevator instead",fb:"Elevators return to the main floor and stop during an alarm."}]},
  {type:'choice',img:'missing',q:"At the muster point, you realize a colleague who was in the washroom isn't there.",opts:[
   {t:"Tell your Floor Warden or Security right away",ok:1,fb:"Floor Wardens report to Security at the 103 Street south entrance on anyone who may still be inside."},
@@ -1258,7 +1328,7 @@ const M=[
  {type:'choice',img:'crutches',q:"Who should Priya tell, so a plan is in place before any alarm?",opts:[
   {t:"Her manager or the Floor Warden",ok:1,fb:"It's up to Priya to speak up. The Floor Warden assigns her two helpers, and Security is told so they can brief the fire department when it arrives."},
   {t:"No one. Security checks every floor during an alarm",fb:"Nobody can plan for someone they don't know about. Priya needs to tell her manager or Floor Warden."},
-  {t:"The fire department, by calling 911 now",fb:"911 is for emergencies. Security passes this on to the fire department when they arrive."}]},
+  {t:"Her teammates, so someone can help her on the day",fb:"A kind offer isn't a plan. Her manager or the Floor Warden makes sure two helpers are assigned ahead of time."}]},
  {type:'choice',img:'lobby',q:"The alarm sounds. What does Priya do?",opts:[
   {t:"Take the stairs slowly, holding the rail",fb:"People who need help on stairs don't evacuate down them on their own. They wait in the elevator lobby for emergency responders."},
   {t:"Take the elevator down",fb:"Elevators go to the main floor and stop during an alarm. They aren't used to evacuate."},
@@ -1313,7 +1383,7 @@ const M=[
   {t:"Tell Security you're out",ok:1,fb:"That stops responders from searching for you."}]},
  {type:'choice',img:'car',q:"9:05 PM. It's dark and your car is a block away.",opts:[
   {t:"Ask Security for a Safe Walk",ok:1,fb:"It's free within two blocks of ESQ. Call 780-428-1541 or visit the desk, ideally an hour ahead."},
-  {t:"Call 911 for an escort",fb:"911 is for emergencies. Safe Walk is the service for this."}]},
+  {t:"Walk fast and stay on the phone with a friend",fb:"That's better than nothing, but you'd still be on your own. Safe Walk is the service for this."}]},
  {type:'choice',img:'doors',q:"7:30 PM. Someone you don't recognize is trying office doors down the hall.",opts:[
   {t:"Ask them what they're looking for",fb:"Don't confront. Keep a safe distance."},
   {t:"Stay at a distance and call Security at 780-428-1541",ok:1,fb:"Trying several doors is a classic warning sign. Security can check safely."}]},
@@ -1329,7 +1399,7 @@ const M=[
  {type:'choice',img:'lightsout',q:"What do you do?",opts:[
   {t:"Evacuate everyone right away",fb:"A power cut alone isn't an evacuation. If one is needed, the alarm will sound."},
   {t:"Turn off equipment, keep the group in place, and wait for building management",ok:1,fb:"That eases the load when power returns. Emergency lighting runs on a generator for up to 24 hours."},
-  {t:"Take the group down in the elevator",fb:"Don't use elevators in an emergency."}]},
+  {t:"Carry on with the session by the emergency lights",fb:"The first move in a power cut is to turn off equipment, then wait for building management."}]},
  {type:'choice',img:'storm',q:"A tornado warning is issued. Your room has a wall of windows and the wind is picking up.",opts:[
   {t:"Send everyone home before it hits",fb:"If roads are dangerous, staying is safer. Be prepared to ride out the storm in the building."},
   {t:"Move away from the windows and take cover in a stairwell or under sturdy furniture if glass may break",ok:1,fb:"Protect your head and neck. Report weather emergencies to Security and follow building staff."},
@@ -1357,11 +1427,11 @@ const M=[
   {t:"Move it out of the way",fb:"Don't touch it."}]}
  ],recap:["Keep the caller talking, note everything, leave the line open.","Call 911, then Security, from another phone.","Suspicious package: don't touch. Tell Security where, why and what."]},
 {id:'downtown',icon:'city',title:'Downtown smarts',blurb:"Street and LRT situations, and who can help.",steps:[
- {type:'story',time:'Tuesday · 8:05 AM',title:'Walking in from the LRT',text:"ESQ sits in a busy, diverse part of downtown. The sidewalks and the LRT are City jurisdiction, so Security's authority stops at the doors."},
+ {type:'story',time:'Tuesday · 8:05 AM',title:'Walking in from the LRT',text:"ESQ sits in a busy, diverse part of downtown. The sidewalks and the LRT are City jurisdiction, so Security's authority is limited outside the building."},
  {type:'choice',img:'overdose',q:"Someone slumped on the sidewalk is barely breathing. You think it's an overdose.",opts:[
   {t:"Call ESQ Security and let them handle it",fb:"It's a medical emergency, and Security's authority is limited outside. Call 911 first."},
   {t:"Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to",ok:1,fb:"Naloxone kits are at the Security desk, main floor, by the elevators. Give 911 the nearest intersection."},
-  {t:"Keep walking. It's outside the building",fb:"An overdose is an emergency wherever it happens."}]},
+  {t:"Call 211 and press 3 for Crisis Diversion",fb:"Crisis Diversion is for someone who isn't in immediate danger. Barely breathing is an emergency: call 911."}]},
  {type:'choice',img:'intox',q:"Someone near the entrance is very intoxicated and confused, but not in danger.",opts:[
   {t:"Call 211 and press 3 for Crisis Diversion",ok:1,fb:"That 24/7 team is set up for exactly this."},
   {t:"Call 911",fb:"Keep 911 for emergencies, for example if the person becomes unresponsive."},
@@ -1400,7 +1470,7 @@ const M=[
   {t:"Submit a U of A incident report as a near miss, and tell your supervisor",ok:1,fb:"Near-miss reports get hazards fixed before someone gets hurt."}]},
  {type:'choice',img:'lrt',q:"Someone is harassing riders on the LRT platform under ESQ.",opts:[
   {t:"Call or text ETS Transit Watch: 780-442-4900",ok:1,fb:"ETS covers the LRT. If anyone is in danger, call 911."},
-  {t:"Call ESQ Security",fb:"The LRT is City jurisdiction. ETS can respond there."}]}
+  {t:"Call ESQ Security",fb:"Security can pass it on, but the LRT is City jurisdiction. Transit Watch reaches ETS directly."}]}
  ],recap:["Get the MyUAlberta app: it covers all campuses, wherever you are.","Red X on Alertus? Log an IST ticket. Updates come by email or the website.","Close call? File a U of A incident report and tell your supervisor."]},
 {id:'final',icon:'trophy',title:'Everyday Safe challenge',blurb:"Match the numbers, then 10 rapid-fire situations.",final:1,steps:()=>[
  {type:'pairs',q:"Match each contact to its number.",pairs:[["Emergency","911"],["ESQ Security","780-428-1541"],["ClikFix","1-866-254-5349"],["ETS Transit Watch","780-442-4900"],["Police non-emergency","780-423-4567"]]},
@@ -1431,7 +1501,7 @@ const LEARN={
  room:[
   {i:'stairs',t:'Keep escape routes clear',p:["Stairwell doors stay <b>closed</b>.","Exits, hallways, extinguishers and pull stations stay <b>clear</b>.","Running a session? <b>Point out the stairwells</b>."]},
   {i:'spr',t:'Respect the sprinklers',p:["<b>Nothing hangs</b> from sprinkler heads or pipes.","Keep items <b>18 inches</b> below and around sprinklers."]},
-  {i:'bolt',t:'Power, safely',p:["Cords: <b>protected</b>, never under rugs or across walkways.","<b>No space heaters.</b> Power bars need circuit protection.","Can't fix it? Report to <b>ClikFix: 1-866-254-5349</b>."],x:["Replace frayed or cracked wiring.","Breaker tripped? Stop using that device and report it.","ClikFix also takes propped fire doors and exit lights that are out."]},
+  {i:'bolt',t:'Power, safely',p:["Cords: <b>protected</b>, never under rugs or across walkways.","<b>Avoid space heaters.</b> Power bars need circuit protection.","Can't fix it? Report to <b>ClikFix: 1-866-254-5349</b>."],x:["Replace frayed or cracked wiring.","Breaker tripped? Stop using that device and report it.","ClikFix also takes propped fire doors and exit lights that are out."]},
   {i:'flame',t:'Less fuel, no smoking',p:["Don't let <b>paper and boxes</b> pile up.","ESQ is <b>non-smoking</b>. See smoking? Tell Security."]}],
  fire:[
   {i:'pin',t:'Know your safety gear',p:()=>["Know your nearest <b>pull station, exits and extinguisher</b>.","Extinguishers: <b>every main hallway, stairwell and mechanical room</b>.",`<b>Help station</b> (straight to Security): ${F().help}.`]},
@@ -1483,12 +1553,12 @@ const LEARN={
 };
 const HZIMG='img/478125b615.webp';
 const HZ=[
- {id:'shelf',n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler, and keep 18 inches clear around it.",px:12.6,py:17.5,rx:5,ry:10},
+ {id:'shelf',n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler head or pipe.",px:12.6,py:17.5,rx:5,ry:10},
  {id:'banner',n:'Welcome banner',d:"Tied to the sprinkler heads.",haz:1,why:"Nothing hangs from sprinklers or pipes. It can stop them spraying in a fire.",px:47.8,py:18,rx:14,ry:6},
  {id:'tv',n:'Screen on the wall',d:"Mounted on the wall.",haz:0,why:"Fine. It isn't blocking an exit or any safety equipment.",px:6.7,py:45,rx:2.4,ry:15},
  {id:'rug',n:'Projector on the rug',d:"Its cord is stretched across the rug to the wall outlet.",haz:1,why:"Cords must be protected from damage and never stretched across the floor where people walk. Route it along the wall.",px:16.5,py:51,rx:7.5,ry:14},
  {id:'table',n:'Meeting table and chairs',d:"Set up in the middle of the room.",haz:0,why:"Fine. The table and chairs leave the door and walkways clear.",px:47.8,py:43.5,rx:16,ry:18},
- {id:'heater',n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"No space heaters at ESQ. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
+ {id:'heater',n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"ESQ's guidance is to avoid space heaters. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
  {id:'chair',n:'Spare chair',d:"Set against the wall.",haz:0,why:"Fine. It isn't blocking an exit, a corridor or safety equipment.",px:78,py:44.5,rx:3.5,ry:7},
  {id:'cart',n:'Catering cart',d:"Parked right beside the exit door.",haz:1,why:"Exits and the routes to them must stay clear.",px:66,py:70,rx:4.5,ry:9},
  {id:'door',n:'Exit door',d:"Propped open with a doorstop.",haz:1,why:"Don't prop doors on exit routes open. Closed doors hold back fire and smoke.",px:76.5,py:82,rx:3.5,ry:10},
@@ -1831,7 +1901,7 @@ const WORKED={
   opts:[['Move the box into the storage room, then check the hallway is clear',1,'Right. Removing the hazard is elimination, the strongest control. Then reassess: is the walkway clear now?'],['Put a "Watch your step" sign beside it',0,'A sign is an administrative control. It\'s weaker, and the box can simply be moved.'],['Ask people to be careful in the hallway',0,'Reminders rely on people remembering. Remove the hazard if you can.']]},
  'u-report':{title:'The broken chair',text:'A colleague\'s chair wheel snaps and she drops to the floor. She\'s not hurt and laughs it off.',
   steps:[['Make it safe.','No one is hurt. Move the broken chair out of use so nobody else sits on it.'],['Is it an incident?','Yes. An unplanned event that could have caused injury counts, even with no injury.']],
-  opts:[['Tell your supervisor, and file the U of A incident report form today',1,'Right. Near misses and incidents get reported the same day, so the hazard gets fixed.'],['Skip the report, since nobody was hurt',0,'Near misses count. Unreported hazards hurt the next person.'],['Call 911',0,'No one is hurt and it isn\'t an emergency. Tell your supervisor and report it.']]},
+  opts:[['Tell your supervisor, and file the U of A incident report form today',1,'Right. Near misses and incidents get reported the same day, so the hazard gets fixed.'],['Skip the report, since nobody was hurt',0,'Near misses count. Unreported hazards hurt the next person.'],['Put a note on the chair and leave it at that',0,'Taking it out of use is right, but it\'s still an incident. Tell your supervisor and report it.']]},
  'u-psych':{title:'The wrong room',text:'In a project meeting, a teammate says, "I think I booked the wrong room for Thursday\'s workshop." The lead sighs loudly.',
   steps:[['Notice the moment.','Someone just raised a mistake. How the team responds decides whether she speaks up next time.'],['Know what helps.','Dismissed concerns make mistakes go quiet. Thanking people and acting keeps speaking up safe.']],
   opts:[['Thank her for catching it, and help find a fix for the room',1,'Right. Thank them, then act on it. That\'s what makes a team psychologically safe.'],['Say nothing. It\'s the lead\'s meeting',0,'Anyone can respond. Silence after a sigh reads as dismissal.'],['Make a joke about it so the moment passes',0,'Jokes at someone\'s expense can humiliate. People should never be humiliated for speaking up.']]}};
@@ -1853,7 +1923,7 @@ const UFULL={1:'Morning',2:'At your desk',3:'When something happens',4:'With you
 /* m: an existing ESQ lesson (cards + curated practice); cards: [learnKey, index]; bank: extra bank items; n: how many more bank items to draw */
 const LESSONS=[
  {id:'1-1',u:1,title:'Out by the stairs',goal:'Get from your desk to the muster point.',icon:'stairs',m:'evac',mis:'stairs'},
- {id:'1-2',u:1,title:'Read your floor plan',goal:'Find your stairwells, rescue spot and AED.',icon:'path',m:'plan',bank:['plan-05','plan-09'],mis:'stairs'},
+ {id:'1-2',u:1,title:'Read your floor plan',goal:'Find your stairwells, rescue spot and AED.',icon:'path',m:'plan',bank:['plan-09'],mis:'stairs'},
  {id:'1-3',u:1,title:'Spot a fire',goal:'Act in the right order if you find a fire.',icon:'flame',m:'fire'},
  {id:'1-4',u:1,title:'Help a teammate out',goal:"Support a colleague who can't use the stairs.",icon:'help',m:'mobility',bank:['mobility-f01']},
  {id:'2-1',u:2,title:'Spot the hazards',goal:'Find and fix, or report, hazards in a room.',icon:'flip',m:'room',mis:'cords'},
@@ -1876,7 +1946,14 @@ const LESSONS=[
  {id:'5-1',u:5,title:'Working late or alone',goal:'Check in with Security and plan for working alone.',icon:'moon',m:'late',bank:['late-f01']},
  {id:'5-2',u:5,title:'Downtown and the way home',goal:'Choose the right contact and get to your car or train safely.',icon:'city',m:'downtown',bank:['downtown-f01'],mis:'safewalk'}];
 const FINALL={id:'final',u:0,title:'Final challenge: who to call, fast',goal:'Pick the right contact fast, then work through a real situation.',icon:'trophy',final:1};
-const ALL=LESSONS.concat([FINALL]);
+/* Optional practice sets ("More practice"). Reference detail that no unit, badge or the final challenge depends on.
+   Bank questions whose lesson is "x.N" belong to set x-N; "from" keeps the lesson they came from. */
+const EXTRAS=[
+ {id:'x-1',u:0,extra:1,title:'Around the building',goal:'Extra detail on extinguishers, floor-plan symbols, ventilation and storm procedures.',icon:'pin'},
+ {id:'x-2',u:0,extra:1,title:'Numbers and alerts',goal:'Phone numbers from memory, and how each alert channel is used.',icon:'phone'},
+ {id:'x-3',u:0,extra:1,title:'How safety is managed at the U of A',goal:'The terms and lists behind hazard control, worker rights and reporting.',icon:'book'},
+ {id:'x-4',u:0,extra:1,title:'Training and records',goal:'Which safety training applies to whom, and what to do with your record.',icon:'card'}];
+const ALL=LESSONS.concat([FINALL],EXTRAS);
 const LBY=id=>ALL.find(l=>l.id===id);
 const unitL=n=>LESSONS.filter(l=>l.u===n);
 const coreDone=()=>LESSONS.filter(l=>l.u<=4).every(l=>S.done[l.id]);
@@ -1898,26 +1975,27 @@ const MISSIONS=[
  {id:'warden',t:'Know your Floor Warden',d:'Ask your manager. The name stays on this device only.',kind:'input',i:'user'}];
 const ALN={ok:'Green check: alerts will reach your computer.',x:'Red X: log an IST ticket so alerts reach your computer.',none:'Not visible: log an IST ticket, and install the MyUAlberta app.'};
 const BADGES=[
- {id:'first',n:'First lesson',d:'Finish any lesson',i:'star'},
- {id:'essentials',n:'First-week essentials',d:'Finish the five essentials lessons',i:'shield'},
- {id:'u1',n:'Know your way out',d:'Finish Unit 1',i:'stairs'},
- {id:'u2',n:'Prevent it',d:'Finish Unit 2',i:'flip'},
- {id:'u3',n:'Get help fast',d:'Finish Unit 3',i:'phone'},
- {id:'u4',n:'Safe to speak up',d:'Finish Unit 4',i:'help'},
- {id:'u5',n:'Heading home',d:'Finish Unit 5',i:'moon'},
- {id:'ready',n:'Everyday Safe',d:'Score 80% or more, first try, in the final challenge',i:'trophy'},
- {id:'kr4',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
- {id:'ret25',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
- {id:'field',n:'Out in the building',d:'Complete a field mission',i:'pin'},
+ {id:'first',img:'img/badge-first.webp',n:'First lesson',d:'Finish any lesson',i:'star'},
+ {id:'essentials',img:'img/badge-essentials.webp',n:'First-week essentials',d:'Finish the five essentials lessons',i:'shield'},
+ {id:'u1',img:'img/badge-u1.webp',n:'Know your way out',d:'Finish Unit 1',i:'stairs'},
+ {id:'u2',img:'img/badge-u2.webp',n:'Prevent it',d:'Finish Unit 2',i:'flip'},
+ {id:'u3',img:'img/badge-u3.webp',n:'Get help fast',d:'Finish Unit 3',i:'phone'},
+ {id:'u4',img:'img/badge-u4.webp',n:'Safe to speak up',d:'Finish Unit 4',i:'help'},
+ {id:'u5',img:'img/badge-u5.webp',n:'Heading home',d:'Finish Unit 5',i:'moon'},
+ {id:'ready',img:'img/badge-ready.webp',n:'Everyday Safe',d:'Score 80% or more, first try, in the final challenge',i:'trophy'},
+ {id:'kr4',img:'img/badge-kr4.webp',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
+ {id:'ret25',img:'img/badge-ret25.webp',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
+ {id:'field',img:'img/badge-field.webp',n:'Out in the building',d:'Complete a field mission',i:'pin'},
  {id:'field5',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
-const LEVELS=[['Newcomer','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
+const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
+const bimg=(b,cls)=>b.img?`<img class="${cls}" src="${b.img}" alt="" width="72" height="72" decoding="async">`:'';
 function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return BADGES.find(b=>b.id===id);}
 
 /* weekly episodes: a recurring cast, an ordinary ESQ moment, aligned with the bank's weekly themes */
 const EPIS=[
- {who:'Priya',time:'Monday · 8:52 AM',where:'2nd floor',text:"Priya is back from vacation and finds the stairwell she always uses taped off for painting. She stops at your desk: “So… which way would we go now?”"},
- {who:'Malik',time:'Thursday · 5:45 PM',where:'3rd floor',text:"It's already dark out. Malik is staying late to finish a report and asks if anyone else will be around after six."},
+ {who:'a colleague',time:'Monday · 8:52 AM',where:'2nd floor',text:"A colleague is back from vacation and finds the stairwell she always uses taped off for painting. She stops at your desk: “So… which way would we go now?”"},
+ {who:'a colleague',time:'Thursday · 5:45 PM',where:'3rd floor',text:"It's already dark out. A colleague is staying late to finish a report and asks if anyone else will be around after six."},
  {who:'Leila',time:'Tuesday · 7:55 AM',where:'Main floor',text:"Leila comes in through the 103 Street doors, stamping slush off her boots. The forecast says the storm gets worse by noon."},
  {who:'Jae',time:'Wednesday · 10:10 AM',where:'Copy room',text:"Jae is setting up for a workshop. The copy room is crowded with boxes, and someone has borrowed a space heater for the morning."},
  {who:'Raj',time:'Monday · 9:20 AM',where:'Team table',text:"A new light fixture hangs low over the team table. Raj stands up fast, just misses it, and laughs: “Nobody got hurt, right?”"},
@@ -1961,6 +2039,7 @@ const weekTheme=()=>BANK&&BANK.weeks.length?BANK.weeks[WEEK()%BANK.weeks.length]
 const epiOf=()=>EPIS[WEEK()%EPIS.length];
 
 function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
+  if(Array.isArray(q.img)&&q.img[0]){QIMG['bank-'+q.id]=q.img; b.img='bank-'+q.id;} // optional question image from bank.json: "img":["img/file.webp","alt text"]
   const f=q.format;
   if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
   const d=q[f];
@@ -1968,9 +2047,9 @@ function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
   if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),fb:escR(c.fb||'')}))});
   if(f==='order') return Object.assign(b,{type:'order',items:d.steps.map(escR),extra:d.distractor?[escR(d.distractor)]:[],fb:escR(d.fb||'')});
   if(f==='rank') return Object.assign(b,{type:'rank',items:d.items.map(i=>({t:escR(i.t),reason:escR(i.reason||'')}))});
-  if(f==='hotspot'){const img=/^plan-/.test(q.id)?['plan',q.id==='plan-08'?'3':(S.floor||'2')]:q.id==='alerts-f01'?['qv','redx']:null;
+  if(f==='hotspot'){const img=q.id==='plan-09'?['plan',(S.floor||'2')]:q.id==='alerts-f01'&&!b.img?['qv','redx']:null;
     const opts=shuffle(d.list_alternative).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')}));
-    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',hot:1,img2:img,opts,fb:escR(d.miss_fb||'')});}
+    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',img2:img,opts,fb:escR(d.miss_fb||'')});}
   if(f==='branching') return Object.assign(b,{type:'branch',title:escR(q.title||''),setup:escR(d.setup||''),nodes:d.nodes.map(n=>({id:n.id,prompt:escR(n.prompt),choices:shuffle(n.choices).map(c=>({t:escR(c.t),consequence:escR(c.consequence||''),next:c.next,good:!!c.good}))})),resolution:escR(d.resolution||'')});
   return null;}
 
@@ -1981,6 +2060,8 @@ const player=$('#player'), pBody=$('#pBody'), pMain=$('#pMain'), pPrev=$('#pPrev
 function workedSteps(id){const w=WORKED[id]; if(!w) return [];
   return [{type:'worked',title:w.title,text:w.text,steps:w.steps},{type:'choice',faded:1,q:`${w.title}: what's the expert's next step?`,opts:w.opts.map(([t,ok,fb])=>({t,ok,fb}))}];}
 function lessonPool(l){return BANK?BANK.questions.filter(q=>lessonOfQ(q)===l.id):[];}
+const isExtraQ=id=>!!(QB[id]&&/^x\./.test(QB[id].lesson));
+EXTRAS.forEach(l=>{l.flow=()=>lessonPool(l).slice().sort((a,b)=>a.id<b.id?-1:1).map(toItem).filter(Boolean);});
 function buildLesson(l,pickIds){
   if(l.flow){const body=l.flow().map(s=>s&&s.build?BUILD[s.build]():s).filter(Boolean); const LT=['teach','model','compare','explore'];
     return {steps:[{type:'intro',nl:body.filter(s=>LT.includes(s.type)).length,nq:body.filter(s=>!NONQ.includes(s.type)).length}].concat(body),picks:[]};}
@@ -2034,7 +2115,7 @@ function qmeta(){if(!PL) return ''; const n=PL.q.filter(s=>!NONQ.includes(s.type
 function renderStep(){
   setBar(); const it=PL.q[PL.view]; if(!it) return finish();
   pBody.innerHTML=''; let c=PL.cache[PL.view];
-  if(PL.view>0&&!PL.done){const l=PL.l, U=l&&UNITS[l.u-1]; const t=PL.kind==='episode'?'Keep Ready':l&&l.final?'Final challenge':(U?UFULL[U.n]:''); const sub=PL.kind==='episode'?`Week ${krWeekN()} episode`:l&&!l.final?`Lesson ${l.id.replace('-','.')} · ${l.title}`:'';
+  if(PL.view>0&&!PL.done){const l=PL.l, U=l&&UNITS[l.u-1]; const t=PL.kind==='episode'?'Keep Ready':l&&l.final?'Final challenge':l&&l.extra?'More practice':(U?UFULL[U.n]:''); const sub=PL.kind==='episode'?`Week ${krWeekN()} episode`:l&&l.extra?`Optional · ${l.title}`:l&&!l.final?`Lesson ${l.id.replace('-','.')} · ${l.title}`:'';
     pBody.insertAdjacentHTML('beforeend',`<div class="lhead" style="--uc:${l&&l.u?uc(l.u):'var(--a1)'}"><button type="button" class="lback" aria-label="Back to the previous screen">${ic('back',22,2.6)}</button><div><p class="lt">${t}</p><p class="ls">${sub}</p></div></div>`); $('.lback',pBody).onclick=()=>pPrev.onclick();}
   if(!c){const box=document.createElement('div'); box.style.cssText='display:grid;gap:16px'; PL.cache[PL.view]=c={el:box,eval:null}; pBody.appendChild(box); PL.cur=c; (R[it.type]||R.choice)(it,box);}
   else {pBody.appendChild(c.el); PL.cur=c;}
@@ -2077,25 +2158,25 @@ const markL=(t,c)=>`<br><span class="mark-l ${c}">${t}</span>`;
 const R={};
 const uc=n=>`var(${(UNITS[n-1]||{c:'--uf'}).c})`;
 R.intro=(it,el)=>{const l=PL.l, u=UNITS[l.u-1];
-  const img=l.m&&INTROIMG[l.m]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${INTROIMG[l.m][0]}" alt="${esc(INTROIMG[l.m][1])}"></figure>`:'';
+  const img=''; // lesson intro pictures removed at Laura's request (Dec 2026); INTROIMG data is kept
   el.style.setProperty('--uc',uc(l.u));
-  el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
+  el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':l.extra?'More practice · Optional':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
    <h2 class="qh">${l.title}</h2>
-   <div class="goalbox"><b>After this lesson you can:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}</div>
+   <div class="goalbox">${l.extra?`<b>In this set:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}`:`<b>After this lesson you can:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}`}</div>
    <ul class="chips">${it.nl?`<li>${ic('book',16)} ${it.nl} screen${it.nl>1?'s':''} to learn</li>`:''}<li>${ic('target',16)} ${it.nq} practice item${it.nq>1?'s':''}</li><li>About ${l.final?5:Math.max(3,Math.round((it.nl*25+it.nq*30)/60))} min</li></ul>
    ${img}
-   <p class="muted">${l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
+   <p class="muted">${l.extra?'These are extra questions on detail you can always look up. They don\'t count toward a unit, a badge or the final challenge.':l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
 R.teach=(it,el)=>{const pts=typeof it.c.p==='function'?it.c.p():it.c.p, ttl=typeof it.c.t==='function'?it.c.t():it.c.t, fl=S.floor||'2', vk=it.vkey;
   const vis=LIMG[vk]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${LIMG[vk][0]}" alt="${esc(LIMG[vk][1])}"></figure>`:vk==='plan-1'?`<figure class="vis plan-img"><img loading="lazy" decoding="async" src="${VPLAN[fl]}" alt="ESQ emergency plan for the ${F().name}, showing emergency stairwells, exit doors, the mobility rescue location${fl==='4'?'':' and AED locations'}."></figure>`:VIS[vk]?`<figure class="vis" style="--c:${uc(PL.l.u)}"><svg viewBox="0 0 320 180" role="img" aria-label="${esc(VIS[vk][0])}">${VIS[vk][1]}</svg></figure>`:'';
   const xs=typeof it.c.x==='function'?it.c.x():it.c.x;
   el.innerHTML=`<p class="tag">${ic('book',16,3)} Learn · ${it.n} of ${it.of}</p><h2 class="qh">${ttl}</h2>${vis}
    <ul class="tpts">${pts.map(x=>`<li><span class="dot">${ic('check',14,3.2)}</span><span>${x}</span></li>`).join('')}</ul>
    ${xs&&xs.length?`<details class="more"><summary>More detail</summary><ul>${xs.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}`;};
-R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>
+R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>${it.simg?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${it.simg[0]}" alt="${esc(it.simg[1])}"></figure>`:''}
   <ol class="wsteps">${it.steps.map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join('')}<li><b>Your turn.</b> Choose the next step on the next screen.</li></ol>`;};
 R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic('check',16,3)} Learn · done</p><h2 class="qh">Your turn: ${it.nq} practice item${it.nq>1?'s':''}</h2><p class="muted">Keep in mind:</p><ul class="chips">${it.titles.map(t=>`<li>${t}</li>`).join('')}</ul>`;};
 R.story=(it,el)=>{const m=PL.l&&PL.l.m;
-  el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>${(()=>{const S_=it.simg||(m&&STORYIMG[m]); return S_?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${S_[0]}" alt="${esc(S_[1])}"></figure>`:'';})()}`;};
+  el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
 function optBtn(o,k){const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.key=k+1; b.setAttribute('aria-pressed','false'); b.innerHTML=`<span class="key" aria-hidden="true">${'ABCDEFGH'[k]}</span><span class="ot">${o.t}${o.sub?`<span class="sub">${o.sub}</span>`:''}</span>`; return b;}
 R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.className='opts'+(it.type==='dialogue'?' say':''); box.setAttribute('role','group'); box.setAttribute('aria-label','Options'); let sel=null;
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});
@@ -2295,15 +2376,15 @@ QIMG.firepull=['img/fire-pull.webp','On her way out, a colleague pulls the handl
 QIMG.firecall=['img/fire-call.webp','On the phone with a 911 dispatcher, a colleague points to the room on a wall floor plan where the fire is, while smoke seeps under a closed door down the hall.'];
 QIMG.firestairs=['img/fire-stairs.webp','A colleague walks down an emergency stairwell, holding the handrail.'];
 INTROIMG.mobility=['img/intro-mobility2.webp','A colleague pushes a teammate in a wheelchair past the stairwell door to the elevator lobby, marked with a wheelchair sign.'];
-QIMG.escalator=['img/escalator-faster.webp','One colleague points toward the escalators as a way out while another looks on, unsure.'];
-QIMG.smokestair=['img/smoke-stair2.webp','Smoke fills the window of a closed stairwell door. An arrow points down the hallway to another exit door.'];
-QIMG.missing=['img/missing3.webp','A muster point sign on the LRT station platform, with a thought bubble wondering about a colleague still in the washroom.'];
-QIMG.route3f=['img/route-3f.webp','Cutaway of a building: an alarm sounds in a top-floor meeting room, and a green arrow runs from the room down the hall, into the stairwell, out the ground floor exit and to the muster point sign outside.'];
+QIMG.escalator=['img/escalator-faster.webp','In an atrium, one colleague points toward a pair of escalators while the colleague beside him looks unsure.'];
+QIMG.smokestair=['img/smoke-stair2.webp','A closed stairwell door in a corridor. Grey smoke fills the door\'s window and seeps out underneath.'];
+QIMG.missing=['img/missing3.webp','A group of colleagues gathers on a transit platform beside a sign with a group-of-people symbol. One colleague faces the group, counting on her fingers.'];
+QIMG.route3f=['img/route-3f.webp','An empty meeting room with the chairs pushed back and the door open to the corridor. A red alarm light flashes on the wall outside.'];
 delete INTROIMG.room;
 QIMG.extinguisher=['img/extinguisher-q.webp','A small fire smoulders in a wastebasket next to a photocopier, with a fire extinguisher in a wall cabinet and an alarm station nearby.'];
 QIMG.kitchfire=['img/kitchenette-fire.webp','Flames and thick smoke rise from a toaster in an empty office kitchenette. A fire extinguisher and a fire alarm are on the wall beside the open door.'];
 QIMG.unwell=['img/unwell.webp','A participant sits on a stool looking unwell while a colleague stands nearby, concerned.'];
-QIMG.deskrow=['img/deskrow-illustration.webp','A colleague at a desk in the middle of a long row studies a floor plan showing two escape routes, one at each end.'];
+QIMG.deskrow=['img/deskrow-illustration.webp','A row of five identical desks. The lamp on the middle desk is switched on.'];
 QIMG.mob1=['img/mob1.webp','A colleague on crutches talks with her manager in his office.'];
 QIMG.thinking=['img/thinking.webp','A colleague at their desk pauses to think, surrounded by question marks.'];
 QIMG.gear=['img/desk-find.webp','An empty desk with a computer, notebook and mug, surrounded by question marks.'];
@@ -2322,12 +2403,12 @@ const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","Hold the
 const FIRE=["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"];
 const L11=()=>[
  {type:'model',kicker:'Demonstrate',title:'Priya gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Priya is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
-  steps:[{img:'grab',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
-   {img:'evac',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
-   {img:'pushbar',act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
-   {img:'levels',act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
-   {img:'outside',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
-   {img:'quiet',act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
+  steps:[{act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
+   {act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
+   {act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
+   {act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
+   {act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
+   {act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Priya's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Stairs only, main floor exit, upper LRT platform, then wait for the All Clear."},
  bridgeS(5,['Stairs, not elevators','Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
@@ -2381,7 +2462,7 @@ const L14=()=>[
  bridgeS(4,['Tell your manager or Floor Warden','Two helpers','Elevator lobby, then wait']),
  Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[0],{img:'mobq1'}), Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[1],{img:'mobq2'}),
  Object.assign(BQ('mobility-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
- Object.assign(MS('mobility','alone')||{},{img:''})];
+ MS('mobility','alone')];
 LBY('1-1').flow=L11; LBY('1-2').flow=L12; LBY('1-3').flow=L13; LBY('1-4').flow=L14;
 LBY('1-4').bank=[];
 
@@ -2391,7 +2472,7 @@ const CONSEQ={
  "Take the nearest emergency stairwell, and take your colleague with you":"Within seconds you're both in a stairwell built for this, and you close the door behind you.",
  "Wait for an elevator":"It never comes. During an alarm the elevators return to the main floor and stop, so you lose minutes waiting.",
  "Use another stairwell or a crossover section, and close the door behind you":"You reach clear air in another stairwell, and the closed door keeps the smoke from following you.",
- "Cover your mouth and keep going down, since it's the shortest way":"The smoke gets thicker as you go and can overcome you in a few breaths. You'd have to turn back with less time and less air.",
+ "Cover your mouth and keep going down, since it's the shortest way":"The smoke gets thicker as you go. You'd have to turn back with less time.",
  "Take the elevator instead":"It won't come. During an alarm the elevators return to the main floor and stop.",
  "Go back in once it's quiet":"You'd be back inside before staff have checked and reset the building. If the danger isn't over, you're now inside it.",
  "Wait for the All Clear signs outside and the public address (PA) announcement":"You go back in only once Security or a Floor Warden confirms it's safe.",
@@ -2411,7 +2492,7 @@ const CONSEQ={
  "Only if she uses a wheelchair":"Priya skips the plan, and when the alarm sounds no one knows she needs help.",
  "Her manager or the Floor Warden":"The Floor Warden assigns two helpers, and Security can brief the fire department when it arrives.",
  "No one. Security checks every floor during an alarm":"Nobody plans for her. In an alarm, responders don't know someone on your floor is waiting for help.",
- "The fire department, by calling 911 now":"911 is for emergencies, not planning. Priya still has no helpers on her floor.",
+ "Her teammates, so someone can help her on the day":"On the day, the teammate who offered is at an appointment. Nobody else knows Priya needs help.",
  "Go to the elevator lobby, call 911 with your floor and location, and wait":"Responders know exactly where you are, and that's where they come.",
  "Wait at your desk":"Responders look in the elevator lobby, so it takes them longer to find you.",
  "Try the stairs slowly, holding the rail":"On an injured knee, in a stairwell, you risk a fall with no one around to help.",
@@ -2440,12 +2521,12 @@ const CQM={
    "Call Security":"Security doesn't repair circuits. You lose time before the problem reaches ClikFix."},
   5:{"Point out the nearest emergency stairwells":"If the alarm sounds, 30 people already know which way to go.",
    "Leave it to the Floor Warden":"The Floor Warden may not be in your room. Visitors who don't know ESQ head for the elevators.",
-   "Read the emergency booklet aloud":"It takes minutes and people tune out. They still don't know which door to use."},
+   "Tell people to follow you if the alarm sounds":"The alarm sounds while you're down the hall. Thirty people wait for you instead of leaving."},
   6:{"Report it to Security":"Security deals with it. ESQ is non-smoking, and careless smoking is a major cause of fires.",
    "Ask them to finish it outside, and leave it at that":"It may happen again tomorrow, and no one who can act on it knows."}},
  notfire:{1:{"Evacuate everyone right away":"You lead 20 people into dim stairwells with no alarm and no reason to leave. If you need to go, the alarm will sound.",
    "Turn off equipment, keep the group in place, and wait for building management":"The emergency lights hold, equipment is protected when power comes back, and you get clear instructions.",
-   "Take the group down in the elevator":"With the power out, the elevator could stop between floors with your group inside."},
+   "Carry on with the session by the emergency lights":"The projector and laptops are still switched on when the power comes back, and nobody is listening for building instructions."},
   2:{"Send everyone home before it hits":"People end up outside or on the roads just as the storm arrives.",
    "Move away from the windows and take cover in a stairwell or under sturdy furniture if glass may break":"If the glass breaks, no one is near it, and heads and necks are protected.",
    "Stay put and watch the conditions":"Watching from the window puts you right where breaking glass would land."},
@@ -2478,13 +2559,13 @@ const CQM={
   4:{"No need to report it":"The shelf stays as it is, and next time the box may land on someone.",
    "Submit a U of A incident report as a near miss, and tell your supervisor":"The shelf gets fixed before anyone gets hurt."},
   5:{"Call or text ETS Transit Watch: 780-442-4900":"ETS, who are responsible for the LRT, send help to the platform.",
-   "Call ESQ Security":"Security's authority stops at the doors. They'd have to pass it on, so help takes longer."}},
+   "Call ESQ Security":"Security's authority is limited outside. They'd have to pass it on, so help takes longer."}},
  late:{2:{"Just your name":"Security knows you're in the building, but not where, how to reach you, or when to check on you.",
    "Your name, exact location, phone number and when you'll leave":"If something happens, Security knows exactly where you are and when to check on you."},
   3:{"Head home":"Responders may search the building for you, putting themselves at risk.",
    "Tell Security you're out":"Responders know you're safe and don't go looking for you."},
   4:{"Ask Security for a Safe Walk":"Someone walks with you to your car. It's free within two blocks.",
-   "Call 911 for an escort":"911 is for emergencies and doesn't provide escorts. You'd still be walking alone."},
+   "Walk fast and stay on the phone with a friend":"Your friend can hear you, but nobody is with you. Security would have walked you to your car."},
   5:{"Ask them what they're looking for":"You're now face to face, alone and after hours, with someone who may be up to something.",
    "Stay at a distance and call Security at 780-428-1541":"An officer checks it out, and you stay out of reach."},
   6:{"Call Security, tell them they need to leave because they're trespassing, then call 911 and stay on the line":"Security and police are on the way, and the person knows they have to leave.",
@@ -2493,7 +2574,7 @@ const CQM={
    "Tell Security right away":"Security can assess the threat, keep watch, and bring in police if needed."}},
  downtown:{1:{"Call ESQ Security and let them handle it":"Minutes pass before anyone calls 911, and with an overdose, minutes matter.",
    "Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to":"Paramedics are on the way, and naloxone can help while you wait.",
-   "Keep walking. It's outside the building":"Someone who is barely breathing may not survive without help."},
+   "Call 211 and press 3 for Crisis Diversion":"The Crisis Diversion team isn't an ambulance, and this person needs one now."},
   2:{"Call 211 and press 3 for Crisis Diversion":"A crisis team comes to help them, and 911 stays free for emergencies.",
    "Call 911":"They're not in danger, so 911 isn't the right line. Crisis Diversion is built for this.",
    "Ask them firmly to move along":"Someone confused may not understand you, and they still don't get help."},
@@ -2514,10 +2595,10 @@ QIMG.coffeecall=['img/coffee-call.webp','At her desk, a colleague calmly calls o
 QIMG.coffeesay=['img/coffee-say.webp','Seated at her desk, a colleague speaks calmly into the phone, beside a floor plan with her suite highlighted, while a visitor nearby keeps shouting.'];
 QIMG.coffeedetail=['img/coffee-detail.webp','Still on the phone at her desk, a colleague stays calm and keeps the conversation casual while the shouting visitor stands between her desk and the open office door.'];
 QIMG.coffeelock=['img/coffee-lock.webp','A colleague has locked herself in an office and calls for help, while in the hallway outside the visitor shouts at the locked door and another colleague steers coworkers away down the corridor.'];
-STORYIMG.coffee=['img/visitor-story.webp','In an office, an agitated visitor shouts and gestures at a colleague standing by her desk. The visitor is between her and the office door.'];
+STORYIMG.coffee=["img/coffee-agitated-visitor.webp","In an office, an agitated visitor shouts with both hands raised. He stands between the desk, where a laptop sits open at an empty chair, and the door."];
 QIMG.visitor=STORYIMG.coffee;
-QIMG.buildcall=['img/coffee-build.webp','Seated at her desk, a colleague calls on the desk phone while an agitated visitor shouts between her and the office door.'];
-QIMG.sechears=['img/security-hears.webp','A colleague at her desk calmly talks on the desk phone while working on her laptop.'];
+QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor shouts with both hands raised, standing beside a small table with a desk phone on it."];
+QIMG.sechears=["img/coffee-security-hears.webp","Seated at a desk in an office, a colleague holds a desk phone to their ear and talks calmly. The office door behind them is closed."];
 STORYIMG.room=['img/room-story.webp','A meeting room set up with rows of chairs facing a projector screen, a coffee urn on a side table, a fire extinguisher on the wall and the door to the hallway propped open under an exit sign.'];
 QIMG.lunchroom=['img/lunchroom.webp','In the lunchroom, one colleague calls 911 while another helps a colleague who has slumped over the table.'];
 QIMG.lunchroom2=['img/lunchroom2.webp','The caller gives the location details while writing them on a notepad; a colleague stays beside the unwell person.'];
@@ -2531,6 +2612,40 @@ QIMG.spill=['img/spill2.webp','A chemical container has spilled onto the tiled f
 QIMG.entrance=['img/entrance.webp','Near the main entrance, a visitor lies on the tiled floor while a colleague calls 911 and another signals for help.'];
 QIMG.entrance911=['img/entrance911.webp','A colleague gives the entrance location to the 911 dispatcher while another staff member keeps the doorway clear.'];
 QIMG.callsec=['img/callsec.webp','A colleague makes a calm phone call while seated, next to five blank answer tiles.'];
+QIMG.facilitate=['img/room-workshop.webp','Four workshop participants sit at two tables, one of them using a wheelchair, looking toward the front of the room. An emergency floor plan is posted on the wall beside a closed door.'];
+QIMG.alone=['img/mobility-alone.webp','An empty office in the evening, dark outside the window, with a knee brace left on the desk chair. In the hallway, a fire alarm light flashes beside an open stairwell door.'];
+QIMG.boxhall=['img/control-box-hallway.webp','In a narrow hallway leading to the kitchen, a colleague carrying a hot drink steps around a box of printer paper left on the floor.'];
+QIMG.lightsout=["img/notfire-lights-out.webp","A workshop room in dim light with the ceiling lights off. An emergency light on the wall glows over empty tables and chairs."];
+QIMG.storm=["img/notfire-storm-window.webp","A large window with a long crack branching across the glass. Outside, trees bend in the wind and leaves blow past."];
+QIMG.shelter=["img/notfire-shelter-in-place.webp","Two panels side by side. On the left, a person stands calmly in a room with the door and window closed. On the right, a container lies tipped over in a hallway, spilling a pool of bright liquid that gives off fumes."];
+QIMG.flood=["img/notfire-kitchenette-leak.webp","A kitchenette with a sink set in a long counter. Water runs out from under the sink cabinet and spreads in a wide pool across the floor."];
+QIMG.icy=["img/notfire-icy-roads.webp","Seen through a wide window, a road glazed with ice curves between snow-covered lawns and trees. A single car sits in a parking area beside it."];
+QIMG.shout=["img/coffee-visitor-shouting.webp","At a reception desk, a visitor leans forward and shouts, stepping toward a staff member who is seated at her laptop with a desk phone beside her."];
+QIMG.bombcheck=["img/threats-checklist.webp","A clipboard holding a blank checklist with four empty tick boxes."];
+QIMG.bomborder=["img/threats-order-steps.webp","Three pages in a row, numbered 1, 2 and 3."];
+QIMG.boxsusp=["img/threats-box-hallway.webp","A taped cardboard box sits on the floor against the wall of an empty office hallway, between two closed doors."];
+QIMG.channels=["img/alerts-channels.webp","Three ways a message can reach you, side by side: a laptop, a smartphone and an envelope."];
+QIMG.redx=["img/alerts-red-x.webp","A computer monitor. In the bottom-right corner of the screen, a bell icon labelled Alertus has a red X beside it."];
+QIMG.over=["img/alerts-over-phone.webp","A smartphone with a large question mark on its screen."];
+QIMG.boxfell=["img/report-box-fell.webp","A storage room with shelves full of boxes. One taped box sits on the floor in front of the shelves."];
+QIMG.chairfell=["img/report-broken-chair.webp","In an office, a colleague sits on the floor laughing beside an office chair. One of the chair's wheels has snapped off and lies on the floor."];
+QIMG.cutarm=["img/incidents-f02-cut-arm.webp","In a workshop, a colleague sits on the floor beside a toppled stack of boxes, holding her forearm, which has a small cut."];
+LIMG['u-care-0']=["img/care-three-circles.webp","Three overlapping circles labelled Physical, Psychological and Cultural. The word You sits in the centre, where all three overlap."];
+QIMG.boxstairs=["img/care-boxes-stairs.webp","A colleague walks down a staircase carrying a stack of four boxes that reaches above her eyes. She is not holding the handrail."];
+QIMG.pubtable=["img/care-pub-table.webp","An empty pub with a round table and four empty chairs. Behind it, a bar with stools, beer taps and shelves of bottles and glasses."];
+QIMG.swayshelf=["img/rights-f01-swaying-shelf.webp","A tall storage shelving unit loaded with boxes leans to one side. Motion marks at the top show it swaying."];
+QIMG.notnow=["img/psych-not-now.webp","A speech bubble that reads Not now, with a small clock beside it."];
+QIMG.draftmsg=["img/psych-draft-message.webp","A laptop screen showing a draft message that reads: I can't keep up with everything. A pencil beside it shows it is still being written."];
+QIMG.l52overdose=["img/l52-06-sidewalk-slumped.webp", "A downtown sidewalk outside a glass office building. A person sits on the ground against a planter by the entrance, slumped forward with their head down."];
+QIMG.l52intox=["img/l52-07-steps-sitting.webp", "A person sits on the steps outside a glass entrance, one hand to their head, with a bag fallen open beside them."];
+QIMG.l52panhandle=["img/l52-08-footprints.webp", "A sidewalk seen from above with two trails of footprints. One trail walks straight ahead; the other curves in from behind and stops across its path."];
+QIMG.l52tailgate=["img/l52-09-door-silhouette.webp", "Night at a glass entrance with a card reader. The door is swinging closed as the silhouette of a person slips in through the gap."];
+QIMG.l52bikes=["img/l52-10-bike-racks.webp", "Bike racks with three bicycles outside a glass office building. Far down the sidewalk, a person sits on the ground with their back turned."];
+QIMG.l52lrt=["img/l52-11-platform-bench.webp", "Three riders on a bench on a rail platform. The one in the middle leans in close to the rider beside him, who pulls back. The third rider hugs her bag and leans away."];
+QIMG.l52police=["img/l52-12-police-car.webp", "Dusk on the street outside a glass office building. A police car drives away, with a check mark in a bubble above it."];
+QIMG.loud=["img/coffee-startled-by-noise.webp","In an office, two colleagues react to a sudden noise. One looks up sharply from a laptop, and the other has stood up from her desk and turns toward the sound with a hand at her chest."];
+QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
+(()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
 /* helpers */
 const MI=(m,i)=>{const s=MBY(m)&&MBY(m).steps[i]; return s?Object.assign({},s):null;};
 const CH=o=>Object.assign({type:'choice'},o,{opts:shuffle(o.opts)});
@@ -2548,12 +2663,12 @@ const L21=()=>[ // Compare → Explain → Transfer
  teachS('room',1,1,2),teachS('room',2,2,2),
  MI('room',1),
  MI('room',2),MI('room',3),MI('room',4),MI('room',5),MI('room',6),
- {type:'story',time:'New place',title:'Your morning walk',text:"Same habits, different spot. You walk past the stairwell on your floor on the way to your desk."},
+ {type:'story',noimg:1,time:'New place',title:'Your morning walk',text:"Same habits, different spot. You walk past the stairwell on your floor on the way to your desk."},
  BQ('hazards-f02'),BQ('hazards-07'),
  MSN(['cords'])];
 
 const L22=()=>[ // Problem → Model → Solve
- UST('u-control'),
+ Object.assign(UST('u-control'),{simg:['img/control-cord-walkway.webp','In an open office, a colleague carrying a folder catches her foot on a power cord that runs across the walkway from the shared printer to the desks.']}),
  teachS('u-control',0,1,2),teachS('u-control',1,2,2),
  {type:'model',kicker:'Watch an expert weigh the options',title:'Three fixes for the printer cord',text:"Your team suggests three fixes. Here's how an expert sizes up each one against the hierarchy of controls.",
   steps:[{act:'Move the printer so no cord crosses the walkway.',cue:"Elimination. The hazard is gone, so no one has to remember anything. This is the strongest fix."},
@@ -2561,8 +2676,8 @@ const L22=()=>[ // Problem → Model → Solve
    {act:'Put up a bright "Watch your step" sign.',cue:"Administrative. It relies on people noticing and remembering. Two people have already tripped, so a sign alone isn't enough."},
    {act:'Pick the highest one you can, then reassess.',cue:"Walk the route again with the fix in place. Is the walkway clear now? Then the risk is acceptable."}]},
  BQ('hazmgmt-13'),
- ...workedSteps('u-control'),
- {type:'story',time:'New case',title:'The top shelf',text:"A box slid off the top shelf of a tall storage cabinet and landed where a colleague had been standing a second earlier. Nobody was hurt. Your turn to be the expert."},
+ ...workedSteps('u-control').map((s,i)=>i===0?Object.assign(s,{simg:QIMG.boxhall}):Object.assign(s,{img:'boxhall'})),
+ {type:'story',simg:['img/hazmgmt-f01-top-shelf.webp','A colleague looks down at a dented box lying on the floor in front of a tall open storage cabinet. The cabinet\'s shelves hold more boxes, with a gap on the top shelf where one is missing.'],time:'New case',title:'The top shelf',text:"A box slid off the top shelf of a tall storage cabinet and landed where a colleague had been standing a second earlier. Nobody was hurt. Your turn to be the expert."},
  BQ('hazmgmt-f01'),BQ('hazmgmt-07'),BQ('hazmgmt-10')];
 
 const L23=()=>[ // Compare → Explain → Transfer
@@ -2587,7 +2702,7 @@ const L24=()=>[ // conditional decision modelling
    {act:'<b>Shelter in place:</b> stay inside, close doors and windows, and follow U of A updates.',cue:"The danger is outside, so leaving puts you in it. Keep calls short."},
    {act:'<b>Water leak:</b> call ClikFix (1-866-254-5349) with your name and location. If it\'s safe, power down nearby equipment.',cue:"Water and electricity together are the danger. Move belongings away and follow building staff."},
    {act:'<b>Dangerous roads:</b> plan to stay put or arrange somewhere nearby.',cue:"Driving in it is the bigger risk. Keep calls to family short."}]},
- MI('notfire',1),BQ('notfire-f01'),
+ Object.assign(MI('notfire',1),{q:"You're facilitating a session when the power cuts out across the floor. The emergency lights come on and twenty people look at you. What do you do?"}),BQ('notfire-f01'),
  MI('notfire',2),MI('notfire',3),MI('notfire',4),MI('notfire',5),
  {type:'story',time:'New situation',title:'A drip in the meeting room',text:"Halfway through a session, you notice water dripping from the ceiling."},
  BQ('notfire-07'),BQ('notfire-04')];
@@ -2608,14 +2723,14 @@ const L31=()=>[ // Demonstrate → Guide → Apply
  MSN(['aed'])];
 
 const L32=()=>[ // situation demonstration + branch
- {type:'model',kicker:'Demonstrate',title:'Ana asks for a coffee',text:"A visitor at the desk in Ana's suite is getting louder and won't sit down. Ana stays calm and picks up the phone.",
+ {type:'model',kicker:'Demonstrate',title:'A colleague asks for a coffee',text:"A visitor at the desk in a colleague's suite is getting louder and won't sit down. She stays calm and picks up the phone.",
   steps:[{img:'coffeecall',act:'Calls ESQ Security at 780-428-1541.',cue:"Saying \"I'm calling security\" out loud could make things worse."},
    {img:'coffeesay',act:'Says, "Can you bring me a coffee?" and then her suite.',cue:"It sounds like an everyday request. Security knows it means: send someone now."},
    {img:'coffeedetail',act:'Adds more detail only if she can do it without raising suspicion.',cue:"The phrase and the suite are enough. An officer comes right away, and others are put on standby."},
    {img:'coffeelock',act:"If the visitor turns threatening, she doesn't confront them. She gets to a safe place, warns others, locks the door, then calls 911 and Security.",cue:"Distance and a locked door come first."}]},
- Object.assign(MI('coffee',0)||{},{simg:STORYIMG.coffee}),MI('coffee',1),Object.assign(MI('coffee',2)||{},{img:'buildcall'}),MI('coffee',3),MI('coffee',4),
+ Object.assign(MI('coffee',0)||{},{simg:STORYIMG.coffee}),MI('coffee',1),Object.assign(MI('coffee',2)||{},{img:'buildcall'}),MI('coffee',3),
  {type:'compare',title:'Two reasons to get out',
-  a:{k:'Fire alarm',img:'alarm',h:'Get out, with your things',pts:['Grab keys, wallet and coat','Nearest stairwell, main floor exit','Wait at the muster point']},
+  a:{k:'Fire alarm',h:'Get out, with your things',pts:['Grab keys, wallet and coat','Nearest stairwell, main floor exit','Wait at the muster point']},
   b:{k:'Possible gunfire',h:'Get out, hide, fight only as a last resort',pts:["Leave your things. Warn others, but don't wait",'Can\'t get out? Lock, block, lights off, silent','Once safe: 911, then Protective Services, 780-492-5050']},
   cue:"Both start with getting out. In a fire you take your coat to the muster point. With a threat you leave everything and get away from the sound."},
  MI('coffee',5),
@@ -2628,7 +2743,7 @@ const L33=()=>[ // Compare → Explain → Transfer
   a:{k:'A threat by phone',h:'Keep them talking',pts:["Stay calm and don't interrupt",'Ask when, where, what it looks like and who they are',"Don't hang up. From another phone: 911, then Security"]},
   b:{k:'A suspicious package',img:'package',h:"Don't touch it",pts:["Don't open or move it",'Tell Security where it is, what it looks like and why it seems off','Then call police non-emergency: 780-423-4567']},
   cue:"A caller is a source of information, so you gather it. A package is a source of danger, so you leave it alone and report it."},
- MI('threats',1),MI('threats',2),MI('threats',3),
+ Object.assign(MI('threats',1)||{},{img:'bombcheck'}),Object.assign(MI('threats',2)||{},{img:'bomborder',q:"A caller on your desk phone says there's a bomb in the building. Put your response in order, starting while they're still on the line."}),Object.assign(MI('threats',3)||{},{img:'boxsusp'}),
  BQ('threats-f01'),BQ('threats-07'),
  {type:'story',time:'Mixed day',title:'Who do you call first?',text:"Calls, packages, collapses and leaks. Sort a mixed set, the way they'd really arrive."},
  BQ('mix-f01')];
@@ -2641,7 +2756,7 @@ const L34=()=>[ // guided software walkthrough
    {act:'Check the Alertus icon at the bottom right of your screen. A green check means it works.',cue:"A red X often means you're on Wi-Fi or the wrong VPN setting. Log an IST ticket."},
    {act:"When it's over, the update comes by email or on the U of A website.",cue:"No one calls each desk, and the icon colour has nothing to do with the emergency."}]},
  BQ('alerts-f01'),
- MI('alerts',0),MI('alerts',1),MI('alerts',3),MI('alerts',2),
+ MI('alerts',0),MI('alerts',1),MI('alerts',3),
  {type:'story',time:'New situation',title:'Working from home',text:"It's a home day, and you're on your personal laptop."},
  BQ('alerts-08'),BQ('alerts-05'),
  MSN(['alertus'])];
@@ -2653,9 +2768,9 @@ const L35=()=>[ // contrasting cases
   a:{k:'Near miss',h:'A box lands where you just stood',pts:['Nobody hurt, nothing damaged','It could have hurt someone, so it is an incident','Tell your supervisor and report it the same day']},
   b:{k:'Damage, no injury',h:'A coat rack tips and cracks a monitor',pts:['Nobody hurt, but something is damaged','Tell your supervisor','Report it on the U of A incident form']},
   cue:"Don't ask \"Was anyone hurt?\" Ask \"Could it have hurt someone, or did it damage something?\" If yes, report it."},
- MI('alerts',4),BQ('incidents-f01'),
+ Object.assign(MI('alerts',4)||{},{img:'boxfell'}),BQ('incidents-f01'),
  teachS('u-report',1,2,2),
- ...workedSteps('u-report'),
+ ...workedSteps('u-report').map((s,i)=>i===1?Object.assign(s,{img:'chairfell'}):s),
  BQ('incidents-02'),BQ('incidents-11'),
  {type:'story',time:'New situation',title:'At the service desk',text:"Not every incident is a box or a cord."},
  BQ('incidents-09')];
@@ -2665,7 +2780,7 @@ const L36=()=>{const S6=QB['incidents-f02']?QB['incidents-f02'].order.steps:[]; 
  {type:'model',kicker:'Demonstrate',title:'A cut during setup, start to finish',text:"Tuesday, 8:40 AM. Setting up a workshop, Priya trips over a stack of boxes and cuts her forearm on a table edge. Here's the full timeline.",
   steps:S6.map((t,k)=>({act:escR(t),cue:cues[k]||''}))},
  teachS('u-report',2,1,2),teachS('u-report',3,2,2),
- QF('incidents-f02',[0,1]),
+ QF('incidents-f02',[0,1],{img:'cutarm'}),
  BQ('incidents-31'),BQ('incidents-32'),
  {type:'story',time:'New place',title:'At a North Campus meeting',text:"You're in a North Campus building, not ESQ, when a colleague collapses."},
  BQ('emergprep-02'),BQ('emergprep-05')];};
@@ -2685,7 +2800,7 @@ const L41=()=>[ // behaviour modelling
   a:{k:'Bystander',bad:1,h:'"Someone else will say something"',pts:['Notices the hazard and says nothing','Waits for HSE or a manager','The next person gets hurt']},
   b:{k:'Safety Champion',h:'"Hold on, let me help"',pts:['Stops unsafe work right away','Alerts the person kindly','Fixes it, or reports it']},
   cue:"You don't need a title to be a Safety Champion. The difference is acting in the moment."},
- ...workedSteps('u-care'),
+ ...workedSteps('u-care').map((s,i)=>i===1?Object.assign(s,{img:'boxstairs'}):s),
  BQ('care-06'),BQ('care-01'),BQ('care-30')];
 
 const L42=()=>[ // Observe → Interpret → Respond
@@ -2700,35 +2815,35 @@ const L42=()=>[ // Observe → Interpret → Respond
   b:{k:'Changes the arrangement',h:'"Let\'s mix it up"',pts:['Thanks them for saying so','Adjusts the plan so everyone can come','Makes it easier for the next person to speak up']},
   cue:"Ask yourself: am I asking the person to change, or the arrangement?"},
  BQ('care-22'),BQ('care-23'),BQ('care-21'),
- CH({type:'dialogue',tag:'Repair it',q:'Last month you said, "Let\'s just keep it at the pub, everyone likes it." Since then, two teammates haven\'t come once. What do you say at the next team meeting?',
+ CH({type:'dialogue',tag:'Repair it',img:'pubtable',q:'Your team has a Friday social after work. Last month, when someone suggested trying a new place, you said, "Let\'s just keep it at the pub, everyone likes it." Since then, two teammates haven\'t come once. What do you say at the next team meeting?',
   opts:[{t:'"I think our Friday spot leaves some people out. Could we rotate where we go?"',ok:1,fb:'Owning it and changing the plan is the repair. No one has to explain themselves.',c:'The team tries a café the next week, and both teammates come.'},
    {t:'Nothing. If they wanted to come, they would.',ok:0,fb:'Silence keeps an arrangement that leaves people out.',c:'The same two people keep opting out, and no one asks why.'},
    {t:'Ask the two teammates, in front of everyone, why they never come.',ok:0,fb:'Putting people on the spot asks them to explain themselves in public.',c:'They feel singled out and give a vague answer. Nothing changes.'}]}),
  BQ('care-24')];
 
 const L43=()=>[ // case comparison
- UST('u-rights'),
+ Object.assign(UST('u-rights'),{text:"Your team lead is at a conference, and a colleague is covering for her. That colleague asks you to climb up and clear boxes off the top of a storage-room shelving unit. It sways when you touch it."}),
  teachS('u-rights',0,1,3),teachS('u-rights',1,2,3),teachS('u-rights',2,3,3),
  {type:'compare',title:"Who's in charge today?",
-  a:{k:'An acting lead is named',h:'Malik is covering today',pts:['Malik directs your work today','So he is your supervisor for safety','Raise the swaying shelf with him now']},
+  a:{k:'An acting lead is named',h:'A colleague is covering today',pts:['That colleague directs your work today','So they are your supervisor for safety','Raise the swaying shelf with them now']},
   b:{k:"No one said who's covering",h:"You're not sure who to ask",pts:['Ask: "Who\'s in charge today?"',"Don't wait for your manager to come back","Unsafe in the meantime? Don't start the task"]},
   cue:"Your supervisor is whoever directs your work today, whatever their title."},
- ...workedSteps('u-rights'),
+ ...workedSteps('u-rights').map((s,i)=>i===0?Object.assign(s,{text:"Your manager is away and a colleague is acting lead. They ask you to move a heavy filing cabinet on your own. You've never done it, and there's no dolly.",steps:s.steps.map(x=>[x[0],x[1].replace('Priya.','The acting lead.')])}):Object.assign(s,{opts:s.opts.map(o=>Object.assign({},o,{t:o.t.replace('Tell Priya what','Tell the acting lead what'),fb:o.fb.replace('Priya is in charge today','The acting lead is in charge today')}))})),
  BQ('rights-01'),BQ('rights-12'),
  {type:'story',time:'New role',title:'Now you direct the work',text:"Your manager asks you to lead a small project team for six months."},
  BQ('rights-30'),BQ('rights-11')];
 
 const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const cues=["Most unsafe tasks get fixed here. Refusing is a last resort.","Say it clearly, so you both know the refusal process has started.","HSE helps you and your supervisor through it.","Refusing in good faith is protected.","You know what changed before the work goes ahead.","You can still escalate if the danger remains."];
  return [
- {type:'model',kicker:'Demonstrate',title:'The swaying shelf: refusing, step by step',text:"Malik asks you to climb a storage shelving unit that sways when you touch it. A fall could seriously hurt you. Here's the approved process.",
+ {type:'model',kicker:'Demonstrate',title:'The swaying shelf: refusing, step by step',text:"A coworker asks you to climb a storage shelving unit that sways when you touch it. A fall could seriously hurt you. Here's the approved process.",
   steps:S4.map((t,k)=>({act:escR(t),cue:cues[k]||''})),note:"Never do work you believe is a serious and immediate threat, not even \"just quickly\" while someone holds it steady."},
  teachS('u-rights',3,1,1),
  {type:'compare',title:'Raise it, or refuse it?',
   a:{k:'Raise it and fix it together',h:'An unfamiliar task, no dolly',pts:['Not a serious, immediate threat yet','Ask for the right equipment and a competent worker','Work with your supervisor to make it safe']},
-  b:{k:'Refuse',h:'A shelf that sways under you',pts:['A fall could seriously hurt you, right now',"You tried to make it safe with Malik and couldn't",'Confirm the refusal, then call 780-492-5555']},
+  b:{k:'Refuse',h:'A shelf that sways under you',pts:['A fall could seriously hurt you, right now',"You tried to make it safe with your supervisor and couldn't",'Confirm the refusal, then call 780-492-5555']},
   cue:"Refusal is for work you reasonably believe is a serious and immediate threat, after you've tried to make it safe with your supervisor."},
- QF('rights-f01',[0,1]),
- BQ('rights-05'),BQ('rights-06'),BQ('rights-07'),BQ('rights-08')];};
+ QF('rights-f01',[0,1],{img:'swayshelf'}),
+ BQ('rights-06'),BQ('rights-07'),BQ('rights-08')];};
 
 const L45=()=>[ // Observe → Interpret → Respond, with repair
  UST('u-psych'),
@@ -2746,7 +2861,7 @@ const L45=()=>[ // Observe → Interpret → Respond, with repair
  BQ('psych-15'),
  Object.assign(BQ('psych-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
  BQ('psych-23'),
- CH({type:'dialogue',tag:'Repair it',q:'In a rushed meeting, a teammate started to raise a concern and you said, "Not now." Afterwards, you realize how it landed. What do you say?',
+ CH({type:'dialogue',tag:'Repair it',img:'notnow',q:'In a rushed meeting, a teammate started to raise a concern and you said, "Not now." Afterwards, you realize how it landed. What do you say?',
   opts:[{t:'"Earlier I cut you off, and that wasn\'t fair. Can you tell me what you noticed?"',ok:1,fb:'Owning it and asking again repairs the moment. Thanking people and acting keeps speaking up safe.',c:'She explains, you fix the issue before Friday, and next week she raises another one.'},
    {t:"Leave it. She'll bring it up again if it matters.",ok:0,fb:'After being cut off, most people don\'t try again.',c:"She doesn't. The issue comes back later as a bigger problem."},
    {t:'"You know how busy those meetings are. Just email me next time."',ok:0,fb:"It sounds practical, but it signals that raising things openly isn't welcome.",c:'She stops raising things in meetings, and the team loses what she notices.'}]}),
@@ -2764,7 +2879,7 @@ const L46=()=>[ // compare vague vs specific, then revise
    {who:'You',me:1,say:'"Great. And how does it fit the team\'s goals this term?"',note:'Connects the task to the bigger picture.'}],
   cue:"Too much work and unclear expectations are workplace stressors. Ask early, and be specific."},
  BQ('psych-24'),BQ('psych-36'),
- CH({type:'dialogue',tag:'Revise it',q:'You drafted this message to your lead: "I can\'t keep up with everything." Which version would you send instead?',
+ CH({type:'dialogue',tag:'Revise it',img:'draftmsg',q:'You drafted this message to your lead: "I can\'t keep up with everything." Which version would you send instead?',
   opts:[{t:'"I have three deadlines this week and time for two. Could the usage report move to next week?"',ok:1,fb:'Specific, with a proposal. Your lead can decide in one reply.',c:'Your lead replies within the hour: the report can wait a week.'},
    {t:'"I\'m really overwhelmed lately."',ok:0,fb:'Honest, but your lead still doesn\'t know what to change.',c:'Your lead says, "Hang in there." Nothing comes off your plate.'},
    {t:'Send nothing, and work evenings until it\'s done.',ok:0,fb:'Fatigue is a hazard too. Raise workload early and agree priorities.',c:"You get it done, but you're exhausted, and the next deadline lands the same way."}]}),
@@ -2809,12 +2924,12 @@ const L52=()=>[ // Compare → Explain → Transfer
   b:{k:'Sidewalks, roads and the LRT',h:'City jurisdiction',pts:['Emergency: 911','Not urgent: start with ESQ Security; police or ETS may take over','On the LRT: ETS Transit Watch, 780-442-4900']},
   cue:"Is someone in danger right now? Call 911, wherever you are. If not, start with ESQ Security, and know that outside the doors, police or ETS may take over."},
  teachS('downtown',1,2,2),
- MI('downtown',1),MI('downtown',2),MI('downtown',3),MI('downtown',4),MI('downtown',5),MI('alerts',5),MI('downtown',6),
+ Object.assign(MI('downtown',1)||{},{img:'l52overdose'}),Object.assign(MI('downtown',2)||{},{img:'l52intox'}),Object.assign(MI('downtown',3)||{},{img:'l52panhandle'}),Object.assign(MI('downtown',4)||{},{img:'l52tailgate'}),Object.assign(MI('downtown',5)||{},{img:'l52bikes'}),Object.assign(MI('alerts',5)||{},{img:'l52lrt'}),Object.assign(MI('downtown',6)||{},{img:'l52police'}), // Laura's pictures for the questions written into Lesson 5.2 (Dec 2026)
  BQ('downtown-f01'),BQ('downtown-05'),
  MSN(['safewalk'])];
 
 Object.entries({'2-1':L21,'2-2':L22,'2-3':L23,'2-4':L24,'3-1':L31,'3-2':L32,'3-3':L33,'3-4':L34,'3-5':L35,'3-6':L36,
- '4-1':L41,'4-2':L42,'4-3':L43,'4-4':L44,'4-5':L45,'4-6':L46,'4-7':L47,'5-1':L51,'5-2':L52}).forEach(([id,f])=>{LBY(id).flow=()=>f().filter((s,i,a)=>s&&a.indexOf(s)===i);});
+ '4-1':L41,'4-2':L42,'4-3':L43,'4-4':L44,'4-5':L45,'4-6':L46,'4-7':L47,'5-1':L51,'5-2':L52}).forEach(([id,f])=>{LBY(id).flow=()=>{const a=f().filter((s,i,a)=>s&&a.indexOf(s)===i&&!(s.bid&&isExtraQ(s.bid))); while(a.length&&a[a.length-1].type==='story') a.pop(); return a;};});
 
 /* ===== part 4: completion, Keep Ready, screens ===== */
 const krWeekN=()=>Object.keys(S.ep).length+(S.ep['w'+WEEK()]?0:1);
@@ -2822,23 +2937,27 @@ const anyDone=()=>LESSONS.some(l=>S.done[l.id]);
 const nextLesson=()=>{const ip=LESSONS.find(l=>S.prog[l.id]&&!S.done[l.id]); if(ip) return ip; const e=ESSENTIALS.map(LBY).find(l=>!S.done[l.id]); if(e) return e; return LESSONS.find(l=>!S.done[l.id])||(!S.done.final?FINALL:null);};
 function lessonRecap(l){if(l.final) return MBY('final').recap; if(l.m){const r=MBY(l.m).recap; return typeof r==='function'?r():r;}
   return (l.cards||[]).map(([s,k])=>{const c=LEARN[s][k]; const p=typeof c.p==='function'?c.p():c.p; return p[0];});}
+const VCONTACTS=[['ESQ Security (24/7)','780-428-1541'],['ClikFix urgent repairs (ESQ)','1-866-254-5349'],['ETS Transit Watch (call or text)','780-442-4900'],['Edmonton Police non-emergency','780-423-4567'],['U of A Protective Services','780-492-5050'],['U of A Control Centre (HSE on call)','780-492-5555']];
+const vcfHref=()=>'data:text/vcard;charset=utf-8,'+encodeURIComponent(VCONTACTS.map(([n,t])=>`BEGIN:VCARD\r\nVERSION:3.0\r\nFN:${n}\r\nN:${n};;;;\r\nORG:Everyday Safe (ESQ)\r\nTEL;TYPE=WORK,VOICE:${t}\r\nEND:VCARD`).join('\r\n')+'\r\n');
+const saveContactsCard=()=>`<div class="card savec"><h2>Keep the numbers on your phone</h2><p class="muted">One tap adds six contacts: ESQ Security, ClikFix urgent repairs, ETS Transit Watch, Edmonton Police non-emergency, U of A Protective Services and the U of A Control Centre. Open this page on your phone to use it.</p><div><a class="btn sec" download="ESQ-safety-contacts.vcf" href="${vcfHref()}">${ic('phone',18)} Save to my contacts</a></div></div>`;
 function finish(){PL.done=true; pMain.hidden=false; $('#pBar').style.width='100%'; $('#pCount').textContent=''; pPrev.hidden=true;
   const acc=PL.of?Math.round(PL.right/PL.of*100):100; S.lastVisit=DAY();
   if(PL.kind==='episode') return finishEpisode(acc);
   const l=PL.l; delete S.prog[l.id]; const pass=!l.final||acc>=80;
   if(pass) S.done[l.id]=true; S.acc[l.id]=Math.max(S.acc[l.id]||0,acc); if(l.final) S.finalBest=Math.max(S.finalBest||0,acc);
   const got=[]; const add=b=>{if(b) got.push(b);};
-  add(earn('first')); if(ESSENTIALS.every(id=>S.done[id])) add(earn('essentials'));
+  if(!l.extra) add(earn('first')); if(ESSENTIALS.every(id=>S.done[id])) add(earn('essentials'));
   UNITS.forEach(u=>{if(unitL(u.n).every(x=>S.done[x.id])) add(earn('u'+u.n));}); if(l.final&&pass) add(earn('ready')); if(retainedN()>=25) add(earn('ret25'));
   save();
   const mis=l.mis&&!S.missions[l.mis]?MISSIONS.find(m=>m.id===l.mis):null, Ld=l.story?ULES[l.story]:null, nx=nextLesson();
   const nAdd=lessonPool(l).length;
-  pBody.innerHTML=`<div class="done-h"><p class="tag" style="color:${pass?'var(--green)':'var(--amber)'}">${ic(pass?'check':'help',16,3)} ${l.final?(pass?'Everyday Safe badge':'Challenge finished'):'Lesson complete'}</p>
-    <h2 class="qh" tabindex="-1">${l.final?(pass?"You've earned Everyday Safe.":'Almost there.'):'You can now '+l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}</h2></div>
+  pBody.innerHTML=`<div class="done-h"><p class="tag" style="color:${pass?'var(--green)':'var(--amber)'}">${ic(pass?'check':'help',16,3)} ${l.final?(pass?'Everyday Safe badge':'Challenge finished'):l.extra?'Practice set complete':'Lesson complete'}</p>
+    <h2 class="qh" tabindex="-1">${l.final?(pass?"You've earned Everyday Safe.":'Almost there.'):l.extra?'More practice: '+l.title:'You can now '+l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}</h2></div>
    <div class="card"><div class="row2"><span class="icb">${ic('target',22)}</span><div class="t"><b>Right first time: ${l.final?`${PL.right} of ${PL.of}`:`${PL.first} of ${PL.inter}`}</b><span class="muted small">${l.final?acc:Math.round(PL.first/Math.max(PL.inter,1)*100)}%${l.final?' · The Everyday Safe badge takes 80% or more':''}</span></div></div>
-    <p class="muted small">${l.final?(pass?'Keep it that way with Keep Ready each week.':'Replay the challenge when you\'re ready. Your Safety Card has every number.'):`Finishing a lesson is a start. ${nAdd?`Its ${nAdd} questions now come back in Keep Ready, `:'Questions come back in Keep Ready, '}and each one counts as <b>Retained</b> once you get it right on two separate days.`}</p></div>
-   ${got.map(b=>`<div class="card"><div class="row2"><span class="icb">${ic(b.i,22)}</span><div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b><span class="muted small">${b.d}</span></div></div></div>`).join('')}
-   <div class="card recap"><h3>Remember</h3><ul>${lessonRecap(l).map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <p class="muted small">${l.final?(pass?'Keep it that way with Keep Ready each week.':'Replay the challenge when you\'re ready. Your Safety Card has every number.'):`${l.extra?'That\'s this optional set done.':'Finishing a lesson is a start.'} ${nAdd?`Its ${nAdd} questions now come back in Keep Ready, `:'Questions come back in Keep Ready, '}and each one counts as <b>Retained</b> once you get it right on two separate days.`}</p></div>
+   ${got.map(b=>`<div class="card"><div class="row2">${b.img?bimg(b,'bimg sm'):`<span class="icb">${ic(b.i,22)}</span>`}<div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b><span class="muted small">${b.d}</span></div></div></div>`).join('')}
+   ${lessonRecap(l).length?`<div class="card recap"><h3>Remember</h3><ul>${lessonRecap(l).map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}
+   ${l.id==='3-1'?saveContactsCard():''}
    ${mis?`<div class="card"><p class="eyebrow">${ic('pin',16)} Try it in the building</p><b>${mis.t}</b><p class="muted">${typeof mis.d==='function'?mis.d():mis.d}</p><div><button type="button" class="btn sec sm" data-gomis>Open field missions</button></div></div>`:''}
    ${Ld?`<div class="card"><h3>My next step this week</h3><div class="opts" role="group" aria-label="My next step">${Ld.commit.map((c,k)=>`<button type="button" class="opt" data-commit="${k}" aria-pressed="${!!(S.next&&S.next.t===c)}"><span class="ot">${c}</span></button>`).join('')}</div><p class="muted small">Your next Keep Ready episode will ask how it went.</p></div>`:''}
    ${Ld&&Ld.reflect?`<div class="card"><h3>Think about it</h3><label for="refl">${Ld.reflect}</label><textarea id="refl" rows="3"></textarea><p class="muted small">Nothing you type here is saved or shared.</p></div>`:''}
@@ -2883,7 +3002,7 @@ function finishEpisode(acc){const k='w'+WEEK(); const e=S.ep[k]||{n:0,acc:0}; S.
   pBody.innerHTML=`<div class="done-h"><p class="tag" style="color:var(--green)">${ic('check',16,3)} Episode complete</p><h2 class="qh" tabindex="-1">${PL.first} of ${PL.inter} right first time</h2></div>
    <div class="card"><p><b>You practised:</b> ${topics.map(esc).join(', ')}.</p><p class="muted">${newN?newN.replace('new to you','question'+(/^1 /.test(newN)?'':'s')+' new to you')+'. ':''}Retained now: <b>${ret}</b>${dRet>0?` (+${dRet})`:''}. ${nd?`Next review due ${nd}.`:''}</p>
     <p class="muted small">Missed one? It comes back tomorrow in a new mix. No streaks to keep, and nothing is lost if you skip a week.</p></div>
-   ${got.map(b=>`<div class="card"><div class="row2"><span class="icb">${ic(b.i,22)}</span><div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b></div></div></div>`).join('')}
+   ${got.map(b=>`<div class="card"><div class="row2">${b.img?bimg(b,'bimg sm'):`<span class="icb">${ic(b.i,22)}</span>`}<div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b></div></div></div>`).join('')}
    ${w?`<div class="card"><p class="eyebrow">${ic('pin',16)} One thing to try this week</p><b>${esc(w.mission.t)}</b><p class="muted">${esc(w.mission.detail)}</p></div>`:''}
    ${(S.pulse[k]||[]).length?'':pulseHTML()}
    <div class="card flat"><p class="eyebrow">Next week</p><p><b>${wN?esc(wN.title):''}</b> · ${esc(nxt.text.split('. ')[0])}${/[.?!”]$/.test(nxt.text.split('. ')[0])?'':'.'}</p><p class="muted small">Same time next week?</p></div>`;
@@ -2947,7 +3066,7 @@ function heroCTA(nx,L_,lp){const started=anyDone()||Object.keys(S.prog||{}).leng
     <span class="hn"><span>${next}</span>${ARROW}</span>${ringSVG(lp.b?lp.a/lp.b:1)}</button>`;}
 function drawHome(){const el=$('#homeBody'); const now=new Date(), hr=now.getHours(), nx=nextLesson(), L_=level(), lp=levelProg(); const h=[];
   const bg=hr<11?1:hr<16?2:5;
-  h.push(`<div class="hero3"><div class="htx"><p class="d">${now.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="homeH">${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}${S.name?', '+esc(S.name):''}</h1></div><img class="hg" src="img/team2.webp" alt="" width="900" height="757"><div class="hcard3">${heroCTA(nx,L_,lp)}</div></div>`);
+  h.push(`<div class="hero3"><div class="htx"><p class="d">${now.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="homeH">${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}${S.name?', '+esc(S.name):''}</h1></div><img class="hg" src="img/team2.webp" alt="" width="1000" height="827"><div class="hcard3">${heroCTA(nx,L_,lp)}</div></div>`);
   h.push(`<button type="button" class="tile2 bt wide" data-go="building"><span class="k">Your building</span><span class="v">${litN()} of 5 lit</span><span class="s">Each unit lights up part of ESQ</span><img src="img/enterprise-square-illustration.webp" alt=""></button>`);
   const up=[];
   if(false) up.push(`<button type="button" class="li2" data-start="${nx.id}" ${unlocked(nx)?'':'disabled'}><span class="ic2" style="background:color-mix(in srgb,${uc(nx.u)} 16%,#fff);color:${uc(nx.u)}">${ic(nx.icon,22)}</span><span class="t"><b>${nx.title}</b><span>${S.prog[nx.id]?'Continue · ':''}${UNITS[nx.u-1]?UNITS[nx.u-1].short+' · ':''}lesson ${nx.id.replace('-','.')}</span></span>${CHEV()}</button>`);
@@ -2986,7 +3105,7 @@ function drawPath(){const el=$('#pathBody'); const nx=nextLesson();
   $('#pathH').textContent='Your workday'; const ph=$('#tab-learn .ph p'); if(ph) ph.textContent='Five units, morning to evening. Open any lesson, in any order.';
   const st=n=>{const ls=unitL(n); return {d:ls.filter(l=>S.done[l.id]).length,n:ls.length};};
   const lbtn=l=>{const d=S.done[l.id], p=S.prog[l.id]&&!d, lk=!unlocked(l);
-    return `<li><button type="button" class="lbtn ${d?'done':p?'prog':''} ${lk?'locked':''}" data-start="${l.id}" style="--uc:${uc(l.u)}"><span class="num">${d?ic('check',18,3.2):l.final?ic(lk?'lock':'trophy',18):l.id.replace('-','.')}</span><span class="t"><b>${l.title}</b><span>${d?`Done${S.acc[l.id]!=null?` · ${S.acc[l.id]}% first try`:''}`:p?'In progress · pick up where you left off':lk?'Unlocks after Units 1–4':l.goal}</span></span><span class="sr">${d?'Done':p?'In progress':lk?'Locked':'Not started'}</span></button></li>`;};
+    return `<li><button type="button" class="lbtn ${d?'done':p?'prog':''} ${lk?'locked':''}" data-start="${l.id}" style="--uc:${uc(l.u)}"><span class="num">${d?ic('check',18,3.2):l.final?ic(lk?'lock':'trophy',18):l.extra?'+':l.id.replace('-','.')}</span><span class="t"><b>${l.title}</b><span>${d?`Done${S.acc[l.id]!=null?` · ${S.acc[l.id]}% first try`:''}`:p?'In progress · pick up where you left off':lk?'Unlocks after Units 1–4':l.goal}</span></span><span class="sr">${d?'Done':p?'In progress':lk?'Locked':'Not started'}</span></button></li>`;};
   const unit=u=>{const s=st(u.n), open=OPENU?OPENU.has(u.n):(nx&&nx.u===u.n), full=s.d===s.n, pct=s.n?s.d/s.n*100:0;
     const flat=[1,2,3,4,5].includes(u.n), art=flat?`<img class="scn" src="img/u${u.n}-scene.webp" alt="" loading="lazy" decoding="async">`:`<span class="bg" style="background-image:url(img/bg${u.n}.webp)"></span><img class="ch ch${u.n}" src="img/u${u.n}.webp" alt="" loading="lazy" decoding="async">`;
     return `<li class="su"><button type="button" class="scard u2" aria-expanded="${!!open}" aria-controls="ul${u.n}" data-u="${u.n}">
@@ -2998,7 +3117,9 @@ function drawPath(){const el=$('#pathBody'); const nx=nextLesson();
       <ul class="lessons" id="ul${u.n}" ${open?'':'hidden'}>${unitL(u.n).map(lbtn).join('')}</ul></li>`;};
   const fl=!unlocked(FINALL);
   const fin=`<li class="su"><button type="button" class="scard fin" data-start="final" ${fl?'aria-disabled="true"':''}><span class="c"><span class="n">Final challenge</span><b>Who to call, fast</b><span class="us">${S.done.final?`Passed · ${S.finalBest}% first try`:fl?`Unlocks after Units 1–4 · ${LESSONS.filter(l=>l.u<=4&&!S.done[l.id]).length} lessons to go`:'Open now · about 5 min'}</span></span><span class="tro">${ic(fl?'lock':'trophy',40,1.8)}</span></button></li>`;
-  const pathP=`<ol class="sl">${UNITS.map(unit).join('')}${fin}</ol>`;
+  const xd=EXTRAS.filter(l=>S.done[l.id]).length;
+  const more=`<section class="hcard xmore" aria-labelledby="xmoreH"><p class="eyebrow">Optional</p><h2 id="xmoreH" style="font-size:19px">More practice</h2><p class="muted small">Extra detail you can always look up: building facts, phone numbers from memory, and how safety is managed at the U of A. Not needed to finish a unit, earn a badge or unlock the final challenge. ${xd} of ${EXTRAS.length} done.</p><ul class="lessons" style="padding:0">${EXTRAS.map(lbtn).join('')}</ul></section>`;
+  const pathP=`<ol class="sl">${UNITS.map(unit).join('')}${fin}</ol>${more}`;
   const expP=`<div class="cpaths">${CPATHS.map((c,ci)=>`<div class="hcard cpath-c" style="--uc:var(--a${ci%5+1})"><h2 style="font-size:19px">${c.t}</h2><p class="muted small">${c.why} · ${c.ls.filter(id=>S.done[id]).length} of ${c.ls.length} done</p><ul class="lessons" style="padding:0">${c.ls.map(id=>lbtn(LBY(id))).join('')}</ul></div>`).join('')}</div>`;
   el.innerHTML=`<div class="ltabs" role="tablist" aria-label="Learning path views"><button type="button" role="tab" id="lt-path" aria-selected="${LTAB==='path'}" aria-controls="lp-path" tabindex="${LTAB==='path'?0:-1}">Path</button><button type="button" role="tab" id="lt-exp" aria-selected="${LTAB==='exp'}" aria-controls="lp-exp" tabindex="${LTAB==='exp'?0:-1}">Explore</button></div>
    <div role="tabpanel" id="lp-path" aria-labelledby="lt-path" ${LTAB==='path'?'':'hidden'}>${pathP}</div>
@@ -3013,6 +3134,7 @@ function drawCard(){const el=$('#cardBody'); const f=F(), meta=(BANK&&BANK.meta)
     <div class="call em"><span class="icb" style="background:var(--red);color:#fff">${ic('phone',22)}</span><div class="t"><span class="em-l">Emergency: police, fire, ambulance</span><span class="n">911</span><span class="small">Address: 10230 Jasper Avenue, between 102 and 103 Streets</span></div><div class="callacts"><a class="iconbtn" href="tel:911" aria-label="Call 911">${ic('phone',20)}</a></div></div>
     <div class="call"><span class="icb">${ic('shield',22)}</span><div class="t"><b>ESQ Security, 24/7</b><span class="n">780-428-1541</span><span class="small muted">Call right after 911 so they can bring the AED and guide responders.</span></div><div class="callacts"><a class="iconbtn" href="tel:7804281541" aria-label="Call ESQ Security">${ic('phone',20)}</a><button type="button" class="iconbtn" data-cp="780-428-1541" aria-label="Copy ESQ Security number">${ic('copy',20)}</button></div></div>
     <p class="phrase"><b>Need Security without saying so?</b> Call 780-428-1541 and say: “Can you bring me a coffee? I'm in [your suite].”</p></div>
+   ${saveContactsCard()}
    <div class="card"><h2>What to do</h2><ul class="tpts">
     <li><span class="dot">${ic('bell',14,3)}</span><span><b>Alarm:</b> everyone leaves. Stairs only, exit at the main floor, meet at the upper LRT platform. Wait for the All Clear.</span></li>
     <li><span class="dot">${ic('flame',14)}</span><span><b>Fire:</b> leave, close the door, pull the alarm, call 911, take the stairs.</span></li>
@@ -3059,7 +3181,7 @@ function drawMe(){const el=$('#meBody'); const L_=level();
      let acts=''; if(!d){if(m.kind==='copy') acts=`<button type="button" class="btn sm" data-m="save">${ic('copy',18)} Copy number</button>`; if(m.kind==='alertus') acts=`<button type="button" class="btn sm sec" data-m="alertus" data-a="ok">Green check</button><button type="button" class="btn sm sec" data-m="alertus" data-a="x">Red X</button><button type="button" class="btn sm sec" data-m="alertus" data-a="none">I can't see it</button>`; if(m.kind==='input') acts=`<label class="sr" for="wIn">Floor Warden's name</label><input type="text" id="wIn" placeholder="Floor Warden's name" value="${esc(S.warden||'')}"><button type="button" class="btn sm" data-m="warden">Save</button>`; if(m.kind==='confirm') acts=`<button type="button" class="btn sm sec" data-m="${m.id}">I did it</button>`;}
      const note=d?(m.id==='warden'&&S.warden?`Your Floor Warden: ${esc(S.warden)}`:m.id==='alertus'&&S.alertusNote?ALN[S.alertusNote]:'Done'):(typeof m.d==='function'?m.d():m.d);
      return `<div class="mis ${d?'done':''}"><span class="icb">${ic(d?'check':m.i,22)}</span><div class="t"><b>${m.t}</b><p class="muted small">${note}</p>${acts?`<div class="acts">${acts}</div>`:''}</div></div>`;}).join('')}</div></div>
-   <div style="display:grid;gap:10px"><h2>Badges · ${BADGES.filter(b=>S.badges[b.id]).length} of ${BADGES.length}</h2><div class="badges">${BADGES.map(b=>{const on=!!S.badges[b.id]; return `<div class="bdg ${on?'':'off'}"><span class="bi">${ic(on?b.i:'lock',20)}</span><b>${b.n}</b><small>${b.d}</small><small>${on?'Earned '+new Date(S.badges[b.id]).toLocaleDateString('en-CA',{month:'short',day:'numeric'}):'Not yet'}</small></div>`;}).join('')}</div></div>
+   <div style="display:grid;gap:10px"><h2>Badges · ${BADGES.filter(b=>S.badges[b.id]).length} of ${BADGES.length}</h2><div class="badges">${BADGES.map(b=>{const on=!!S.badges[b.id]; return `<div class="bdg ${on?'':'off'}">${b.img?bimg(b,'bimg'):`<span class="bi">${ic(on?b.i:'lock',20)}</span>`}<b>${b.n}</b><small>${b.d}</small><small>${on?'Earned '+new Date(S.badges[b.id]).toLocaleDateString('en-CA',{month:'short',day:'numeric'}):'Not yet'}</small></div>`;}).join('')}</div></div>
    <div class="card"><h2>Readiness</h2><p class="muted small">How ready you felt, from 1 to 5, and how you did. Feeling ready and getting it right aren't the same thing, so both are shown.</p><p>At the start: <b>${S.conf0||'–'}</b> · After the final challenge: <b>${S.conf1||'–'}</b> · Final challenge, first try: <b>${S.finalBest!=null?S.finalBest+'%':'not taken yet'}</b></p></div>
    <div class="card"><h2 id="floorH">Your floor</h2><p class="muted small">Used for your nearest AED, help station and floor plan.</p><div class="seg">${Object.entries(FLOORS).map(([k,f])=>`<button type="button" aria-pressed="${S.floor===k}" data-f="${k}">${f.name}</button>`).join('')}</div></div>
    <div class="card" id="syncCard"></div>
@@ -3075,7 +3197,7 @@ function drawMe(){const el=$('#meBody'); const L_=level();
 
 /* ===== part 5: team challenge, sync, leads, onboarding, boot ===== */
 const TEAM=[
- {q:'Q1',t:'Navigate ESQ',why:'Floor plans, routes and who needs help on the stairs.',items:['plan-05','evac-f01','mobility-f01'],act:'Walk to your second-nearest stairwell together after this meeting.'},
+ {q:'Q1',t:'Navigate ESQ',why:'Floor plans, routes and who needs help on the stairs.',items:['plan-09','evac-f01','mobility-f01'],act:'Walk to your second-nearest stairwell together after this meeting.'},
  {q:'Q2',t:'Hazard Detectives',why:'Find hazards, choose the strongest fix, and decide what to report.',items:['hazards-f01','hazmgmt-13','incidents-f01'],act:'Each of us checks one cord, power bar or blocked exit near our desks this week.'},
  {q:'Q3',t:'The Decision Room',why:'Who to call, and the words that keep speaking up safe.',items:['mix-f01','psych-23','care-23'],act:"Save ESQ Security's number, and thank one person this week for raising a concern."},
  {q:'Q4',t:'A Day at ESQ',why:'One evening that connects getting out, helping each other and heading home.',items:['case-late','final-f01'],act:"If you'll work late this season, check in with Security and plan your way home."}];
@@ -3115,7 +3237,7 @@ $('#tQuit').onclick=()=>closeTeam();
 var CAP={db:null,user:null,com:null,uid:null,admin:false};
 function stripS(o){const c=JSON.parse(JSON.stringify(o)); delete c.warden; delete c.name; return c;}
 var syncT=null, syncBusy=false, syncAgain=false, syncState='local';
-function syncSoon(){if(!CAP.uid) return; clearTimeout(syncT); syncT=setTimeout(syncPush,2500);}
+function syncSoon(){uSoon(); if(!CAP.uid) return; clearTimeout(syncT); syncT=setTimeout(syncPush,2500);}
 function flushSync(){if(syncT){clearTimeout(syncT); syncT=null; syncPush();}}
 addEventListener('pagehide',flushSync);
 async function syncPush(){syncT=null; if(!CAP.uid) return; if(syncBusy){syncAgain=true; return;} syncBusy=true;
@@ -3134,16 +3256,17 @@ async function syncPull(){if(!CAP.uid||(PL&&!player.hidden)) return;
   catch(e){setSync('err');}}
 function setSync(s){syncState=s; const el=$('#syncSt'); if(el) el.innerHTML=syncLine();}
 function syncLine(){return ({on:`${ic('check',16,3)} Synced to your claude.ai account. Sign in on any device to pick up where you left off.`,
-  local:STORE_OK?`${ic('lock',16)} Saved in this browser only. Sign in to claude.ai to sync, or use a progress code below.`:`${ic('x',16,3)} Not saved: this browser view blocks storage. Copy a progress code before you leave.`,
+  local:STORE_OK?`${ic('lock',16)} Saved in this browser only. ${userOn()?'Create a user name above to use other devices':'Sign in to claude.ai to sync'}, or use a progress code below.`:`${ic('x',16,3)} Not saved: this browser view blocks storage. Copy a progress code before you leave.`,
   ro:`${ic('lock',16)} This page can't save to your account, so progress is saved in this browser only.`,
   err:`${ic('x',16,3)} Couldn't reach your account just now. Progress is still saved in this browser and will sync next time.`})[syncState];}
 const B64={enc:s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),dec:s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))};
 function progressCode(){const o=stripS(S); ['kw','pulse','_t'].forEach(k=>delete o[k]); return 'ESQ2.'+B64.enc(JSON.stringify(o));}
 function readCode(txt){const m=String(txt||'').trim().replace(/\s+/g,''); if(!/^ESQ[12]\./.test(m)) return null; try{const o=JSON.parse(B64.dec(m.slice(5))); return o&&typeof o==='object'&&o.done&&typeof o.done==='object'?o:null;}catch(e){return null;}}
 function drawSync(){const el=$('#syncCard'); if(!el) return;
-  el.innerHTML=`<h2>Save and sync</h2><p class="muted small" id="syncSt" role="status">${syncLine()}</p>
-   <details class="pcode"><summary>Your data</summary><p class="muted small">Saved: lessons done, first-try scores, your review schedule, missions, readiness ratings and next-step choices. Where: this browser and, if you're signed in, your private claude.ai storage (Anthropic). The app owner can't see it. Each week an unnamed tally (episodes, missions, "since last week" answers) is saved for team totals. Your Floor Warden's name and anything you type in reflections never leave this device.</p>${CAP.uid?'<button type="button" class="btn sec sm" id="delSync">Delete my synced data</button>':''}</details>
+  el.innerHTML=`<h2>Save and sync</h2>${userCardHtml()}<p class="muted small" id="syncSt" role="status" ${USER&&userOn()?'hidden':''}>${syncLine()}</p>
+   <details class="pcode"><summary>Your data</summary><p class="muted small">Saved: lessons done, first-try scores, your review schedule, missions, readiness ratings and next-step choices. Where: this browser and, if you're signed in, your private claude.ai storage (Anthropic). The app owner can't see it.${userOn()?' If you create a user name, the same progress is also kept in a U of A Google Sheet under a scrambled code, not the name you typed.':''} Each week an unnamed tally (episodes, missions, "since last week" answers) is saved for team totals. Your Floor Warden's name and anything you type in reflections never leave this device.</p>${CAP.uid?'<button type="button" class="btn sec sm" id="delSync">Delete my synced data</button>':''}</details>
    <details class="pcode"><summary>Move to another device with a progress code</summary><p class="muted small">Copy your code here, then paste it on the other device.</p><button type="button" class="btn sec sm" id="pcCopy">${ic('copy',18)} Copy my progress code</button><label for="pcIn" class="lbl">Paste a code to restore</label><textarea id="pcIn" rows="3" spellcheck="false" autocomplete="off"></textarea><div><button type="button" class="btn blue sm" id="pcGo">Restore progress</button></div></details>`;
+  userCardWire();
   const ds=$('#delSync'); if(ds) ds.onclick=()=>dialog('Delete your synced data?',"This removes your progress from your claude.ai storage and this week's unnamed tally. Progress in this browser stays.",'Delete synced data','Cancel',async()=>{try{await CAP.db.doc('data/users/'+CAP.uid+'/progress').delete(); if(S.kw) await CAP.db.doc('kpi/'+S.kw.id).delete(); CAP.uid=null; setSync('local'); toast('Synced data deleted. Sync is off until you reload.');}catch(e){toast("Couldn't delete right now. Try again.");}});
   $('#pcCopy').onclick=()=>{const c=progressCode(); copyText(c); const t=$('#pcIn'); if(t&&!t.value){t.value=c; t.select();}};
   $('#pcGo').onclick=()=>{const o=readCode($('#pcIn').value); if(!o){toast("That doesn't look like an Everyday Safe progress code."); $('#pcIn').focus(); return;}
@@ -3191,14 +3314,59 @@ function openLeads(){const p=$('#leads'); leadsPrev=document.activeElement; $('#
 function closeLeads(){const p=$('#leads'); if(p.hidden) return; p.hidden=true; setInert(false); document.body.style.overflow=''; if(leadsPrev&&leadsPrev.focus&&document.contains(leadsPrev)) leadsPrev.focus();}
 $('#leadsX').onclick=closeLeads;
 
+/* ---------- user-name sync (Google Apps Script web app; see apps-script/Code.gs and HANDOFF.md) ---------- */
+const SYNC_URL='https://script.google.com/macros/s/AKfycbw2hjM6MvleAYi7qqZfL3WZhhLrd06_1Z6OFE1jVNimrtVZVZv0NBi44kH0ZyC1qwAz/exec';  /* paste the Apps Script web app address between the quotes. Empty = user names are switched off. */
+const UKEY='esq-user';
+var USER=null; try{USER=JSON.parse(localStorage.getItem(UKEY)||'null'); if(!USER||!USER.n||!/^[0-9a-f]{64}$/.test(USER.k||'')) USER=null;}catch(e){USER=null;}
+var uT=null, uBusy=false, uAgain=false, uState='idle', uLast=0;
+const userOn=()=>!!(SYNC_URL&&STORE_OK&&window.crypto&&crypto.subtle&&window.fetch);
+const normName=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,'-');
+const nameOk=n=>/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(n);
+async function nameKey(n){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('everyday-safe:'+n)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function suggestName(){const A=['amber','brisk','calm','clear','early','gentle','keen','lucky','mellow','quiet','ready','steady','sunny','swift','tidy','warm'],B=['aspen','birch','brook','cedar','falcon','heron','lynx','maple','otter','pine','prairie','raven','river','sparrow','spruce','willow']; const r=n=>Math.floor(Math.random()*n); return A[r(A.length)]+'-'+B[r(B.length)]+'-'+(10+r(90));}
+async function uApi(o,keep){const r=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow',keepalive:!!keep}); if(!r.ok) throw new Error('http '+r.status); return r.json();}
+function setU(st){uState=st; const el=$('#userSt'); if(el) el.innerHTML=userLine();}
+function userLine(){return ({idle:`${ic('check',16,3)} Progress is saved under this user name.`,on:`${ic('check',16,3)} Progress is saved under this user name.`,
+  err:`${ic('x',16,3)} Couldn't reach the server just now. Progress is safe on this device and will be saved next time.`})[uState]||'';}
+function uSoon(){if(!USER||!userOn()) return; clearTimeout(uT); uT=setTimeout(()=>uPush(),4000);}
+function uForget(){USER=null; try{localStorage.removeItem(UKEY);}catch(e){} clearTimeout(uT); uT=null;}
+function uMergeIn(txt){let rem=null; try{rem=coerceS(JSON.parse(txt));}catch(e){rem=null;} if(!rem) return false;
+  const before=JSON.stringify(stripS(S)); const m=mergeS(S,rem); if(JSON.stringify(stripS(m))===before) return false;
+  S=m; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} return true;}
+/* one round trip: send this device's progress, get back what was stored, merge it in. Returns true when the server has this device's progress. */
+async function uPush(keep){clearTimeout(uT); uT=null; if(!USER||!userOn()) return false; if(uBusy){uAgain=true; return false;} uBusy=true; let ok=false;
+  try{const body=JSON.stringify(stripS(S)); const r=await uApi({a:'sync',k:USER.k,s:body,t:S._t||Date.now()},keep&&body.length<50000);
+    if(r&&r.ok){ok=true; uLast=Date.now(); if(r.s&&uMergeIn(r.s)){uAgain=true; softRender();} setU('on');}
+    else if(r&&r.err==='missing'){uForget(); setU('idle'); if($('#syncCard')) drawSync(); toast('Your user name is no longer saved on the server. Progress stays on this device.');}
+    else setU('err');}
+  catch(e){setU('err');}
+  uBusy=false; if(uAgain){uAgain=false; uSoon();} return ok;}
+addEventListener('pagehide',()=>{if(uT) uPush(true);});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&USER&&userOn()&&Date.now()-uLast>60000&&(!PL||player.hidden)) uPush();});
+async function userCreate(raw){const n=normName(raw); const k=await nameKey(n); const r=await uApi({a:'create',k:k,s:JSON.stringify(stripS(S)),t:S._t||Date.now()});
+  if(r&&r.ok){USER={n:n,k:k}; try{localStorage.setItem(UKEY,JSON.stringify(USER));}catch(e){} uLast=Date.now(); setU('on'); return 'ok';} return (r&&r.err)||'err';}
+async function userSignIn(raw){const n=normName(raw); const k=await nameKey(n); const r=await uApi({a:'get',k:k});
+  if(!r||!r.ok) return (r&&r.err)||'err'; if(!r.found) return 'notfound';
+  USER={n:n,k:k}; try{localStorage.setItem(UKEY,JSON.stringify(USER));}catch(e){} uMergeIn(r.s||''); uLast=Date.now(); setU('on'); uSoon(); return 'ok';}
+function userCardHtml(){if(!userOn()) return '';
+  return USER?`<div class="ubox"><p class="eyebrow">Your user name</p><p class="uname">${esc(USER.n)}</p><p class="muted small" id="userSt" role="status">${userLine()}</p><p class="muted small">Type this name on another device to pick up where you left off. It can't be recovered if you forget it.</p><div class="ubtns"><button type="button" class="btn sec sm" id="uCopy">${ic('copy',18)} Copy user name</button><button type="button" class="btn sec sm" id="uOut">Sign out on this device</button><button type="button" class="btn sec sm" id="uDel">Delete my saved progress</button></div></div>`
+   :`<div class="ubox"><p><b>Use more than one device?</b> Create a user name and your progress follows you. No email or password.</p><div class="ubtns"><button type="button" class="btn sm" id="uNew">Create a user name</button><button type="button" class="btn sec sm" id="uHave">I already have one</button></div></div>`;}
+function userCardWire(){const on=(id,f)=>{const b=$('#'+id); if(b) b.onclick=f;};
+  on('uNew',()=>onboard(3)); on('uHave',()=>{obMode='have'; onboard(3);}); on('uCopy',()=>copyText(USER.n));
+  on('uOut',()=>dialog('Sign out on this device?','Your progress stays saved under your user name. This device is cleared, so the next person starts fresh.','Sign out and clear this device','Cancel',async()=>{
+    const ok=await uPush(); if(!ok&&USER){toast("Couldn't save your latest progress just now, so you're still signed in. Try again when you're online."); return;}
+    uForget(); S=fresh(); S.epoch=Date.now(); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} render(); onboard(0);}));
+  on('uDel',()=>dialog('Delete your saved progress?','This removes your user name and progress from the server. Progress on this device stays. Other devices using this name stop saving.','Delete saved progress','Cancel',async()=>{
+    try{const r=await uApi({a:'del',k:USER.k}); if(r&&r.ok){uForget(); drawSync(); toast('Deleted. Progress is now saved on this device only.');} else toast("Couldn't delete right now. Try again.");}catch(e){toast("Couldn't delete right now. Try again.");}}));}
 /* ---------- onboarding ---------- */
-let ob=0;
+let ob=0, obMode='new';
 function onboard(k){ob=k; const o=$('#onb'); o.hidden=false; setInert(true); document.body.style.overflow='hidden';
-  $('#onbBar').style.width=((k+1)/3*100)+'%'; $('#onbBack').innerHTML=ic('back',22,2.6); $('#onbBack').style.visibility=k?'visible':'hidden';
+  const nSteps=userOn()&&!S.onboarded?4:3, pos=k===3?(S.onboarded?0:1):(k>0&&nSteps===4?k+1:k); $('#onbBar').style.width=((pos+1)/(k===3&&S.onboarded?1:nSteps)*100)+'%'; $('#onbBack').innerHTML=ic('back',22,2.6); $('#onbBack').style.visibility=k&&!(k===3&&S.onboarded)?'visible':'hidden';
   const B=$('#onbBody'), Fo=$('#onbFoot');
   if(k===0){B.innerHTML=`<span class="icb" style="width:64px;height:64px;border-radius:8px;background:var(--green);color:var(--on)">${MARK.replace('width="22" height="22"','width="40" height="40"')}</span><h1 id="onbH" tabindex="-1">Know your building. Practise the decisions that matter.</h1><p class="lead">Short, practical lessons on what to do in an emergency at Enterprise Square, then a 3-minute Keep Ready episode each week to keep it fresh.</p><ul class="tpts"><li><span class="dot">${ic('path',14,3)}</span><span>5 units that follow a workday, 26 short lessons. Open any of them.</span></li><li><span class="dot">${ic('target',14,3)}</span><span>Over 200 questions in a bank, so each week brings new situations.</span></li><li><span class="dot">${ic('card',14,3)}</span><span>A Safety Card with every number, always one tap away.</span></li></ul><p class="muted small">Built from ESQ's emergency procedures and U of A safety guidance. In a real emergency, call 911. Your progress is saved in this browser and, if you're signed in to claude.ai, in your private claude.ai storage. No one else sees it.</p>`;
     Fo.innerHTML=`<button type="button" class="btn sec" id="obCard">Open the Safety Card</button><button type="button" class="btn" id="obNext">Start with the essentials</button>`;
-    $('#obCard').onclick=()=>{S.onboarded=true; save(); closeOnb('card');}; $('#obNext').onclick=()=>onboard(1);}
+    $('#obCard').onclick=()=>{S.onboarded=true; save(); closeOnb('card');}; $('#obNext').onclick=()=>onboard(userOn()&&!USER?3:1);}
+  if(k===3) onbUser(B,Fo);
   if(k===1){B.innerHTML=`<h1 id="onbH" tabindex="-1">Which floor do you work on?</h1><p class="lead">So we can point you to your nearest AED, help station and floor plan.</p><div class="opts">${Object.entries(FLOORS).map(([f,x],j)=>`<button type="button" class="opt" data-of="${f}" aria-pressed="${S.floor===f}"><span class="key">${j+1}</span><span class="ot">${x.name}</span></button>`).join('')}</div>`;
     Fo.innerHTML=`<button type="button" class="btn sec" id="obSkip">Skip</button><button type="button" class="btn" id="obNext" ${S.floor?'':'disabled'}>Continue</button>`;
     $$('[data-of]',B).forEach(b=>b.onclick=()=>{S.floor=b.dataset.of; save(); $$('[data-of]',B).forEach(x=>x.setAttribute('aria-pressed',x===b)); $('#obNext').disabled=false;});
@@ -3208,8 +3376,39 @@ function onboard(k){ob=k; const o=$('#onb'); o.hidden=false; setInert(true); doc
     $$('#c0 button',B).forEach(b=>b.onclick=()=>{S.conf0=+b.dataset.v; save(); $$('#c0 button',B).forEach(x=>x.setAttribute('aria-pressed',x===b));});
     $('#obNext').onclick=()=>{S.onboarded=true; save(); closeOnb(); startLesson('1-1');};}
   const h=$('#onbH'); h&&h.focus({preventScroll:true});}
+/* user-name step: shown after the welcome screen on a new device, or opened from Me > Save and sync */
+function obAfterUser(){if(S.onboarded){$('#onb').hidden=true; setInert(false); document.body.style.overflow=''; render();} else onboard(1);}
+function onbUser(B,Fo){const have=obMode==='have';
+  B.innerHTML=`<h1 id="onbH" tabindex="-1">${have?'Welcome back':'Save your progress'}</h1>
+   <p class="lead">${have?'Type your user name to pick up where you left off.':'Choose a user name so you can pick up where you left off on any device. No email or password.'}</p>
+   <div class="useg" role="group" aria-label="New or returning"><button type="button" id="unNew" aria-pressed="${!have}">I'm new here</button><button type="button" id="unHave" aria-pressed="${have}">I have a user name</button></div>
+   <form id="unForm" novalidate autocomplete="off">
+    <label class="lbl" for="unA">User name</label><input type="text" id="unA" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="unHint unErr" value="${have?'':suggestName()}">
+    <p class="muted small" id="unHint">${have?'Capital letters don\'t matter.':'3 to 30 letters, numbers or hyphens. Keep the suggestion or type your own. Please don\'t use your real name or CCID.'}</p>
+    ${have?'':`<p><button type="button" class="link" id="unSug">Suggest another</button></p><label class="lbl" for="unB">Type it again to confirm</label><input type="text" id="unB" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="unErr">`}
+    <p class="uerr" id="unErr" role="alert"></p>
+    ${have?'':'<p class="ukeep"><b>Keep your user name somewhere safe.</b> You need it on a new device, and it can\'t be recovered if you forget it.</p>'}
+   </form>`;
+  Fo.innerHTML=`<button type="button" class="btn sec" id="unSkip">${S.onboarded?'Cancel':'Start without one'}</button><button type="button" class="btn" id="unGo">${have?'Find my progress':'Save my user name'}</button>`;
+  const err=t=>{$('#unErr').textContent=t;}, busy=on=>{$('#unGo').disabled=on; $('#unGo').textContent=on?'One moment…':(have?'Find my progress':'Save my user name');};
+  $('#unNew').onclick=()=>{obMode='new'; onboard(3);}; $('#unHave').onclick=()=>{obMode='have'; onboard(3);};
+  const sg=$('#unSug'); if(sg) sg.onclick=()=>{$('#unA').value=suggestName(); if($('#unB')) $('#unB').value=''; err('');};
+  $('#unSkip').onclick=()=>{obMode='new'; obAfterUser();};
+  const go=async()=>{const a=normName($('#unA').value); err('');
+    if(!a){err('Type a user name.'); $('#unA').focus(); return;}
+    if(!nameOk(a)){err('Use 3 to 30 letters, numbers or hyphens, starting and ending with a letter or number.'); $('#unA').focus(); return;}
+    if(!have&&normName($('#unB').value)!==a){err("The two user names don't match. Type the same name in both boxes."); $('#unB').focus(); return;}
+    busy(true); let r='err'; try{r=have?await userSignIn(a):await userCreate(a);}catch(e){r='err';} if($('#unGo')) busy(false);
+    if(r==='ok'){obMode='new'; if(have){toast(ic('check',18)+' Welcome back. Your progress is here.'); obAfterUser();} else onbKeep(B,Fo); return;}
+    err(r==='taken'?'That name is taken. Try another.':r==='notfound'?"No progress found for that user name. Check the spelling, or choose \u201cI'm new here\u201d.":"Couldn't reach the server. Check your connection and try again, or start without a user name."); $('#unA').focus();};
+  $('#unGo').onclick=go; $('#unForm').onsubmit=e=>{e.preventDefault(); go();};}
+function onbKeep(B,Fo){const n=USER.n, msg='My Everyday Safe user name: '+n;
+  B.innerHTML=`<h1 id="onbH" tabindex="-1">Your user name is saved</h1><p class="uname big">${esc(n)}</p><p class="lead">Keep it somewhere safe. You'll type it the first time you open Everyday Safe on another device, and it can't be recovered if you forget it.</p><div class="ubtns"><button type="button" class="btn sec sm" id="ukCopy">${ic('copy',18)} Copy it</button>${navigator.share?`<button type="button" class="btn sec sm" id="ukShare">Send it to myself</button>`:`<a class="btn sec sm" href="mailto:?subject=${encodeURIComponent('My Everyday Safe user name')}&body=${encodeURIComponent(msg)}">Email it to myself</a>`}</div><p class="muted small">It's also shown under Me, in Save and sync.</p>`;
+  Fo.innerHTML=`<button type="button" class="btn" id="ukGo">${S.onboarded?'Done':'Continue'}</button>`;
+  $('#ukCopy').onclick=()=>copyText(n); const sh=$('#ukShare'); if(sh) sh.onclick=()=>{try{navigator.share({text:msg}).catch(()=>{});}catch(e){}};
+  $('#ukGo').onclick=obAfterUser; const h=$('#onbH'); h&&h.focus({preventScroll:true});}
 function closeOnb(t){$('#onb').hidden=true; setInert(false); document.body.style.overflow=''; go(t||'today');}
-$('#onbBack').onclick=()=>{if(ob>0) onboard(ob-1);};
+$('#onbBack').onclick=()=>{if(ob===3) onboard(0); else if(ob===1&&userOn()&&!USER) onboard(3); else if(ob>0) onboard(ob-1);};
 
 /* ---------- keyboard ---------- */
 const openOv=()=>['dlg','player','team','leads','onb'].map(id=>$('#'+id)).find(x=>!x.hidden);
@@ -3226,6 +3425,7 @@ document.addEventListener('keydown',e=>{const ov=openOv();
 document.documentElement.lang='en-CA'; document.documentElement.dataset.theme='light'; $('#topMark').innerHTML=ic('shield',24,2.2); $('#railMark').innerHTML=ic('shield',20,2.2); $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg') $('#dlgNo').click();});
 render(); if(!S.onboarded) onboard(0);
 loadBank().then(()=>{if(location.hash==='#team'&&S.onboarded) openTeam();}).catch(()=>{});
+if(USER&&userOn()) uPush();
 initCaps();
 
 })();

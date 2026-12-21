@@ -90,15 +90,15 @@ QIMG.firepull=['img/fire-pull.webp','On her way out, a colleague pulls the handl
 QIMG.firecall=['img/fire-call.webp','On the phone with a 911 dispatcher, a colleague points to the room on a wall floor plan where the fire is, while smoke seeps under a closed door down the hall.'];
 QIMG.firestairs=['img/fire-stairs.webp','A colleague walks down an emergency stairwell, holding the handrail.'];
 INTROIMG.mobility=['img/intro-mobility2.webp','A colleague pushes a teammate in a wheelchair past the stairwell door to the elevator lobby, marked with a wheelchair sign.'];
-QIMG.escalator=['img/escalator-faster.webp','One colleague points toward the escalators as a way out while another looks on, unsure.'];
-QIMG.smokestair=['img/smoke-stair2.webp','Smoke fills the window of a closed stairwell door. An arrow points down the hallway to another exit door.'];
-QIMG.missing=['img/missing3.webp','A muster point sign on the LRT station platform, with a thought bubble wondering about a colleague still in the washroom.'];
-QIMG.route3f=['img/route-3f.webp','Cutaway of a building: an alarm sounds in a top-floor meeting room, and a green arrow runs from the room down the hall, into the stairwell, out the ground floor exit and to the muster point sign outside.'];
+QIMG.escalator=['img/escalator-faster.webp','In an atrium, one colleague points toward a pair of escalators while the colleague beside him looks unsure.'];
+QIMG.smokestair=['img/smoke-stair2.webp','A closed stairwell door in a corridor. Grey smoke fills the door\'s window and seeps out underneath.'];
+QIMG.missing=['img/missing3.webp','A group of colleagues gathers on a transit platform beside a sign with a group-of-people symbol. One colleague faces the group, counting on her fingers.'];
+QIMG.route3f=['img/route-3f.webp','An empty meeting room with the chairs pushed back and the door open to the corridor. A red alarm light flashes on the wall outside.'];
 delete INTROIMG.room;
 QIMG.extinguisher=['img/extinguisher-q.webp','A small fire smoulders in a wastebasket next to a photocopier, with a fire extinguisher in a wall cabinet and an alarm station nearby.'];
 QIMG.kitchfire=['img/kitchenette-fire.webp','Flames and thick smoke rise from a toaster in an empty office kitchenette. A fire extinguisher and a fire alarm are on the wall beside the open door.'];
 QIMG.unwell=['img/unwell.webp','A participant sits on a stool looking unwell while a colleague stands nearby, concerned.'];
-QIMG.deskrow=['img/deskrow-illustration.webp','A colleague at a desk in the middle of a long row studies a floor plan showing two escape routes, one at each end.'];
+QIMG.deskrow=['img/deskrow-illustration.webp','A row of five identical desks. The lamp on the middle desk is switched on.'];
 QIMG.mob1=['img/mob1.webp','A colleague on crutches talks with her manager in his office.'];
 QIMG.thinking=['img/thinking.webp','A colleague at their desk pauses to think, surrounded by question marks.'];
 QIMG.gear=['img/desk-find.webp','An empty desk with a computer, notebook and mug, surrounded by question marks.'];
@@ -117,12 +117,12 @@ const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","Hold the
 const FIRE=["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"];
 const L11=()=>[
  {type:'model',kicker:'Demonstrate',title:'Priya gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Priya is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
-  steps:[{img:'grab',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
-   {img:'evac',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
-   {img:'pushbar',act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
-   {img:'levels',act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
-   {img:'outside',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
-   {img:'quiet',act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
+  steps:[{act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
+   {act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
+   {act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
+   {act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
+   {act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
+   {act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Priya's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Stairs only, main floor exit, upper LRT platform, then wait for the All Clear."},
  bridgeS(5,['Stairs, not elevators','Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
@@ -176,7 +176,7 @@ const L14=()=>[
  bridgeS(4,['Tell your manager or Floor Warden','Two helpers','Elevator lobby, then wait']),
  Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[0],{img:'mobq1'}), Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[1],{img:'mobq2'}),
  Object.assign(BQ('mobility-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
- Object.assign(MS('mobility','alone')||{},{img:''})];
+ MS('mobility','alone')];
 LBY('1-1').flow=L11; LBY('1-2').flow=L12; LBY('1-3').flow=L13; LBY('1-4').flow=L14;
 LBY('1-4').bank=[];
 
@@ -186,7 +186,7 @@ const CONSEQ={
  "Take the nearest emergency stairwell, and take your colleague with you":"Within seconds you're both in a stairwell built for this, and you close the door behind you.",
  "Wait for an elevator":"It never comes. During an alarm the elevators return to the main floor and stop, so you lose minutes waiting.",
  "Use another stairwell or a crossover section, and close the door behind you":"You reach clear air in another stairwell, and the closed door keeps the smoke from following you.",
- "Cover your mouth and keep going down, since it's the shortest way":"The smoke gets thicker as you go and can overcome you in a few breaths. You'd have to turn back with less time and less air.",
+ "Cover your mouth and keep going down, since it's the shortest way":"The smoke gets thicker as you go. You'd have to turn back with less time.",
  "Take the elevator instead":"It won't come. During an alarm the elevators return to the main floor and stop.",
  "Go back in once it's quiet":"You'd be back inside before staff have checked and reset the building. If the danger isn't over, you're now inside it.",
  "Wait for the All Clear signs outside and the public address (PA) announcement":"You go back in only once Security or a Floor Warden confirms it's safe.",
@@ -206,7 +206,7 @@ const CONSEQ={
  "Only if she uses a wheelchair":"Priya skips the plan, and when the alarm sounds no one knows she needs help.",
  "Her manager or the Floor Warden":"The Floor Warden assigns two helpers, and Security can brief the fire department when it arrives.",
  "No one. Security checks every floor during an alarm":"Nobody plans for her. In an alarm, responders don't know someone on your floor is waiting for help.",
- "The fire department, by calling 911 now":"911 is for emergencies, not planning. Priya still has no helpers on her floor.",
+ "Her teammates, so someone can help her on the day":"On the day, the teammate who offered is at an appointment. Nobody else knows Priya needs help.",
  "Go to the elevator lobby, call 911 with your floor and location, and wait":"Responders know exactly where you are, and that's where they come.",
  "Wait at your desk":"Responders look in the elevator lobby, so it takes them longer to find you.",
  "Try the stairs slowly, holding the rail":"On an injured knee, in a stairwell, you risk a fall with no one around to help.",

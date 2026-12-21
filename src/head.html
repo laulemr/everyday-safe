@@ -199,6 +199,7 @@ a{color:var(--blue)}
 .bdg.off .bi{background:var(--canvas);color:var(--muted)}
 .bdg b{font-size:16px}
 .bdg small{color:var(--muted);font-size:14px;line-height:1.35}
+.bimg{width:72px;height:72px;display:block;flex:none}.bimg.sm{width:56px;height:56px}.bdg.off .bimg{filter:grayscale(1);opacity:.45}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line2);background:var(--surface);cursor:pointer;font-weight:600}
 .seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on)}
@@ -907,4 +908,73 @@ figure.intro-img img,figure.qimg img,figure.mimg img{display:block;width:100%;he
 .model .mb>.mrow:first-child .ma{padding-top:2px}
 /* Once feedback shows, drop the emptied tile tray so feedback sits right under the answer */
 .tiles:has(~ .fb){display:none}
+/* ===== Responsive pass (2026-12-21): phone 320+, phone on its side, tablet, desktop ===== */
+/* Nothing may force a screen wider than the viewport */
+.tab>*,.tab>*>*,.oin>*,.oin>*>*{min-width:0}
+.tab,.oin{overflow-wrap:break-word}
+.tpts li>span{min-width:0}
+#tab-card .card,#tab-more .card{overflow-wrap:anywhere}
+/* 44px touch targets */
+.hbtn,.ltabs [role=tab]{min-height:44px}
+.srcs li a{display:inline-block;padding-block:12px}
+.srcs ul{gap:0}
+/* Smallest phones (320 to 380 wide): long numbers and emails wrap under their label */
+@media (max-width:380px){
+.numrow{flex-wrap:wrap;row-gap:2px}
+.numrow span{flex:1 1 100%}
+.numrow b{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+.xmore{margin-top:18px;display:grid;gap:8px}
+.xmore .lbtn .num{font-size:20px}
+/* Phone on its side, or any short window: keep the question and the button on screen together */
+@media (max-height:560px) and (orientation:landscape){
+figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;max-height:48vh;margin-inline:auto}
+.ofoot{padding-block:6px calc(6px + env(safe-area-inset-bottom,0px))}
+.ofoot-in .btn{min-height:44px;font-size:16px}
+.otop-in{gap:8px}
+.oin{padding-block:12px 16px}
+}
+/* Desktop: picture and question on the left, answers on the right, so nothing sits below the fold */
+@media (min-width:1024px),(min-width:560px) and (max-height:560px) and (orientation:landscape){
+#player:has(.obody.isq .qcard figure) .otop-in,#player:has(.obody.isq .qcard figure) .ofoot-in,.obody.isq .oin:has(.qcard figure){max-width:1100px}
+.obody.isq .oin>div:has(>.qcard:first-child figure){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:32px;row-gap:0;align-items:start}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>.qcard{grid-column:1;grid-row:1/span 12;position:sticky;top:8px}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>:not(.qcard){grid-column:2}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>:not(.qcard)~:not(.qcard){margin-top:14px}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>.qcard+*{margin-top:118px}
+}
+@media (min-width:560px) and (max-height:560px) and (orientation:landscape){
+.obody.isq .oin>div:has(>.qcard:first-child figure){column-gap:16px}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>.qcard{position:static}
+.obody.isq .oin>div:has(>.qcard:first-child figure)>.qcard+*{margin-top:46px}
+.obody.isq{background:linear-gradient(180deg,#275D38 0,#275D38 104px,#F5F5F5 104px,#F5F5F5 100%) local}
+.obody.isq .oin{gap:8px;padding-top:8px}
+.obody.isq .qcard{margin-top:26px;gap:8px;padding:0 14px 14px}
+.obody.isq .qcard figure.qimg img{width:auto;max-width:100%;max-height:34vh;margin-inline:auto}
+}
+/* Wide desktop: use the width instead of one narrow column */
+@media (min-width:1200px){
+.tab,.top-in{max-width:1040px}
+.ph p{max-width:68ch}
+#homeBody{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
+#homeBody>.hero3{grid-column:1;grid-row:1/span 6}
+#homeBody>:not(.hero3){grid-column:2}
+#meBody,#cardBody{display:block!important;columns:2;column-gap:20px}
+#meBody>*,#cardBody>*{break-inside:avoid;margin:0 0 16px;width:100%}
+#bBody{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#bBody>.bhero{position:sticky;top:76px}
+}
+/* User name (2026-12-21) */
+.ubox{border:1px solid var(--line2);border-radius:8px;padding:14px;margin:10px 0 14px;display:grid;gap:8px}
+.ubtns{display:flex;flex-wrap:wrap;gap:8px}
+.uname{font-weight:700;font-size:20px;overflow-wrap:anywhere;font-variant-ligatures:none}
+.uname.big{font-size:26px;padding:14px 16px;border:2px dashed var(--green);border-radius:8px;text-align:center;margin:8px 0 14px}
+.useg{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}
+.useg button{flex:1 1 140px;min-height:48px;padding:8px 12px;border-radius:6px;border:2px solid var(--line2);background:var(--surface);font-weight:600;cursor:pointer}
+.useg button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:var(--on)}
+#unForm{display:grid;gap:8px}
+#unForm .lbl{margin-top:6px}
+.uerr{color:var(--red);font-weight:600;min-height:1.4em}
+.uerr:empty{min-height:0}
+.ukeep{border-left:4px solid var(--amber);padding:8px 12px;background:var(--surface)}
 </style>

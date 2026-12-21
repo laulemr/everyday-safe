@@ -866,11 +866,11 @@ const M=[
  {type:'choice',img:'facilitate',q:"You're opening the workshop. What's a 20-second safety habit for facilitators?",opts:[
   {t:"Point out the nearest emergency stairwells",ok:1,fb:"Visitors may not know ESQ. A quick pointer helps if the alarm sounds. (Good practice rather than a written ESQ rule.)"},
   {t:"Leave it to the Floor Warden",fb:"Wardens lead during an alarm, but participants who already know where the stairs are move faster."},
-  {t:"Read the emergency booklet aloud",fb:"Too much. Pointing out the nearest stairwells is enough."}]},
+  {t:"Tell people to follow you if the alarm sounds",fb:"You might not be in the room when it sounds. Pointing out the nearest stairwells lets everyone get out on their own."}]},
  {type:'choice',img:'smoking',q:"During your break, you notice someone smoking in a hallway inside ESQ.",opts:[
   {t:"Report it to Security",ok:1,fb:"ESQ is a non-smoking building, and careless smoking is a major cause of fires."},
   {t:"Ask them to finish it outside, and leave it at that",fb:"Asking may not stop it, and it can happen again. Smoking inside is a fire risk for everyone, so report it to Security."}]}
- ],recap:["Stairwell doors stay closed. Exits and corridors stay clear.","Nothing hangs from sprinklers. Keep 18 inches clear around them.","No cords under rugs, no space heaters. Report what you can't fix to ClikFix."]},
+ ],recap:["Stairwell doors stay closed. Exits and corridors stay clear.","Nothing hangs from sprinklers. Keep stored items 18 inches clear of them.","No cords under rugs. Avoid space heaters. Report what you can't fix to ClikFix."]},
 {id:'fire',icon:'flame',title:'Spot a fire',blurb:"What to do if you discover a fire, and the safety gear around you.",steps:[
  {type:'story',time:'Monday · 3:05 PM',title:'Smoke from the copy room',text:"Walking past the copy room, you see smoke and a small flame coming from a recycling bin."},
  {type:'order',img:'firebin',q:"Put your actions in order.",items:["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"],fb:"The alarm gets everyone moving, and 911 gets the fire department on its way."},
@@ -882,7 +882,7 @@ const M=[
  {type:'multi',img:'gear',q:"From your desk, which of these should you be able to find without thinking?",opts:[
   {t:"Your nearest fire alarm pull station",ok:1},{t:"Your nearest exit and stairwell",ok:1},{t:"Your nearest fire extinguisher",ok:1},{t:"Your nearest help station",ok:1},{t:"The Building Manager's office"}],
   fb:"Don't let an emergency be the first time you look for your safety gear."},
- {type:'choice',img:'helpstation',q:"What does a help station do?",opts:[
+ {type:'choice',img:'helpstation',q:"Your phone is dead and a colleague needs Security now. There's a help station on the wall. What does it do?",opts:[
   {t:"Connects you straight to ESQ Security",ok:1,fb:"Use one for medical emergencies, threats, or when you don't have a phone."},
   {t:"Sounds the fire alarm",fb:"That's the red pull station."},
   {t:"Calls 911 automatically",fb:"It connects to the Security desk, which can call for help."}]},
@@ -917,7 +917,7 @@ const M=[
   {t:"Go back when the fire trucks leave",fb:"Wait for the building's All Clear, not the trucks."}]},
  {type:'choice',img:'smokestair',q:"Smoke is filling the stairwell you planned to use.",opts:[
   {t:"Use another stairwell or a crossover section, and close the door behind you",ok:1,fb:"Six of ESQ's 8 stairwells have crossover sections for exactly this."},
-  {t:"Cover your mouth and keep going down, since it's the shortest way",fb:"Smoke can overcome you in a few breaths, and it gets thicker as it rises and spreads. Use another stairwell or a crossover."},
+  {t:"Cover your mouth and keep going down, since it's the shortest way",fb:"Don't go through smoke. Use another stairwell or a crossover section."},
   {t:"Take the elevator instead",fb:"Elevators return to the main floor and stop during an alarm."}]},
  {type:'choice',img:'missing',q:"At the muster point, you realize a colleague who was in the washroom isn't there.",opts:[
   {t:"Tell your Floor Warden or Security right away",ok:1,fb:"Floor Wardens report to Security at the 103 Street south entrance on anyone who may still be inside."},
@@ -948,7 +948,7 @@ const M=[
  {type:'choice',img:'crutches',q:"Who should Priya tell, so a plan is in place before any alarm?",opts:[
   {t:"Her manager or the Floor Warden",ok:1,fb:"It's up to Priya to speak up. The Floor Warden assigns her two helpers, and Security is told so they can brief the fire department when it arrives."},
   {t:"No one. Security checks every floor during an alarm",fb:"Nobody can plan for someone they don't know about. Priya needs to tell her manager or Floor Warden."},
-  {t:"The fire department, by calling 911 now",fb:"911 is for emergencies. Security passes this on to the fire department when they arrive."}]},
+  {t:"Her teammates, so someone can help her on the day",fb:"A kind offer isn't a plan. Her manager or the Floor Warden makes sure two helpers are assigned ahead of time."}]},
  {type:'choice',img:'lobby',q:"The alarm sounds. What does Priya do?",opts:[
   {t:"Take the stairs slowly, holding the rail",fb:"People who need help on stairs don't evacuate down them on their own. They wait in the elevator lobby for emergency responders."},
   {t:"Take the elevator down",fb:"Elevators go to the main floor and stop during an alarm. They aren't used to evacuate."},
@@ -1003,7 +1003,7 @@ const M=[
   {t:"Tell Security you're out",ok:1,fb:"That stops responders from searching for you."}]},
  {type:'choice',img:'car',q:"9:05 PM. It's dark and your car is a block away.",opts:[
   {t:"Ask Security for a Safe Walk",ok:1,fb:"It's free within two blocks of ESQ. Call 780-428-1541 or visit the desk, ideally an hour ahead."},
-  {t:"Call 911 for an escort",fb:"911 is for emergencies. Safe Walk is the service for this."}]},
+  {t:"Walk fast and stay on the phone with a friend",fb:"That's better than nothing, but you'd still be on your own. Safe Walk is the service for this."}]},
  {type:'choice',img:'doors',q:"7:30 PM. Someone you don't recognize is trying office doors down the hall.",opts:[
   {t:"Ask them what they're looking for",fb:"Don't confront. Keep a safe distance."},
   {t:"Stay at a distance and call Security at 780-428-1541",ok:1,fb:"Trying several doors is a classic warning sign. Security can check safely."}]},
@@ -1019,7 +1019,7 @@ const M=[
  {type:'choice',img:'lightsout',q:"What do you do?",opts:[
   {t:"Evacuate everyone right away",fb:"A power cut alone isn't an evacuation. If one is needed, the alarm will sound."},
   {t:"Turn off equipment, keep the group in place, and wait for building management",ok:1,fb:"That eases the load when power returns. Emergency lighting runs on a generator for up to 24 hours."},
-  {t:"Take the group down in the elevator",fb:"Don't use elevators in an emergency."}]},
+  {t:"Carry on with the session by the emergency lights",fb:"The first move in a power cut is to turn off equipment, then wait for building management."}]},
  {type:'choice',img:'storm',q:"A tornado warning is issued. Your room has a wall of windows and the wind is picking up.",opts:[
   {t:"Send everyone home before it hits",fb:"If roads are dangerous, staying is safer. Be prepared to ride out the storm in the building."},
   {t:"Move away from the windows and take cover in a stairwell or under sturdy furniture if glass may break",ok:1,fb:"Protect your head and neck. Report weather emergencies to Security and follow building staff."},
@@ -1047,11 +1047,11 @@ const M=[
   {t:"Move it out of the way",fb:"Don't touch it."}]}
  ],recap:["Keep the caller talking, note everything, leave the line open.","Call 911, then Security, from another phone.","Suspicious package: don't touch. Tell Security where, why and what."]},
 {id:'downtown',icon:'city',title:'Downtown smarts',blurb:"Street and LRT situations, and who can help.",steps:[
- {type:'story',time:'Tuesday · 8:05 AM',title:'Walking in from the LRT',text:"ESQ sits in a busy, diverse part of downtown. The sidewalks and the LRT are City jurisdiction, so Security's authority stops at the doors."},
+ {type:'story',time:'Tuesday · 8:05 AM',title:'Walking in from the LRT',text:"ESQ sits in a busy, diverse part of downtown. The sidewalks and the LRT are City jurisdiction, so Security's authority is limited outside the building."},
  {type:'choice',img:'overdose',q:"Someone slumped on the sidewalk is barely breathing. You think it's an overdose.",opts:[
   {t:"Call ESQ Security and let them handle it",fb:"It's a medical emergency, and Security's authority is limited outside. Call 911 first."},
   {t:"Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to",ok:1,fb:"Naloxone kits are at the Security desk, main floor, by the elevators. Give 911 the nearest intersection."},
-  {t:"Keep walking. It's outside the building",fb:"An overdose is an emergency wherever it happens."}]},
+  {t:"Call 211 and press 3 for Crisis Diversion",fb:"Crisis Diversion is for someone who isn't in immediate danger. Barely breathing is an emergency: call 911."}]},
  {type:'choice',img:'intox',q:"Someone near the entrance is very intoxicated and confused, but not in danger.",opts:[
   {t:"Call 211 and press 3 for Crisis Diversion",ok:1,fb:"That 24/7 team is set up for exactly this."},
   {t:"Call 911",fb:"Keep 911 for emergencies, for example if the person becomes unresponsive."},
@@ -1090,7 +1090,7 @@ const M=[
   {t:"Submit a U of A incident report as a near miss, and tell your supervisor",ok:1,fb:"Near-miss reports get hazards fixed before someone gets hurt."}]},
  {type:'choice',img:'lrt',q:"Someone is harassing riders on the LRT platform under ESQ.",opts:[
   {t:"Call or text ETS Transit Watch: 780-442-4900",ok:1,fb:"ETS covers the LRT. If anyone is in danger, call 911."},
-  {t:"Call ESQ Security",fb:"The LRT is City jurisdiction. ETS can respond there."}]}
+  {t:"Call ESQ Security",fb:"Security can pass it on, but the LRT is City jurisdiction. Transit Watch reaches ETS directly."}]}
  ],recap:["Get the MyUAlberta app: it covers all campuses, wherever you are.","Red X on Alertus? Log an IST ticket. Updates come by email or the website.","Close call? File a U of A incident report and tell your supervisor."]},
 {id:'final',icon:'trophy',title:'ESQ Ready challenge',blurb:"Match the numbers, then 10 rapid-fire situations.",final:1,steps:()=>[
  {type:'pairs',q:"Match each contact to its number.",pairs:[["Emergency","911"],["ESQ Security","780-428-1541"],["ClikFix","1-866-254-5349"],["ETS Transit Watch","780-442-4900"],["Police non-emergency","780-423-4567"]]},
@@ -1136,7 +1136,7 @@ const LEARN={
  room:[
   {i:'stairs',t:'Keep escape routes clear',p:["Stairwell doors stay <b>closed</b>.","Exits, hallways, extinguishers and pull stations stay <b>clear</b>.","Running a session? <b>Point out the stairwells</b>."]},
   {i:'spr',t:'Respect the sprinklers',p:["<b>Nothing hangs</b> from sprinkler heads or pipes.","Keep items <b>18 inches</b> below and around sprinklers."]},
-  {i:'bolt',t:'Power, safely',p:["Cords: <b>protected</b>, never under rugs or across walkways.","<b>No space heaters.</b> Power bars need circuit protection.","Can't fix it? Report to <b>ClikFix: 1-866-254-5349</b>."],x:["Replace frayed or cracked wiring.","Breaker tripped? Stop using that device and report it.","ClikFix also takes propped fire doors and exit lights that are out."]},
+  {i:'bolt',t:'Power, safely',p:["Cords: <b>protected</b>, never under rugs or across walkways.","<b>Avoid space heaters.</b> Power bars need circuit protection.","Can't fix it? Report to <b>ClikFix: 1-866-254-5349</b>."],x:["Replace frayed or cracked wiring.","Breaker tripped? Stop using that device and report it.","ClikFix also takes propped fire doors and exit lights that are out."]},
   {i:'flame',t:'Less fuel, no smoking',p:["Don't let <b>paper and boxes</b> pile up.","ESQ is <b>non-smoking</b>. See smoking? Tell Security."]}],
  fire:[
   {i:'pin',t:'Know your safety gear',p:()=>["Know your nearest <b>pull station, exits and extinguisher</b>.","Extinguishers: <b>every main hallway, stairwell and mechanical room</b>.",`<b>Help station</b> (straight to Security): ${F().help}.`]},
@@ -1190,12 +1190,12 @@ const LEARN={
 const unitOf=i=>UNITS.find(u=>u.ls.includes(i))||{n:'',title:'',goal:'',c:'brand',ls:[i],hidden:1};
 const HZIMG='img/478125b615.webp';
 const HZ=[
- {id:'shelf',n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler, and keep 18 inches clear around it.",px:12.6,py:17.5,rx:5,ry:10},
+ {id:'shelf',n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler head or pipe.",px:12.6,py:17.5,rx:5,ry:10},
  {id:'banner',n:'Welcome banner',d:"Tied to the sprinkler heads.",haz:1,why:"Nothing hangs from sprinklers or pipes. It can stop them spraying in a fire.",px:47.8,py:18,rx:14,ry:6},
  {id:'tv',n:'Screen on the wall',d:"Mounted on the wall.",haz:0,why:"Fine. It isn't blocking an exit or any safety equipment.",px:6.7,py:45,rx:2.4,ry:15},
  {id:'rug',n:'Projector on the rug',d:"Its cord is stretched across the rug to the wall outlet.",haz:1,why:"Cords must be protected from damage and never stretched across the floor where people walk. Route it along the wall.",px:16.5,py:51,rx:7.5,ry:14},
  {id:'table',n:'Meeting table and chairs',d:"Set up in the middle of the room.",haz:0,why:"Fine. The table and chairs leave the door and walkways clear.",px:47.8,py:43.5,rx:16,ry:18},
- {id:'heater',n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"No space heaters at ESQ. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
+ {id:'heater',n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"ESQ's guidance is to avoid space heaters. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
  {id:'chair',n:'Spare chair',d:"Set against the wall.",haz:0,why:"Fine. It isn't blocking an exit, a corridor or safety equipment.",px:78,py:44.5,rx:3.5,ry:7},
  {id:'cart',n:'Catering cart',d:"Parked right beside the exit door.",haz:1,why:"Exits and the routes to them must stay clear.",px:66,py:70,rx:4.5,ry:9},
  {id:'door',n:'Exit door',d:"Propped open with a doorstop.",haz:1,why:"Don't prop doors on exit routes open. Closed doors hold back fire and smoke.",px:76.5,py:82,rx:3.5,ry:10},
@@ -2179,7 +2179,7 @@ const WORKED={
   opts:[['Move the box into the storage room, then check the hallway is clear',1,'Right. Removing the hazard is elimination, the strongest control. Then reassess: is the walkway clear now?'],['Put a "Watch your step" sign beside it',0,'A sign is an administrative control. It\'s weaker, and the box can simply be moved.'],['Ask people to be careful in the hallway',0,'Reminders rely on people remembering. Remove the hazard if you can.']]},
  'u-report':{title:'The broken chair',text:'A colleague\'s chair wheel snaps and she drops to the floor. She\'s not hurt and laughs it off.',
   steps:[['Make it safe.','No one is hurt. Move the broken chair out of use so nobody else sits on it.'],['Is it an incident?','Yes. An unplanned event that could have caused injury counts, even with no injury.']],
-  opts:[['Tell your supervisor, and file the U of A incident report form today',1,'Right. Near misses and incidents get reported the same day, so the hazard gets fixed.'],['Skip the report, since nobody was hurt',0,'Near misses count. Unreported hazards hurt the next person.'],['Call 911',0,'No one is hurt and it isn\'t an emergency. Tell your supervisor and report it.']]},
+  opts:[['Tell your supervisor, and file the U of A incident report form today',1,'Right. Near misses and incidents get reported the same day, so the hazard gets fixed.'],['Skip the report, since nobody was hurt',0,'Near misses count. Unreported hazards hurt the next person.'],['Put a note on the chair and leave it at that',0,'Taking it out of use is right, but it\'s still an incident. Tell your supervisor and report it.']]},
  'u-psych':{title:'The wrong room',text:'In a project meeting, a teammate says, "I think I booked the wrong room for Thursday\'s workshop." The lead sighs loudly.',
   steps:[['Notice the moment.','Someone just raised a mistake. How the team responds decides whether she speaks up next time.'],['Know what helps.','Dismissed concerns make mistakes go quiet. Thanking people and acting keeps speaking up safe.']],
   opts:[['Thank her for catching it, and help find a fix for the room',1,'Right. Thank them, then act on it. That\'s what makes a team psychologically safe.'],['Say nothing. It\'s the lead\'s meeting',0,'Anyone can respond. Silence after a sigh reads as dismissal.'],['Make a joke about it so the moment passes',0,'Jokes at someone\'s expense can humiliate. People should never be humiliated for speaking up.']]}};

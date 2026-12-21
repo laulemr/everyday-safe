@@ -34,6 +34,7 @@ const weekTheme=()=>BANK&&BANK.weeks.length?BANK.weeks[WEEK()%BANK.weeks.length]
 const epiOf=()=>EPIS[WEEK()%EPIS.length];
 
 function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
+  if(Array.isArray(q.img)&&q.img[0]){QIMG['bank-'+q.id]=q.img; b.img='bank-'+q.id;} // optional question image from bank.json: "img":["img/file.webp","alt text"]
   const f=q.format;
   if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
   const d=q[f];
@@ -41,9 +42,9 @@ function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
   if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),fb:escR(c.fb||'')}))});
   if(f==='order') return Object.assign(b,{type:'order',items:d.steps.map(escR),extra:d.distractor?[escR(d.distractor)]:[],fb:escR(d.fb||'')});
   if(f==='rank') return Object.assign(b,{type:'rank',items:d.items.map(i=>({t:escR(i.t),reason:escR(i.reason||'')}))});
-  if(f==='hotspot'){const img=/^plan-/.test(q.id)?['plan',q.id==='plan-08'?'3':(S.floor||'2')]:q.id==='alerts-f01'?['qv','redx']:null;
+  if(f==='hotspot'){const img=q.id==='plan-09'?['plan',(S.floor||'2')]:q.id==='alerts-f01'&&!b.img?['qv','redx']:null;
     const opts=shuffle(d.list_alternative).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')}));
-    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',hot:1,img2:img,opts,fb:escR(d.miss_fb||'')});}
+    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',img2:img,opts,fb:escR(d.miss_fb||'')});}
   if(f==='branching') return Object.assign(b,{type:'branch',title:escR(q.title||''),setup:escR(d.setup||''),nodes:d.nodes.map(n=>({id:n.id,prompt:escR(n.prompt),choices:shuffle(n.choices).map(c=>({t:escR(c.t),consequence:escR(c.consequence||''),next:c.next,good:!!c.good}))})),resolution:escR(d.resolution||'')});
   return null;}
 
@@ -54,6 +55,8 @@ const player=$('#player'), pBody=$('#pBody'), pMain=$('#pMain'), pPrev=$('#pPrev
 function workedSteps(id){const w=WORKED[id]; if(!w) return [];
   return [{type:'worked',title:w.title,text:w.text,steps:w.steps},{type:'choice',faded:1,q:`${w.title}: what's the expert's next step?`,opts:w.opts.map(([t,ok,fb])=>({t,ok,fb}))}];}
 function lessonPool(l){return BANK?BANK.questions.filter(q=>lessonOfQ(q)===l.id):[];}
+const isExtraQ=id=>!!(QB[id]&&/^x\./.test(QB[id].lesson));
+EXTRAS.forEach(l=>{l.flow=()=>lessonPool(l).slice().sort((a,b)=>a.id<b.id?-1:1).map(toItem).filter(Boolean);});
 function buildLesson(l,pickIds){
   if(l.flow){const body=l.flow().map(s=>s&&s.build?BUILD[s.build]():s).filter(Boolean); const LT=['teach','model','compare','explore'];
     return {steps:[{type:'intro',nl:body.filter(s=>LT.includes(s.type)).length,nq:body.filter(s=>!NONQ.includes(s.type)).length}].concat(body),picks:[]};}
@@ -107,7 +110,7 @@ function qmeta(){if(!PL) return ''; const n=PL.q.filter(s=>!NONQ.includes(s.type
 function renderStep(){
   setBar(); const it=PL.q[PL.view]; if(!it) return finish();
   pBody.innerHTML=''; let c=PL.cache[PL.view];
-  if(PL.view>0&&!PL.done){const l=PL.l, U=l&&UNITS[l.u-1]; const t=PL.kind==='episode'?'Keep Ready':l&&l.final?'Final challenge':(U?UFULL[U.n]:''); const sub=PL.kind==='episode'?`Week ${krWeekN()} episode`:l&&!l.final?`Lesson ${l.id.replace('-','.')} · ${l.title}`:'';
+  if(PL.view>0&&!PL.done){const l=PL.l, U=l&&UNITS[l.u-1]; const t=PL.kind==='episode'?'Keep Ready':l&&l.final?'Final challenge':l&&l.extra?'More practice':(U?UFULL[U.n]:''); const sub=PL.kind==='episode'?`Week ${krWeekN()} episode`:l&&l.extra?`Optional · ${l.title}`:l&&!l.final?`Lesson ${l.id.replace('-','.')} · ${l.title}`:'';
     pBody.insertAdjacentHTML('beforeend',`<div class="lhead" style="--uc:${l&&l.u?uc(l.u):'var(--a1)'}"><button type="button" class="lback" aria-label="Back to the previous screen">${ic('back',22,2.6)}</button><div><p class="lt">${t}</p><p class="ls">${sub}</p></div></div>`); $('.lback',pBody).onclick=()=>pPrev.onclick();}
   if(!c){const box=document.createElement('div'); box.style.cssText='display:grid;gap:16px'; PL.cache[PL.view]=c={el:box,eval:null}; pBody.appendChild(box); PL.cur=c; (R[it.type]||R.choice)(it,box);}
   else {pBody.appendChild(c.el); PL.cur=c;}
@@ -150,25 +153,25 @@ const markL=(t,c)=>`<br><span class="mark-l ${c}">${t}</span>`;
 const R={};
 const uc=n=>`var(${(UNITS[n-1]||{c:'--uf'}).c})`;
 R.intro=(it,el)=>{const l=PL.l, u=UNITS[l.u-1];
-  const img=l.m&&INTROIMG[l.m]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${INTROIMG[l.m][0]}" alt="${esc(INTROIMG[l.m][1])}"></figure>`:'';
+  const img=''; // lesson intro pictures removed at Laura's request (Dec 2026); INTROIMG data is kept
   el.style.setProperty('--uc',uc(l.u));
-  el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
+  el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':l.extra?'More practice · Optional':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
    <h2 class="qh">${l.title}</h2>
-   <div class="goalbox"><b>After this lesson you can:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}</div>
+   <div class="goalbox">${l.extra?`<b>In this set:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}`:`<b>After this lesson you can:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}`}</div>
    <ul class="chips">${it.nl?`<li>${ic('book',16)} ${it.nl} screen${it.nl>1?'s':''} to learn</li>`:''}<li>${ic('target',16)} ${it.nq} practice item${it.nq>1?'s':''}</li><li>About ${l.final?5:Math.max(3,Math.round((it.nl*25+it.nq*30)/60))} min</li></ul>
    ${img}
-   <p class="muted">${l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
+   <p class="muted">${l.extra?'These are extra questions on detail you can always look up. They don\'t count toward a unit, a badge or the final challenge.':l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
 R.teach=(it,el)=>{const pts=typeof it.c.p==='function'?it.c.p():it.c.p, ttl=typeof it.c.t==='function'?it.c.t():it.c.t, fl=S.floor||'2', vk=it.vkey;
   const vis=LIMG[vk]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${LIMG[vk][0]}" alt="${esc(LIMG[vk][1])}"></figure>`:vk==='plan-1'?`<figure class="vis plan-img"><img loading="lazy" decoding="async" src="${VPLAN[fl]}" alt="ESQ emergency plan for the ${F().name}, showing emergency stairwells, exit doors, the mobility rescue location${fl==='4'?'':' and AED locations'}."></figure>`:VIS[vk]?`<figure class="vis" style="--c:${uc(PL.l.u)}"><svg viewBox="0 0 320 180" role="img" aria-label="${esc(VIS[vk][0])}">${VIS[vk][1]}</svg></figure>`:'';
   const xs=typeof it.c.x==='function'?it.c.x():it.c.x;
   el.innerHTML=`<p class="tag">${ic('book',16,3)} Learn · ${it.n} of ${it.of}</p><h2 class="qh">${ttl}</h2>${vis}
    <ul class="tpts">${pts.map(x=>`<li><span class="dot">${ic('check',14,3.2)}</span><span>${x}</span></li>`).join('')}</ul>
    ${xs&&xs.length?`<details class="more"><summary>More detail</summary><ul>${xs.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}`;};
-R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>
+R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>${it.simg?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${it.simg[0]}" alt="${esc(it.simg[1])}"></figure>`:''}
   <ol class="wsteps">${it.steps.map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join('')}<li><b>Your turn.</b> Choose the next step on the next screen.</li></ol>`;};
 R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic('check',16,3)} Learn · done</p><h2 class="qh">Your turn: ${it.nq} practice item${it.nq>1?'s':''}</h2><p class="muted">Keep in mind:</p><ul class="chips">${it.titles.map(t=>`<li>${t}</li>`).join('')}</ul>`;};
 R.story=(it,el)=>{const m=PL.l&&PL.l.m;
-  el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>${(()=>{const S_=it.simg||(m&&STORYIMG[m]); return S_?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${S_[0]}" alt="${esc(S_[1])}"></figure>`:'';})()}`;};
+  el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
 function optBtn(o,k){const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.key=k+1; b.setAttribute('aria-pressed','false'); b.innerHTML=`<span class="key" aria-hidden="true">${'ABCDEFGH'[k]}</span><span class="ot">${o.t}${o.sub?`<span class="sub">${o.sub}</span>`:''}</span>`; return b;}
 R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.className='opts'+(it.type==='dialogue'?' say':''); box.setAttribute('role','group'); box.setAttribute('aria-label','Options'); let sel=null;
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});
