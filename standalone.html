@@ -3321,7 +3321,7 @@ function closeLeads(){const p=$('#leads'); if(p.hidden) return; p.hidden=true; s
 $('#leadsX').onclick=closeLeads;
 
 /* ---------- user-name sync (Google Apps Script web app; see apps-script/Code.gs and HANDOFF.md) ---------- */
-const SYNC_URL='';  /* paste the Apps Script web app address between the quotes. Empty = user names are switched off. */
+const SYNC_URL='https://script.google.com/macros/s/AKfycbw2hjM6MvleAYi7qqZfL3WZhhLrd06_1Z6OFE1jVNimrtVZVZv0NBi44kH0ZyC1qwAz/exec';  /* paste the Apps Script web app address between the quotes. Empty = user names are switched off. */
 const UKEY='esq-user';
 var USER=null; try{USER=JSON.parse(localStorage.getItem(UKEY)||'null'); if(!USER||!USER.n||!/^[0-9a-f]{64}$/.test(USER.k||'')) USER=null;}catch(e){USER=null;}
 var uT=null, uBusy=false, uAgain=false, uState='idle', uLast=0;
