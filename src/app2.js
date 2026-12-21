@@ -39,7 +39,7 @@ const LESSONS=[
  {id:'5-1',u:5,title:'Working late or alone',goal:'Check in with Security and plan for working alone.',icon:'moon',m:'late',bank:['late-f01']},
  {id:'5-2',u:5,title:'Downtown and the way home',goal:'Choose the right contact and get to your car or train safely.',icon:'city',m:'downtown',bank:['downtown-f01'],mis:'safewalk'}];
 const FINALL={id:'final',u:0,title:'Final challenge: who to call, fast',goal:'Pick the right contact fast, then work through a real situation.',icon:'trophy',final:1};
-/* Optional practice sets ("More practice"). Reference detail that no unit, badge or the final challenge depends on.
+/* Optional practice sets ("More information"). Reference detail that no unit, badge or the final challenge depends on.
    Bank questions whose lesson is "x.N" belong to set x-N; "from" keeps the lesson they came from. */
 const EXTRAS=[
  {id:'x-1',u:0,extra:1,title:'Around the building',goal:'Extra detail on extinguishers, floor-plan symbols, ventilation and storm procedures.',icon:'pin'},
