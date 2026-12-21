@@ -426,3 +426,5 @@ Publish `index.html` content to the existing URL above with `files` for any new/
   - `img/deskrow-illustration.webp` (1.2 step 7): a row of five desks, the middle one lit. The old picture showed a plan with two escape routes, which was the answer. Note: the desks sit small in the frame with a lot of empty cream.
   - Extra props: several of these also show a fire alarm pull station and an extinguisher on the wall. They were not asked for but are not answers to these questions.
   - Still to come from the redo list: `faint` (1.2 step 10) and Batches B to H.
+
+- Home screen ("Good morning / afternoon / evening" card): `img/team2.webp` replaced with Laura's new team picture in the new style (five colleagues, transparent background, 1000×827 after trimming the empty margin; width and height attributes updated in `src/app4.js`). Still decorative, `alt=""`. This is the only place the file is used.
