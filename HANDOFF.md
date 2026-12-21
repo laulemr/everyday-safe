@@ -459,3 +459,7 @@ Laura asked to "make the app responsive". Measured first: the app already had a 
 - Desktop 1024px and up: question screens that have a picture put the picture and question on the left (sticky) and the answers and feedback on the right. Uses `:has()`; browsers without it keep the single column.
 - Desktop 1200px and up: main screens use up to 1040px. Home is two columns, More and Safety Card flow in two columns, Building puts the picture beside the list.
 - Checked with `/home/claude/preview/resp_audit.py`: six tabs at 320, 360, 375, 430, 600, 667, 768, 844, 1024, 1280 and 1600 wide, and all 406 lesson screens at 320, 375, 667, 768, 1024 and 1280: no sideways scrolling anywhere. Not tested on a real phone or in Safari.
+
+### Culture of Care source check (2026-12-21)
+
+A fifth source document is in Laura's Drive and was missed in the first two passes: `A Culture of Care — Information for Staff and Faculty` (extracted 2026-10-23 from ualberta.ca/about/culture-care). All 18 bank items that cite the Culture of Care, and the Lesson 4.1 and 4.2 cards, match it, including the "Immediate Resources to Get Help Now" link name, the three safety definitions, Safety Champions, Stay Home when Unwell and the three news headlines. Nothing was changed. Earlier notes saying the "Immediate Resources" name was unconfirmed are superseded. Details: project doc `claude/source-check-public-facts.md`, section E.
