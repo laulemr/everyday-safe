@@ -449,3 +449,13 @@ Left for ESQ Security or HSE to decide (not changed):
 - Work refusal: Working Safely has the worker call the Control Centre (used in the app); the public U of A page has the supervisor call.
 - Gunfire: 911 only (2025 booklet, used in the app) or 911 then Protective Services (2024 orientation).
 - Lone Worker program (register by calling 780-428-1541, per the tip sheets) is not in the app yet.
+
+### Responsive pass (2026-12-21)
+
+Laura asked to "make the app responsive". Measured first: the app already had a phone layout (bottom nav) and a desktop rail at 900px, and no lesson screen overflowed. What was wrong: the Safety Card overflowed sideways at 320px; desktop showed one 640px column with the answers below the fold; a phone held sideways showed almost nothing of the question. All fixes are one CSS block at the end of `src/head.html` ("Responsive pass"); no markup or script changed.
+
+- Phones 320 to 380: Safety Card numbers and emails wrap under their label; long words break. Header button and Learn tabs are 44px high; source links have 44px tap height.
+- Phone on its side (height under 560px): compact lesson header and footer, capped picture height, and the side-by-side question layout below.
+- Desktop 1024px and up: question screens that have a picture put the picture and question on the left (sticky) and the answers and feedback on the right. Uses `:has()`; browsers without it keep the single column.
+- Desktop 1200px and up: main screens use up to 1040px. Home is two columns, More and Safety Card flow in two columns, Building puts the picture beside the list.
+- Checked with `/home/claude/preview/resp_audit.py`: six tabs at 320, 360, 375, 430, 600, 667, 768, 844, 1024, 1280 and 1600 wide, and all 406 lesson screens at 320, 375, 667, 768, 1024 and 1280: no sideways scrolling anywhere. Not tested on a real phone or in Safari.
