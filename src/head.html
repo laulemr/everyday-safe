@@ -977,4 +977,33 @@ figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;m
 .uerr{color:var(--red);font-weight:600;min-height:1.4em}
 .uerr:empty{min-height:0}
 .ukeep{border-left:4px solid var(--amber);padding:8px 12px;background:var(--surface)}
+/* ===== Stage layout for tablet and desktop (2026-12-21) =====
+   Top row: close on the left, progress in the middle, count on the right.
+   Below it one framed stage that fills the window; the content sits in a centred column inside it
+   and the buttons are centred at the bottom of the stage. Phones keep the full-width layout. */
+@media (min-width:768px) and (min-height:561px){
+#player,#onb{background:var(--canvas)}
+#player .otop,#onb .otop{padding-inline:32px}
+#player .otop-in,#onb .otop-in,#player:has(.obody.isq .qcard figure) .otop-in{max-width:none;display:grid;grid-template-columns:1fr minmax(0,440px) 1fr;align-items:center}
+#player .otop-in .xbtn,#onb .otop-in .xbtn{justify-self:start;grid-column:1}
+#player .otop-in .pbar,#onb .otop-in .pbar{grid-column:2;width:100%}
+#player .otop-in .pcount{justify-self:end;grid-column:3}
+#player .obody,#onb .obody{margin:20px 32px 0;border:2px solid rgba(0,0,0,.1);border-bottom:0;border-radius:24px 24px 0 0;background:#fff}
+#player .ofoot,#onb .ofoot{margin:0 32px 28px;border:2px solid rgba(0,0,0,.1);border-top:0;border-radius:0 0 24px 24px;background:#fff;box-shadow:none;padding-block:14px 22px}
+#player .oin,#onb .oin{max-width:640px;min-height:100%;align-content:safe center;padding-block:26px 18px}
+#player .ofoot-in,#onb .ofoot-in,#player:has(.obody.isq .qcard figure) .ofoot-in{max-width:640px;justify-content:center;gap:12px}
+#player .ofoot-in .btn,#onb .ofoot-in .btn{flex:0 0 auto;min-width:284px}
+#player .ofoot-in .btn.sec,#onb .ofoot-in .btn.sec{min-width:0}
+/* inside the stage there is no green band, so headings go dark */
+#player .obody.isq{background:#fff}
+#player .obody.isq .lhead .lt,#player .obody.isq .lhead .ls{color:var(--ink)}
+#player .obody.isq .lhead .lback{color:var(--ink);border-color:var(--line2)}
+#player .obody.isq .done-h .qh,#player .obody.isq .done-h h2{color:var(--ink)}
+#player .obody.isq .done-h .tag,#player .obody.isq .done-h .tag svg{color:var(--green)!important}
+#player .obody.isq .qcard{box-shadow:none;border:1px solid var(--line)}
+}
+/* Desktop: a question with a picture uses two columns inside the stage, so it fits without scrolling */
+@media (min-width:1024px) and (min-height:561px){
+#player .obody.isq .oin:has(.qcard figure){max-width:1040px}
+}
 </style>
