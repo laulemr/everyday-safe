@@ -110,7 +110,7 @@ function qmeta(){if(!PL) return ''; const n=PL.q.filter(s=>!NONQ.includes(s.type
 function renderStep(){
   setBar(); const it=PL.q[PL.view]; if(!it) return finish();
   pBody.innerHTML=''; let c=PL.cache[PL.view];
-  if(PL.view>0&&!PL.done){const l=PL.l, U=l&&UNITS[l.u-1]; const t=PL.kind==='episode'?'Keep Ready':l&&l.final?'Final challenge':l&&l.extra?'More information':(U?UFULL[U.n]:''); const sub=PL.kind==='episode'?`Week ${krWeekN()} episode`:l&&l.extra?`Optional · ${l.title}`:l&&!l.final?`Lesson ${l.id.replace('-','.')} · ${l.title}`:'';
+  if(PL.view>0&&!PL.done){const l=PL.l, U=l&&UNITS[l.u-1]; const t=PL.kind==='episode'?'Keep Ready':l&&l.final?'Final challenge':l&&l.extra?'More practice':(U?UFULL[U.n]:''); const sub=PL.kind==='episode'?`Week ${krWeekN()} episode`:l&&l.extra?`Optional · ${l.title}`:l&&!l.final?`Lesson ${l.id.replace('-','.')} · ${l.title}`:'';
     pBody.insertAdjacentHTML('beforeend',`<div class="lhead" style="--uc:${l&&l.u?uc(l.u):'var(--a1)'}"><button type="button" class="lback" aria-label="Back to the previous screen">${ic('back',22,2.6)}</button><div><p class="lt">${t}</p><p class="ls">${sub}</p></div></div>`); $('.lback',pBody).onclick=()=>pPrev.onclick();}
   if(!c){const box=document.createElement('div'); box.style.cssText='display:grid;gap:16px'; PL.cache[PL.view]=c={el:box,eval:null}; pBody.appendChild(box); PL.cur=c; (R[it.type]||R.choice)(it,box);}
   else {pBody.appendChild(c.el); PL.cur=c;}
@@ -155,12 +155,12 @@ const uc=n=>`var(${(UNITS[n-1]||{c:'--uf'}).c})`;
 R.intro=(it,el)=>{const l=PL.l, u=UNITS[l.u-1];
   const img=''; // lesson intro pictures removed at Laura's request (Dec 2026); INTROIMG data is kept
   el.style.setProperty('--uc',uc(l.u));
-  el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':l.extra?'More information · Optional':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
+  el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':l.extra?'More practice · Optional':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
    <h2 class="qh">${l.title}</h2>
    <div class="goalbox">${l.extra?`<b>In this set:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}`:`<b>After this lesson you can:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}`}</div>
-   <ul class="chips">${it.nl?`<li>${ic('book',16)} ${it.nl} screen${it.nl>1?'s':''} to learn</li>`:''}<li>${ic('target',16)} ${it.nq} ${l.extra?'question':'practice item'}${it.nq>1?'s':''}</li><li>About ${l.final?5:Math.max(3,Math.round((it.nl*25+it.nq*30)/60))} min</li></ul>
+   <ul class="chips">${it.nl?`<li>${ic('book',16)} ${it.nl} screen${it.nl>1?'s':''} to learn</li>`:''}<li>${ic('target',16)} ${it.nq} practice item${it.nq>1?'s':''}</li><li>About ${l.final?5:Math.max(3,Math.round((it.nl*25+it.nq*30)/60))} min</li></ul>
    ${img}
-   <p class="muted">${l.extra?'This is background detail you can always look up, with a question on each point. They don\'t count toward a unit, a badge or the final challenge.':l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
+   <p class="muted">${l.extra?'These are extra questions on detail you can always look up. They don\'t count toward a unit, a badge or the final challenge.':l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
 R.teach=(it,el)=>{const pts=typeof it.c.p==='function'?it.c.p():it.c.p, ttl=typeof it.c.t==='function'?it.c.t():it.c.t, fl=S.floor||'2', vk=it.vkey;
   const vis=LIMG[vk]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${LIMG[vk][0]}" alt="${esc(LIMG[vk][1])}"></figure>`:vk==='plan-1'?`<figure class="vis plan-img"><img loading="lazy" decoding="async" src="${VPLAN[fl]}" alt="ESQ emergency plan for the ${F().name}, showing emergency stairwells, exit doors, the mobility rescue location${fl==='4'?'':' and AED locations'}."></figure>`:VIS[vk]?`<figure class="vis" style="--c:${uc(PL.l.u)}"><svg viewBox="0 0 320 180" role="img" aria-label="${esc(VIS[vk][0])}">${VIS[vk][1]}</svg></figure>`:'';
   const xs=typeof it.c.x==='function'?it.c.x():it.c.x;
