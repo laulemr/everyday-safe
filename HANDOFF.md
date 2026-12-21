@@ -349,3 +349,18 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 - `psych-21` (Your team wants to make it easier to talk about mental health at work.…) → `img/psych-21-team-talk.webp` (Laura's artwork, already 2:1, resized only). Talking-about-mental-health question (select all that apply): picture added of three colleagues in an open conversation. Fits. A relaxed, open conversation loosely contradicts the two wrong options (avoid the topic; wait for a crisis) but does not point at either right one, so no real giveaway.
 - `psych-29` (You want to build your facilitation skills, but there's no training bu…) → `img/psych-29-growth.webp` (Laura's artwork, already 2:1, resized only). No-budget facilitation skills question (select all that apply): picture added of a book with a seedling, speech bubbles and a laptop with a play button. Partial hint: the speech bubbles and the laptop with a play button line up with two of the three right options (career conversation; watch a webinar), and nothing in the picture suggests a formal course or certificate. Shadowing is not shown. The wrong options are fairly obvious anyway. Left as is; Laura told.
 - `psych-30` (You've found a free webinar on accessible slide design next Wednesday.…) → `img/psych-30-webinar-invite.webp` (Laura's artwork, already 2:1, resized only). Free-webinar question (Mei joined three weeks ago): picture added of a webinar on a laptop with arrows to a calendar date and a link. Fits, no giveaway: the picture shows the webinar, its date and a link, which is the same for 'sign her up' and 'invite her'; the question turns on asking versus deciding for her, which the picture does not show.
+
+## Session 2026-12-21 changes
+
+- Psychological-safety content was checked against the U of A "Creating Psychologically Safe Workplaces" page, its PDFs, the 13 employee factor pages, the Access Support and EFAP pages, and the transcripts of 12 of the 13 videos on the manager page (University of Waterloo channel, 2015; these are what "Video takeaway 1 to 13" in `src` fields refers to; video 11, Work/Life Balance, had unreadable captions). Full findings are in the claude.ai project doc `claude/psych-safety-review-list.md`. No scenario was wrong.
+- Feedback wording changed on nine bank questions at Laura's request ("change wording of the ones needing it"). Question text, options and correct answers are unchanged.
+  - `psych-31` (Aisha) and `psych-11` (shelved design): no longer say prompt thanks beats formal programs; now "say it now as well". U of A's Recognition page promotes its award programs.
+  - `psych-35` (usage report): "the classic example" -> "one example".
+  - `psych-36` (two leads): "a named stressor" -> "add stress".
+  - `psych-14` (three projects): "Months of overload" -> "Ongoing overload" (the scenario never says months).
+  - `psych-30` (Mei): "ask before offering an opportunity" -> "offer it as a question and let her decide".
+  - `psych-21` (talking about mental health): dropped "one of the listed practices".
+  - `psych-20` (Priya): added the safety exception to confidentiality.
+  - `psych-42` (report list): the visitor's threat now also says to call Security, as Unit 3 does.
+  - Not changed: `psych-46` (Marco), where a safety exception does not fit the feedback; `psych-43` (Hana), Lone Worker Program not added; `psych-41` and the two support cards, Workplace Response Coordinator not added (see below); `psych-15`, pending the Culture of Care page.
+  - These edits are in the repo only. The Google review sheet and its baseline tabs do not have them.
