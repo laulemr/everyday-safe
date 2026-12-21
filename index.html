@@ -968,6 +968,19 @@ figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;m
 #bBody{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 #bBody>.bhero{position:sticky;top:76px}
 }
+/* User name (2026-12-21) */
+.ubox{border:1px solid var(--line2);border-radius:8px;padding:14px;margin:10px 0 14px;display:grid;gap:8px}
+.ubtns{display:flex;flex-wrap:wrap;gap:8px}
+.uname{font-weight:700;font-size:20px;overflow-wrap:anywhere;font-variant-ligatures:none}
+.uname.big{font-size:26px;padding:14px 16px;border:2px dashed var(--green);border-radius:8px;text-align:center;margin:8px 0 14px}
+.useg{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}
+.useg button{flex:1 1 140px;min-height:48px;padding:8px 12px;border-radius:6px;border:2px solid var(--line2);background:var(--surface);font-weight:600;cursor:pointer}
+.useg button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:var(--on)}
+#unForm{display:grid;gap:8px}
+#unForm .lbl{margin-top:6px}
+.uerr{color:var(--red);font-weight:600;min-height:1.4em}
+.uerr:empty{min-height:0}
+.ukeep{border-left:4px solid var(--amber);padding:8px 12px;background:var(--surface)}
 </style>
 
 <a class="skip" href="#mainContent">Skip to main content</a>
@@ -3224,7 +3237,7 @@ $('#tQuit').onclick=()=>closeTeam();
 var CAP={db:null,user:null,com:null,uid:null,admin:false};
 function stripS(o){const c=JSON.parse(JSON.stringify(o)); delete c.warden; delete c.name; return c;}
 var syncT=null, syncBusy=false, syncAgain=false, syncState='local';
-function syncSoon(){if(!CAP.uid) return; clearTimeout(syncT); syncT=setTimeout(syncPush,2500);}
+function syncSoon(){uSoon(); if(!CAP.uid) return; clearTimeout(syncT); syncT=setTimeout(syncPush,2500);}
 function flushSync(){if(syncT){clearTimeout(syncT); syncT=null; syncPush();}}
 addEventListener('pagehide',flushSync);
 async function syncPush(){syncT=null; if(!CAP.uid) return; if(syncBusy){syncAgain=true; return;} syncBusy=true;
@@ -3243,16 +3256,17 @@ async function syncPull(){if(!CAP.uid||(PL&&!player.hidden)) return;
   catch(e){setSync('err');}}
 function setSync(s){syncState=s; const el=$('#syncSt'); if(el) el.innerHTML=syncLine();}
 function syncLine(){return ({on:`${ic('check',16,3)} Synced to your claude.ai account. Sign in on any device to pick up where you left off.`,
-  local:STORE_OK?`${ic('lock',16)} Saved in this browser only. Sign in to claude.ai to sync, or use a progress code below.`:`${ic('x',16,3)} Not saved: this browser view blocks storage. Copy a progress code before you leave.`,
+  local:STORE_OK?`${ic('lock',16)} Saved in this browser only. ${userOn()?'Create a user name above to use other devices':'Sign in to claude.ai to sync'}, or use a progress code below.`:`${ic('x',16,3)} Not saved: this browser view blocks storage. Copy a progress code before you leave.`,
   ro:`${ic('lock',16)} This page can't save to your account, so progress is saved in this browser only.`,
   err:`${ic('x',16,3)} Couldn't reach your account just now. Progress is still saved in this browser and will sync next time.`})[syncState];}
 const B64={enc:s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),dec:s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))};
 function progressCode(){const o=stripS(S); ['kw','pulse','_t'].forEach(k=>delete o[k]); return 'ESQ2.'+B64.enc(JSON.stringify(o));}
 function readCode(txt){const m=String(txt||'').trim().replace(/\s+/g,''); if(!/^ESQ[12]\./.test(m)) return null; try{const o=JSON.parse(B64.dec(m.slice(5))); return o&&typeof o==='object'&&o.done&&typeof o.done==='object'?o:null;}catch(e){return null;}}
 function drawSync(){const el=$('#syncCard'); if(!el) return;
-  el.innerHTML=`<h2>Save and sync</h2><p class="muted small" id="syncSt" role="status">${syncLine()}</p>
-   <details class="pcode"><summary>Your data</summary><p class="muted small">Saved: lessons done, first-try scores, your review schedule, missions, readiness ratings and next-step choices. Where: this browser and, if you're signed in, your private claude.ai storage (Anthropic). The app owner can't see it. Each week an unnamed tally (episodes, missions, "since last week" answers) is saved for team totals. Your Floor Warden's name and anything you type in reflections never leave this device.</p>${CAP.uid?'<button type="button" class="btn sec sm" id="delSync">Delete my synced data</button>':''}</details>
+  el.innerHTML=`<h2>Save and sync</h2>${userCardHtml()}<p class="muted small" id="syncSt" role="status" ${USER&&userOn()?'hidden':''}>${syncLine()}</p>
+   <details class="pcode"><summary>Your data</summary><p class="muted small">Saved: lessons done, first-try scores, your review schedule, missions, readiness ratings and next-step choices. Where: this browser and, if you're signed in, your private claude.ai storage (Anthropic). The app owner can't see it.${userOn()?' If you create a user name, the same progress is also kept in a U of A Google Sheet under a scrambled code, not the name you typed.':''} Each week an unnamed tally (episodes, missions, "since last week" answers) is saved for team totals. Your Floor Warden's name and anything you type in reflections never leave this device.</p>${CAP.uid?'<button type="button" class="btn sec sm" id="delSync">Delete my synced data</button>':''}</details>
    <details class="pcode"><summary>Move to another device with a progress code</summary><p class="muted small">Copy your code here, then paste it on the other device.</p><button type="button" class="btn sec sm" id="pcCopy">${ic('copy',18)} Copy my progress code</button><label for="pcIn" class="lbl">Paste a code to restore</label><textarea id="pcIn" rows="3" spellcheck="false" autocomplete="off"></textarea><div><button type="button" class="btn blue sm" id="pcGo">Restore progress</button></div></details>`;
+  userCardWire();
   const ds=$('#delSync'); if(ds) ds.onclick=()=>dialog('Delete your synced data?',"This removes your progress from your claude.ai storage and this week's unnamed tally. Progress in this browser stays.",'Delete synced data','Cancel',async()=>{try{await CAP.db.doc('data/users/'+CAP.uid+'/progress').delete(); if(S.kw) await CAP.db.doc('kpi/'+S.kw.id).delete(); CAP.uid=null; setSync('local'); toast('Synced data deleted. Sync is off until you reload.');}catch(e){toast("Couldn't delete right now. Try again.");}});
   $('#pcCopy').onclick=()=>{const c=progressCode(); copyText(c); const t=$('#pcIn'); if(t&&!t.value){t.value=c; t.select();}};
   $('#pcGo').onclick=()=>{const o=readCode($('#pcIn').value); if(!o){toast("That doesn't look like an Everyday Safe progress code."); $('#pcIn').focus(); return;}
@@ -3300,14 +3314,59 @@ function openLeads(){const p=$('#leads'); leadsPrev=document.activeElement; $('#
 function closeLeads(){const p=$('#leads'); if(p.hidden) return; p.hidden=true; setInert(false); document.body.style.overflow=''; if(leadsPrev&&leadsPrev.focus&&document.contains(leadsPrev)) leadsPrev.focus();}
 $('#leadsX').onclick=closeLeads;
 
+/* ---------- user-name sync (Google Apps Script web app; see apps-script/Code.gs and HANDOFF.md) ---------- */
+const SYNC_URL='';  /* paste the Apps Script web app address between the quotes. Empty = user names are switched off. */
+const UKEY='esq-user';
+var USER=null; try{USER=JSON.parse(localStorage.getItem(UKEY)||'null'); if(!USER||!USER.n||!/^[0-9a-f]{64}$/.test(USER.k||'')) USER=null;}catch(e){USER=null;}
+var uT=null, uBusy=false, uAgain=false, uState='idle', uLast=0;
+const userOn=()=>!!(SYNC_URL&&STORE_OK&&window.crypto&&crypto.subtle&&window.fetch);
+const normName=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,'-');
+const nameOk=n=>/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(n);
+async function nameKey(n){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('everyday-safe:'+n)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function suggestName(){const A=['amber','brisk','calm','clear','early','gentle','keen','lucky','mellow','quiet','ready','steady','sunny','swift','tidy','warm'],B=['aspen','birch','brook','cedar','falcon','heron','lynx','maple','otter','pine','prairie','raven','river','sparrow','spruce','willow']; const r=n=>Math.floor(Math.random()*n); return A[r(A.length)]+'-'+B[r(B.length)]+'-'+(10+r(90));}
+async function uApi(o,keep){const r=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow',keepalive:!!keep}); if(!r.ok) throw new Error('http '+r.status); return r.json();}
+function setU(st){uState=st; const el=$('#userSt'); if(el) el.innerHTML=userLine();}
+function userLine(){return ({idle:`${ic('check',16,3)} Progress is saved under this user name.`,on:`${ic('check',16,3)} Progress is saved under this user name.`,
+  err:`${ic('x',16,3)} Couldn't reach the server just now. Progress is safe on this device and will be saved next time.`})[uState]||'';}
+function uSoon(){if(!USER||!userOn()) return; clearTimeout(uT); uT=setTimeout(()=>uPush(),4000);}
+function uForget(){USER=null; try{localStorage.removeItem(UKEY);}catch(e){} clearTimeout(uT); uT=null;}
+function uMergeIn(txt){let rem=null; try{rem=coerceS(JSON.parse(txt));}catch(e){rem=null;} if(!rem) return false;
+  const before=JSON.stringify(stripS(S)); const m=mergeS(S,rem); if(JSON.stringify(stripS(m))===before) return false;
+  S=m; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} return true;}
+/* one round trip: send this device's progress, get back what was stored, merge it in. Returns true when the server has this device's progress. */
+async function uPush(keep){clearTimeout(uT); uT=null; if(!USER||!userOn()) return false; if(uBusy){uAgain=true; return false;} uBusy=true; let ok=false;
+  try{const body=JSON.stringify(stripS(S)); const r=await uApi({a:'sync',k:USER.k,s:body,t:S._t||Date.now()},keep&&body.length<50000);
+    if(r&&r.ok){ok=true; uLast=Date.now(); if(r.s&&uMergeIn(r.s)){uAgain=true; softRender();} setU('on');}
+    else if(r&&r.err==='missing'){uForget(); setU('idle'); if($('#syncCard')) drawSync(); toast('Your user name is no longer saved on the server. Progress stays on this device.');}
+    else setU('err');}
+  catch(e){setU('err');}
+  uBusy=false; if(uAgain){uAgain=false; uSoon();} return ok;}
+addEventListener('pagehide',()=>{if(uT) uPush(true);});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&USER&&userOn()&&Date.now()-uLast>60000&&(!PL||player.hidden)) uPush();});
+async function userCreate(raw){const n=normName(raw); const k=await nameKey(n); const r=await uApi({a:'create',k:k,s:JSON.stringify(stripS(S)),t:S._t||Date.now()});
+  if(r&&r.ok){USER={n:n,k:k}; try{localStorage.setItem(UKEY,JSON.stringify(USER));}catch(e){} uLast=Date.now(); setU('on'); return 'ok';} return (r&&r.err)||'err';}
+async function userSignIn(raw){const n=normName(raw); const k=await nameKey(n); const r=await uApi({a:'get',k:k});
+  if(!r||!r.ok) return (r&&r.err)||'err'; if(!r.found) return 'notfound';
+  USER={n:n,k:k}; try{localStorage.setItem(UKEY,JSON.stringify(USER));}catch(e){} uMergeIn(r.s||''); uLast=Date.now(); setU('on'); uSoon(); return 'ok';}
+function userCardHtml(){if(!userOn()) return '';
+  return USER?`<div class="ubox"><p class="eyebrow">Your user name</p><p class="uname">${esc(USER.n)}</p><p class="muted small" id="userSt" role="status">${userLine()}</p><p class="muted small">Type this name on another device to pick up where you left off. It can't be recovered if you forget it.</p><div class="ubtns"><button type="button" class="btn sec sm" id="uCopy">${ic('copy',18)} Copy user name</button><button type="button" class="btn sec sm" id="uOut">Sign out on this device</button><button type="button" class="btn sec sm" id="uDel">Delete my saved progress</button></div></div>`
+   :`<div class="ubox"><p><b>Use more than one device?</b> Create a user name and your progress follows you. No email or password.</p><div class="ubtns"><button type="button" class="btn sm" id="uNew">Create a user name</button><button type="button" class="btn sec sm" id="uHave">I already have one</button></div></div>`;}
+function userCardWire(){const on=(id,f)=>{const b=$('#'+id); if(b) b.onclick=f;};
+  on('uNew',()=>onboard(3)); on('uHave',()=>{obMode='have'; onboard(3);}); on('uCopy',()=>copyText(USER.n));
+  on('uOut',()=>dialog('Sign out on this device?','Your progress stays saved under your user name. This device is cleared, so the next person starts fresh.','Sign out and clear this device','Cancel',async()=>{
+    const ok=await uPush(); if(!ok&&USER){toast("Couldn't save your latest progress just now, so you're still signed in. Try again when you're online."); return;}
+    uForget(); S=fresh(); S.epoch=Date.now(); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} render(); onboard(0);}));
+  on('uDel',()=>dialog('Delete your saved progress?','This removes your user name and progress from the server. Progress on this device stays. Other devices using this name stop saving.','Delete saved progress','Cancel',async()=>{
+    try{const r=await uApi({a:'del',k:USER.k}); if(r&&r.ok){uForget(); drawSync(); toast('Deleted. Progress is now saved on this device only.');} else toast("Couldn't delete right now. Try again.");}catch(e){toast("Couldn't delete right now. Try again.");}}));}
 /* ---------- onboarding ---------- */
-let ob=0;
+let ob=0, obMode='new';
 function onboard(k){ob=k; const o=$('#onb'); o.hidden=false; setInert(true); document.body.style.overflow='hidden';
-  $('#onbBar').style.width=((k+1)/3*100)+'%'; $('#onbBack').innerHTML=ic('back',22,2.6); $('#onbBack').style.visibility=k?'visible':'hidden';
+  const nSteps=userOn()&&!S.onboarded?4:3, pos=k===3?(S.onboarded?0:1):(k>0&&nSteps===4?k+1:k); $('#onbBar').style.width=((pos+1)/(k===3&&S.onboarded?1:nSteps)*100)+'%'; $('#onbBack').innerHTML=ic('back',22,2.6); $('#onbBack').style.visibility=k&&!(k===3&&S.onboarded)?'visible':'hidden';
   const B=$('#onbBody'), Fo=$('#onbFoot');
   if(k===0){B.innerHTML=`<span class="icb" style="width:64px;height:64px;border-radius:8px;background:var(--green);color:var(--on)">${MARK.replace('width="22" height="22"','width="40" height="40"')}</span><h1 id="onbH" tabindex="-1">Know your building. Practise the decisions that matter.</h1><p class="lead">Short, practical lessons on what to do in an emergency at Enterprise Square, then a 3-minute Keep Ready episode each week to keep it fresh.</p><ul class="tpts"><li><span class="dot">${ic('path',14,3)}</span><span>5 units that follow a workday, 26 short lessons. Open any of them.</span></li><li><span class="dot">${ic('target',14,3)}</span><span>Over 200 questions in a bank, so each week brings new situations.</span></li><li><span class="dot">${ic('card',14,3)}</span><span>A Safety Card with every number, always one tap away.</span></li></ul><p class="muted small">Built from ESQ's emergency procedures and U of A safety guidance. In a real emergency, call 911. Your progress is saved in this browser and, if you're signed in to claude.ai, in your private claude.ai storage. No one else sees it.</p>`;
     Fo.innerHTML=`<button type="button" class="btn sec" id="obCard">Open the Safety Card</button><button type="button" class="btn" id="obNext">Start with the essentials</button>`;
-    $('#obCard').onclick=()=>{S.onboarded=true; save(); closeOnb('card');}; $('#obNext').onclick=()=>onboard(1);}
+    $('#obCard').onclick=()=>{S.onboarded=true; save(); closeOnb('card');}; $('#obNext').onclick=()=>onboard(userOn()&&!USER?3:1);}
+  if(k===3) onbUser(B,Fo);
   if(k===1){B.innerHTML=`<h1 id="onbH" tabindex="-1">Which floor do you work on?</h1><p class="lead">So we can point you to your nearest AED, help station and floor plan.</p><div class="opts">${Object.entries(FLOORS).map(([f,x],j)=>`<button type="button" class="opt" data-of="${f}" aria-pressed="${S.floor===f}"><span class="key">${j+1}</span><span class="ot">${x.name}</span></button>`).join('')}</div>`;
     Fo.innerHTML=`<button type="button" class="btn sec" id="obSkip">Skip</button><button type="button" class="btn" id="obNext" ${S.floor?'':'disabled'}>Continue</button>`;
     $$('[data-of]',B).forEach(b=>b.onclick=()=>{S.floor=b.dataset.of; save(); $$('[data-of]',B).forEach(x=>x.setAttribute('aria-pressed',x===b)); $('#obNext').disabled=false;});
@@ -3317,8 +3376,39 @@ function onboard(k){ob=k; const o=$('#onb'); o.hidden=false; setInert(true); doc
     $$('#c0 button',B).forEach(b=>b.onclick=()=>{S.conf0=+b.dataset.v; save(); $$('#c0 button',B).forEach(x=>x.setAttribute('aria-pressed',x===b));});
     $('#obNext').onclick=()=>{S.onboarded=true; save(); closeOnb(); startLesson('1-1');};}
   const h=$('#onbH'); h&&h.focus({preventScroll:true});}
+/* user-name step: shown after the welcome screen on a new device, or opened from Me > Save and sync */
+function obAfterUser(){if(S.onboarded){$('#onb').hidden=true; setInert(false); document.body.style.overflow=''; render();} else onboard(1);}
+function onbUser(B,Fo){const have=obMode==='have';
+  B.innerHTML=`<h1 id="onbH" tabindex="-1">${have?'Welcome back':'Save your progress'}</h1>
+   <p class="lead">${have?'Type your user name to pick up where you left off.':'Choose a user name so you can pick up where you left off on any device. No email or password.'}</p>
+   <div class="useg" role="group" aria-label="New or returning"><button type="button" id="unNew" aria-pressed="${!have}">I'm new here</button><button type="button" id="unHave" aria-pressed="${have}">I have a user name</button></div>
+   <form id="unForm" novalidate autocomplete="off">
+    <label class="lbl" for="unA">User name</label><input type="text" id="unA" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="unHint unErr" value="${have?'':suggestName()}">
+    <p class="muted small" id="unHint">${have?'Capital letters don\'t matter.':'3 to 30 letters, numbers or hyphens. Keep the suggestion or type your own. Please don\'t use your real name or CCID.'}</p>
+    ${have?'':`<p><button type="button" class="link" id="unSug">Suggest another</button></p><label class="lbl" for="unB">Type it again to confirm</label><input type="text" id="unB" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="unErr">`}
+    <p class="uerr" id="unErr" role="alert"></p>
+    ${have?'':'<p class="ukeep"><b>Keep your user name somewhere safe.</b> You need it on a new device, and it can\'t be recovered if you forget it.</p>'}
+   </form>`;
+  Fo.innerHTML=`<button type="button" class="btn sec" id="unSkip">${S.onboarded?'Cancel':'Start without one'}</button><button type="button" class="btn" id="unGo">${have?'Find my progress':'Save my user name'}</button>`;
+  const err=t=>{$('#unErr').textContent=t;}, busy=on=>{$('#unGo').disabled=on; $('#unGo').textContent=on?'One moment…':(have?'Find my progress':'Save my user name');};
+  $('#unNew').onclick=()=>{obMode='new'; onboard(3);}; $('#unHave').onclick=()=>{obMode='have'; onboard(3);};
+  const sg=$('#unSug'); if(sg) sg.onclick=()=>{$('#unA').value=suggestName(); if($('#unB')) $('#unB').value=''; err('');};
+  $('#unSkip').onclick=()=>{obMode='new'; obAfterUser();};
+  const go=async()=>{const a=normName($('#unA').value); err('');
+    if(!a){err('Type a user name.'); $('#unA').focus(); return;}
+    if(!nameOk(a)){err('Use 3 to 30 letters, numbers or hyphens, starting and ending with a letter or number.'); $('#unA').focus(); return;}
+    if(!have&&normName($('#unB').value)!==a){err("The two user names don't match. Type the same name in both boxes."); $('#unB').focus(); return;}
+    busy(true); let r='err'; try{r=have?await userSignIn(a):await userCreate(a);}catch(e){r='err';} if($('#unGo')) busy(false);
+    if(r==='ok'){obMode='new'; if(have){toast(ic('check',18)+' Welcome back. Your progress is here.'); obAfterUser();} else onbKeep(B,Fo); return;}
+    err(r==='taken'?'That name is taken. Try another.':r==='notfound'?"No progress found for that user name. Check the spelling, or choose \u201cI'm new here\u201d.":"Couldn't reach the server. Check your connection and try again, or start without a user name."); $('#unA').focus();};
+  $('#unGo').onclick=go; $('#unForm').onsubmit=e=>{e.preventDefault(); go();};}
+function onbKeep(B,Fo){const n=USER.n, msg='My Everyday Safe user name: '+n;
+  B.innerHTML=`<h1 id="onbH" tabindex="-1">Your user name is saved</h1><p class="uname big">${esc(n)}</p><p class="lead">Keep it somewhere safe. You'll type it the first time you open Everyday Safe on another device, and it can't be recovered if you forget it.</p><div class="ubtns"><button type="button" class="btn sec sm" id="ukCopy">${ic('copy',18)} Copy it</button>${navigator.share?`<button type="button" class="btn sec sm" id="ukShare">Send it to myself</button>`:`<a class="btn sec sm" href="mailto:?subject=${encodeURIComponent('My Everyday Safe user name')}&body=${encodeURIComponent(msg)}">Email it to myself</a>`}</div><p class="muted small">It's also shown under Me, in Save and sync.</p>`;
+  Fo.innerHTML=`<button type="button" class="btn" id="ukGo">${S.onboarded?'Done':'Continue'}</button>`;
+  $('#ukCopy').onclick=()=>copyText(n); const sh=$('#ukShare'); if(sh) sh.onclick=()=>{try{navigator.share({text:msg}).catch(()=>{});}catch(e){}};
+  $('#ukGo').onclick=obAfterUser; const h=$('#onbH'); h&&h.focus({preventScroll:true});}
 function closeOnb(t){$('#onb').hidden=true; setInert(false); document.body.style.overflow=''; go(t||'today');}
-$('#onbBack').onclick=()=>{if(ob>0) onboard(ob-1);};
+$('#onbBack').onclick=()=>{if(ob===3) onboard(0); else if(ob===1&&userOn()&&!USER) onboard(3); else if(ob>0) onboard(ob-1);};
 
 /* ---------- keyboard ---------- */
 const openOv=()=>['dlg','player','team','leads','onb'].map(id=>$('#'+id)).find(x=>!x.hidden);
@@ -3335,6 +3425,7 @@ document.addEventListener('keydown',e=>{const ov=openOv();
 document.documentElement.lang='en-CA'; document.documentElement.dataset.theme='light'; $('#topMark').innerHTML=ic('shield',24,2.2); $('#railMark').innerHTML=ic('shield',20,2.2); $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg') $('#dlgNo').click();});
 render(); if(!S.onboarded) onboard(0);
 loadBank().then(()=>{if(location.hash==='#team'&&S.onboarded) openTeam();}).catch(()=>{});
+if(USER&&userOn()) uPush();
 initCaps();
 
 })();
