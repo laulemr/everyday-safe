@@ -2558,6 +2558,13 @@ QIMG.pubtable=["img/care-pub-table.webp","An empty pub with a round table and fo
 QIMG.swayshelf=["img/rights-f01-swaying-shelf.webp","A tall storage shelving unit loaded with boxes leans to one side. Motion marks at the top show it swaying."];
 QIMG.notnow=["img/psych-not-now.webp","A speech bubble that reads Not now, with a small clock beside it."];
 QIMG.draftmsg=["img/psych-draft-message.webp","A laptop screen showing a draft message that reads: I can't keep up with everything. A pencil beside it shows it is still being written."];
+QIMG.l52overdose=["img/l52-06-sidewalk-slumped.webp", "A downtown sidewalk outside a glass office building. A person sits on the ground against a planter by the entrance, slumped forward with their head down."];
+QIMG.l52intox=["img/l52-07-steps-sitting.webp", "A person sits on the steps outside a glass entrance, one hand to their head, with a bag fallen open beside them."];
+QIMG.l52panhandle=["img/l52-08-footprints.webp", "A sidewalk seen from above with two trails of footprints. One trail walks straight ahead; the other curves in from behind and stops across its path."];
+QIMG.l52tailgate=["img/l52-09-door-silhouette.webp", "Night at a glass entrance with a card reader. The door is swinging closed as the silhouette of a person slips in through the gap."];
+QIMG.l52bikes=["img/l52-10-bike-racks.webp", "Bike racks with three bicycles outside a glass office building. Far down the sidewalk, a person sits on the ground with their back turned."];
+QIMG.l52lrt=["img/l52-11-platform-bench.webp", "Three riders on a bench on a rail platform. The one in the middle leans in close to the rider beside him, who pulls back. The third rider hugs her bag and leans away."];
+QIMG.l52police=["img/l52-12-police-car.webp", "Dusk on the street outside a glass office building. A police car drives away, with a check mark in a bubble above it."];
 QIMG.loud=["img/coffee-startled-by-noise.webp","In an office, two colleagues react to a sudden noise. One looks up sharply from a laptop, and the other has stood up from her desk and turns toward the sound with a hand at her chest."];
 QIMG.bannerheater=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 (()=>{const s=MBY('room')&&MBY('room').steps.find(x=>x.type==='choice'&&/untie the banner/.test(x.q||'')); if(s) s.img='bannerheater';})();
@@ -2839,7 +2846,7 @@ const L52=()=>[ // Compare → Explain → Transfer
   b:{k:'Sidewalks, roads and the LRT',h:'City jurisdiction',pts:['Emergency: 911','Not urgent: start with ESQ Security; police or ETS may take over','On the LRT: ETS Transit Watch, 780-442-4900']},
   cue:"Is someone in danger right now? Call 911, wherever you are. If not, start with ESQ Security, and know that outside the doors, police or ETS may take over."},
  teachS('downtown',1,2,2),
- MI('downtown',1),MI('downtown',2),MI('downtown',3),MI('downtown',4),MI('downtown',5),MI('alerts',5),MI('downtown',6),
+ Object.assign(MI('downtown',1)||{},{img:'l52overdose'}),Object.assign(MI('downtown',2)||{},{img:'l52intox'}),Object.assign(MI('downtown',3)||{},{img:'l52panhandle'}),Object.assign(MI('downtown',4)||{},{img:'l52tailgate'}),Object.assign(MI('downtown',5)||{},{img:'l52bikes'}),Object.assign(MI('alerts',5)||{},{img:'l52lrt'}),Object.assign(MI('downtown',6)||{},{img:'l52police'}), // Laura's pictures for the questions written into Lesson 5.2 (Dec 2026)
  BQ('downtown-f01'),BQ('downtown-05'),
  MSN(['safewalk'])];
 

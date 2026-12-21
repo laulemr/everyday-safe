@@ -405,3 +405,13 @@ Publish `index.html` content to the existing URL above with `files` for any new/
   - `security-f01` (Lesson 3.2, A visitor is making you uneasy. Choose what you do at each point.…) → `img/security-f01-front-desk-visitor.webp`. Note: the visitor looks calm rather than agitated.
   - `threats-f01` (Lesson 3.3, Sort each situation by who you contact (next).…) → `img/threats-f01-phone-box-trays.webp`.
   - `medical-02` and `medical-05`: Lesson 3.1 already gives these two questions their own pictures through flow overrides in `src/app3c.js` (`img:'entrance911'` and `img:'entrance'`), and those still win inside the lesson. The new bank pictures show only when the questions come up outside the lesson flow (Keep Ready, refresh). Not swapped in the lesson; Laura to decide.
+
+- Lesson 5.2, the seven questions written into the lesson (steps 6 to 12): Laura's pictures replace the small built-in line drawings. Prompts are in the claude.ai project doc `claude/image-prompts-lesson-5.2-screens.md`. Done with per-step overrides in the `L52` flow in `src/app3c.js` (`Object.assign(MI('downtown',n)||{},{img:'l52…'})`) and new `QIMG.l52…` keys, so the shared keys (`overdose`, `intox`, `panhandle`, `lrt`), which other content in `src/content-base.html` also uses, keep their drawings there. All 1774×887, resized only; no lettering.
+  - Step 6 overdose → `img/l52-06-sidewalk-slumped.webp`. No blanket or props. Note: the person wears a lanyard badge, so they read as a staff member.
+  - Step 7 intoxicated → `img/l52-07-steps-sitting.webp`. Note: reads as tired or upset more than intoxicated; neutral.
+  - Step 8 followed and blocked → `img/l52-08-footprints.webp` (abstract, "you" rule).
+  - Step 9 tailgating → `img/l52-09-door-silhouette.webp` (silhouette, "you" rule).
+  - Step 10 bike racks → `img/l52-10-bike-racks.webp`. The person is very small at the far left and easy to miss at phone size.
+  - Step 11 LRT platform → `img/l52-11-platform-bench.webp`. Note: the harassment is mild in the picture (one rider leaning in), which suits a non-graphic style.
+  - Step 12 police → `img/l52-12-police-car.webp` (abstract, "you" rule).
+  - No giveaways: none shows a phone, a naloxone pouch, a security desk or guard, transit staff, or a form.
