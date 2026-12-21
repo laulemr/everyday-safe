@@ -429,3 +429,23 @@ Publish `index.html` content to the existing URL above with `files` for any new/
 
 - Home screen ("Good morning / afternoon / evening" card): `img/team2.webp` replaced with Laura's new team picture in the new style (five colleagues, transparent background, 1000×827 after trimming the empty margin; width and height attributes updated in `src/app4.js`). Still decorative, `alt=""`. This is the only place the file is used.
   - Replaced again the same day with Laura's corrected version (1000×827): the stray hand on the first person's shoulder is gone.
+
+### Source check and corrections (2026-12-21)
+
+The source documents are in Laura's Google Drive: `EMERGENCY PROCEDURES 2025 ESQ.pdf`, `ESQ Tenant Safety Orientation 2024.pdf`, `Working Safely 2023 — Course Text Extraction`, `Enterprise Square — Health and Safety Transcription` (intranet pages and two tip sheets). All 214 bank items and the built-in lesson text were compared with them. Full findings: project doc `claude/source-check-public-facts.md`.
+
+Corrected in the app and in the Google review sheet (feedback wording only; no correct answer changed):
+- Space heaters: "ESQ's rule is no space heaters" became "ESQ's guidance is to avoid space heaters" (`hazards-04`, `hazards-f01`, Lesson 2.1 card, recap and hazard hunt). The booklet says "avoid" and suggests "Cozy Leg" warmers.
+- `security-07`: no longer says to text 911; now "call 911 if you can, otherwise communicate silently".
+- `fire-03`: wrong-answer reason replaced with the booklet's (car fire, smoke in a confined parkade).
+- `hazards-03`, Lesson 2.1 recap and hazard hunt: the 18-inch rule is for stored items, so it is no longer applied to decorations.
+- Lesson 1.1 smoke-in-stairwell question: removed "Smoke can overcome you in a few breaths" (in no source).
+- Security outside the building: "authority stops at the doors" became "is limited outside"; the LRT feedback in `downtown-06`, `final-f01` and the built-in LRT question no longer says ESQ Security is wrong (intranet: Security is a first contact for non-emergencies outside).
+- Source labels: 18 items that cited only "ESQ Ready lesson content" now name the Tenant Safety Orientation, the intranet page or the U of A Stay Home page first.
+
+Left for ESQ Security or HSE to decide (not changed):
+- `late-06` and the built-in "trying office doors" / "slips in behind you" questions mark approaching an unknown person as wrong; the intranet tip sheets teach a calm "Can I help you?" first, the booklet says keep your distance from suspicious behaviour.
+- Main floor help station: 1-046 (2025 booklet, used in the app) or 1-005 (2024 orientation).
+- Work refusal: Working Safely has the worker call the Control Centre (used in the app); the public U of A page has the supervisor call.
+- Gunfire: 911 only (2025 booklet, used in the app) or 911 then Protective Services (2024 orientation).
+- Lone Worker program (register by calling 780-428-1541, per the tip sheets) is not in the app yet.

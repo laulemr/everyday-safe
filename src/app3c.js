@@ -55,7 +55,7 @@ const CQM={
   4:{"No need to report it":"The shelf stays as it is, and next time the box may land on someone.",
    "Submit a U of A incident report as a near miss, and tell your supervisor":"The shelf gets fixed before anyone gets hurt."},
   5:{"Call or text ETS Transit Watch: 780-442-4900":"ETS, who are responsible for the LRT, send help to the platform.",
-   "Call ESQ Security":"Security's authority stops at the doors. They'd have to pass it on, so help takes longer."}},
+   "Call ESQ Security":"Security's authority is limited outside. They'd have to pass it on, so help takes longer."}},
  late:{2:{"Just your name":"Security knows you're in the building, but not where, how to reach you, or when to check on you.",
    "Your name, exact location, phone number and when you'll leave":"If something happens, Security knows exactly where you are and when to check on you."},
   3:{"Head home":"Responders may search the building for you, putting themselves at risk.",

@@ -186,7 +186,7 @@ const CONSEQ={
  "Take the nearest emergency stairwell, and take your colleague with you":"Within seconds you're both in a stairwell built for this, and you close the door behind you.",
  "Wait for an elevator":"It never comes. During an alarm the elevators return to the main floor and stop, so you lose minutes waiting.",
  "Use another stairwell or a crossover section, and close the door behind you":"You reach clear air in another stairwell, and the closed door keeps the smoke from following you.",
- "Cover your mouth and keep going down, since it's the shortest way":"The smoke gets thicker as you go and can overcome you in a few breaths. You'd have to turn back with less time and less air.",
+ "Cover your mouth and keep going down, since it's the shortest way":"The smoke gets thicker as you go. You'd have to turn back with less time.",
  "Take the elevator instead":"It won't come. During an alarm the elevators return to the main floor and stop.",
  "Go back in once it's quiet":"You'd be back inside before staff have checked and reset the building. If the danger isn't over, you're now inside it.",
  "Wait for the All Clear signs outside and the public address (PA) announcement":"You go back in only once Security or a Floor Warden confirms it's safe.",

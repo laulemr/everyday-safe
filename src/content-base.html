@@ -870,7 +870,7 @@ const M=[
  {type:'choice',img:'smoking',q:"During your break, you notice someone smoking in a hallway inside ESQ.",opts:[
   {t:"Report it to Security",ok:1,fb:"ESQ is a non-smoking building, and careless smoking is a major cause of fires."},
   {t:"Ask them to finish it outside, and leave it at that",fb:"Asking may not stop it, and it can happen again. Smoking inside is a fire risk for everyone, so report it to Security."}]}
- ],recap:["Stairwell doors stay closed. Exits and corridors stay clear.","Nothing hangs from sprinklers. Keep 18 inches clear around them.","No cords under rugs, no space heaters. Report what you can't fix to ClikFix."]},
+ ],recap:["Stairwell doors stay closed. Exits and corridors stay clear.","Nothing hangs from sprinklers. Keep stored items 18 inches clear of them.","No cords under rugs. Avoid space heaters. Report what you can't fix to ClikFix."]},
 {id:'fire',icon:'flame',title:'Spot a fire',blurb:"What to do if you discover a fire, and the safety gear around you.",steps:[
  {type:'story',time:'Monday · 3:05 PM',title:'Smoke from the copy room',text:"Walking past the copy room, you see smoke and a small flame coming from a recycling bin."},
  {type:'order',img:'firebin',q:"Put your actions in order.",items:["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"],fb:"The alarm gets everyone moving, and 911 gets the fire department on its way."},
@@ -917,7 +917,7 @@ const M=[
   {t:"Go back when the fire trucks leave",fb:"Wait for the building's All Clear, not the trucks."}]},
  {type:'choice',img:'smokestair',q:"Smoke is filling the stairwell you planned to use.",opts:[
   {t:"Use another stairwell or a crossover section, and close the door behind you",ok:1,fb:"Six of ESQ's 8 stairwells have crossover sections for exactly this."},
-  {t:"Cover your mouth and keep going down, since it's the shortest way",fb:"Smoke can overcome you in a few breaths, and it gets thicker as it rises and spreads. Use another stairwell or a crossover."},
+  {t:"Cover your mouth and keep going down, since it's the shortest way",fb:"Don't go through smoke. Use another stairwell or a crossover section."},
   {t:"Take the elevator instead",fb:"Elevators return to the main floor and stop during an alarm."}]},
  {type:'choice',img:'missing',q:"At the muster point, you realize a colleague who was in the washroom isn't there.",opts:[
   {t:"Tell your Floor Warden or Security right away",ok:1,fb:"Floor Wardens report to Security at the 103 Street south entrance on anyone who may still be inside."},
@@ -1047,7 +1047,7 @@ const M=[
   {t:"Move it out of the way",fb:"Don't touch it."}]}
  ],recap:["Keep the caller talking, note everything, leave the line open.","Call 911, then Security, from another phone.","Suspicious package: don't touch. Tell Security where, why and what."]},
 {id:'downtown',icon:'city',title:'Downtown smarts',blurb:"Street and LRT situations, and who can help.",steps:[
- {type:'story',time:'Tuesday · 8:05 AM',title:'Walking in from the LRT',text:"ESQ sits in a busy, diverse part of downtown. The sidewalks and the LRT are City jurisdiction, so Security's authority stops at the doors."},
+ {type:'story',time:'Tuesday · 8:05 AM',title:'Walking in from the LRT',text:"ESQ sits in a busy, diverse part of downtown. The sidewalks and the LRT are City jurisdiction, so Security's authority is limited outside the building."},
  {type:'choice',img:'overdose',q:"Someone slumped on the sidewalk is barely breathing. You think it's an overdose.",opts:[
   {t:"Call ESQ Security and let them handle it",fb:"It's a medical emergency, and Security's authority is limited outside. Call 911 first."},
   {t:"Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to",ok:1,fb:"Naloxone kits are at the Security desk, main floor, by the elevators. Give 911 the nearest intersection."},
@@ -1090,7 +1090,7 @@ const M=[
   {t:"Submit a U of A incident report as a near miss, and tell your supervisor",ok:1,fb:"Near-miss reports get hazards fixed before someone gets hurt."}]},
  {type:'choice',img:'lrt',q:"Someone is harassing riders on the LRT platform under ESQ.",opts:[
   {t:"Call or text ETS Transit Watch: 780-442-4900",ok:1,fb:"ETS covers the LRT. If anyone is in danger, call 911."},
-  {t:"Call ESQ Security",fb:"The LRT is City jurisdiction. ETS can respond there."}]}
+  {t:"Call ESQ Security",fb:"Security can pass it on, but the LRT is City jurisdiction. Transit Watch reaches ETS directly."}]}
  ],recap:["Get the MyUAlberta app: it covers all campuses, wherever you are.","Red X on Alertus? Log an IST ticket. Updates come by email or the website.","Close call? File a U of A incident report and tell your supervisor."]},
 {id:'final',icon:'trophy',title:'ESQ Ready challenge',blurb:"Match the numbers, then 10 rapid-fire situations.",final:1,steps:()=>[
  {type:'pairs',q:"Match each contact to its number.",pairs:[["Emergency","911"],["ESQ Security","780-428-1541"],["ClikFix","1-866-254-5349"],["ETS Transit Watch","780-442-4900"],["Police non-emergency","780-423-4567"]]},
@@ -1136,7 +1136,7 @@ const LEARN={
  room:[
   {i:'stairs',t:'Keep escape routes clear',p:["Stairwell doors stay <b>closed</b>.","Exits, hallways, extinguishers and pull stations stay <b>clear</b>.","Running a session? <b>Point out the stairwells</b>."]},
   {i:'spr',t:'Respect the sprinklers',p:["<b>Nothing hangs</b> from sprinkler heads or pipes.","Keep items <b>18 inches</b> below and around sprinklers."]},
-  {i:'bolt',t:'Power, safely',p:["Cords: <b>protected</b>, never under rugs or across walkways.","<b>No space heaters.</b> Power bars need circuit protection.","Can't fix it? Report to <b>ClikFix: 1-866-254-5349</b>."],x:["Replace frayed or cracked wiring.","Breaker tripped? Stop using that device and report it.","ClikFix also takes propped fire doors and exit lights that are out."]},
+  {i:'bolt',t:'Power, safely',p:["Cords: <b>protected</b>, never under rugs or across walkways.","<b>Avoid space heaters.</b> Power bars need circuit protection.","Can't fix it? Report to <b>ClikFix: 1-866-254-5349</b>."],x:["Replace frayed or cracked wiring.","Breaker tripped? Stop using that device and report it.","ClikFix also takes propped fire doors and exit lights that are out."]},
   {i:'flame',t:'Less fuel, no smoking',p:["Don't let <b>paper and boxes</b> pile up.","ESQ is <b>non-smoking</b>. See smoking? Tell Security."]}],
  fire:[
   {i:'pin',t:'Know your safety gear',p:()=>["Know your nearest <b>pull station, exits and extinguisher</b>.","Extinguishers: <b>every main hallway, stairwell and mechanical room</b>.",`<b>Help station</b> (straight to Security): ${F().help}.`]},
@@ -1190,12 +1190,12 @@ const LEARN={
 const unitOf=i=>UNITS.find(u=>u.ls.includes(i))||{n:'',title:'',goal:'',c:'brand',ls:[i],hidden:1};
 const HZIMG='img/478125b615.webp';
 const HZ=[
- {id:'shelf',n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler, and keep 18 inches clear around it.",px:12.6,py:17.5,rx:5,ry:10},
+ {id:'shelf',n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler head or pipe.",px:12.6,py:17.5,rx:5,ry:10},
  {id:'banner',n:'Welcome banner',d:"Tied to the sprinkler heads.",haz:1,why:"Nothing hangs from sprinklers or pipes. It can stop them spraying in a fire.",px:47.8,py:18,rx:14,ry:6},
  {id:'tv',n:'Screen on the wall',d:"Mounted on the wall.",haz:0,why:"Fine. It isn't blocking an exit or any safety equipment.",px:6.7,py:45,rx:2.4,ry:15},
  {id:'rug',n:'Projector on the rug',d:"Its cord is stretched across the rug to the wall outlet.",haz:1,why:"Cords must be protected from damage and never stretched across the floor where people walk. Route it along the wall.",px:16.5,py:51,rx:7.5,ry:14},
  {id:'table',n:'Meeting table and chairs',d:"Set up in the middle of the room.",haz:0,why:"Fine. The table and chairs leave the door and walkways clear.",px:47.8,py:43.5,rx:16,ry:18},
- {id:'heater',n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"No space heaters at ESQ. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
+ {id:'heater',n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"ESQ's guidance is to avoid space heaters. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
  {id:'chair',n:'Spare chair',d:"Set against the wall.",haz:0,why:"Fine. It isn't blocking an exit, a corridor or safety equipment.",px:78,py:44.5,rx:3.5,ry:7},
  {id:'cart',n:'Catering cart',d:"Parked right beside the exit door.",haz:1,why:"Exits and the routes to them must stay clear.",px:66,py:70,rx:4.5,ry:9},
  {id:'door',n:'Exit door',d:"Propped open with a doorstop.",haz:1,why:"Don't prop doors on exit routes open. Closed doors hold back fire and smoke.",px:76.5,py:82,rx:3.5,ry:10},
