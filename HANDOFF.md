@@ -415,3 +415,14 @@ Publish `index.html` content to the existing URL above with `files` for any new/
   - Step 11 LRT platform → `img/l52-11-platform-bench.webp`. Note: the harassment is mild in the picture (one rider leaning in), which suits a non-graphic style.
   - Step 12 police → `img/l52-12-police-car.webp` (abstract, "you" rule).
   - No giveaways: none shows a phone, a naloxone pouch, a security desk or guard, transit staff, or a form.
+
+- Style redo, first seven (Lessons 1.1 and 1.2). Laura regenerated these in ChatGPT from the project doc `claude/image-prompts-redo-units-1-4.md`, after the style audit in `claude/illustration-style-audit.md`. Each new picture overwrites the old file of the same name under `img/`, and its alt text was rewritten where it is defined. All 1774×887, resized only; no lettering.
+  - `img/alarm3.webp` (1.1 step 3, and the "You hear the alarm" side of 1.3 step 3): person at a laptop looks up at a ringing alarm bell. The old picture's "ALARM" lettering is gone.
+  - `img/escalator-faster.webp` (1.1 step 6): one colleague points to the escalators, the other is unsure.
+  - `img/smoke-stair2.webp` (1.1 step 7): smoke behind a closed stairwell door. The old picture's arrow to another exit, which gave the answer away, is gone.
+  - `img/allclear.webp` (1.1 step 8): group outside, one gesturing back to the entrance. The old "ALL CLEAR" lettering is gone, and the picture no longer shows the answer.
+  - `img/missing3.webp` (1.1 step 9): group at the platform muster sign, one colleague counting. Note: this shows a colleague doing a head count, which fits the situation and does not show who to tell.
+  - `img/route-3f.webp` (1.1 step 10): empty meeting room with the alarm light flashing. The old cutaway showed the whole route, which was the answer to the ordering question; and it drew ESQ as a low building.
+  - `img/deskrow-illustration.webp` (1.2 step 7): a row of five desks, the middle one lit. The old picture showed a plan with two escape routes, which was the answer. Note: the desks sit small in the frame with a lot of empty cream.
+  - Extra props: several of these also show a fire alarm pull station and an extinguisher on the wall. They were not asked for but are not answers to these questions.
+  - Still to come from the redo list: `faint` (1.2 step 10) and Batches B to H.
