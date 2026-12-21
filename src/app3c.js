@@ -252,7 +252,7 @@ const L34=()=>[ // guided software walkthrough
    {act:'Check the Alertus icon at the bottom right of your screen. A green check means it works.',cue:"A red X often means you're on Wi-Fi or the wrong VPN setting. Log an IST ticket."},
    {act:"When it's over, the update comes by email or on the U of A website.",cue:"No one calls each desk, and the icon colour has nothing to do with the emergency."}]},
  BQ('alerts-f01'),
- MI('alerts',0),MI('alerts',1),MI('alerts',3),MI('alerts',2),
+ MI('alerts',0),MI('alerts',1),MI('alerts',3),
  {type:'story',time:'New situation',title:'Working from home',text:"It's a home day, and you're on your personal laptop."},
  BQ('alerts-08'),BQ('alerts-05'),
  MSN(['alertus'])];
@@ -425,4 +425,4 @@ const L52=()=>[ // Compare → Explain → Transfer
  MSN(['safewalk'])];
 
 Object.entries({'2-1':L21,'2-2':L22,'2-3':L23,'2-4':L24,'3-1':L31,'3-2':L32,'3-3':L33,'3-4':L34,'3-5':L35,'3-6':L36,
- '4-1':L41,'4-2':L42,'4-3':L43,'4-4':L44,'4-5':L45,'4-6':L46,'4-7':L47,'5-1':L51,'5-2':L52}).forEach(([id,f])=>{LBY(id).flow=()=>f().filter((s,i,a)=>s&&a.indexOf(s)===i);});
+ '4-1':L41,'4-2':L42,'4-3':L43,'4-4':L44,'4-5':L45,'4-6':L46,'4-7':L47,'5-1':L51,'5-2':L52}).forEach(([id,f])=>{LBY(id).flow=()=>{const a=f().filter((s,i,a)=>s&&a.indexOf(s)===i&&!(s.bid&&isExtraQ(s.bid))); while(a.length&&a[a.length-1].type==='story') a.pop(); return a;};});

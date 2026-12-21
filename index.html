@@ -928,6 +928,8 @@ figure.intro-img img,figure.qimg img,figure.mimg img{display:block;width:100%;he
 .numrow span{flex:1 1 100%}
 .numrow b{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
 }
+.xmore{margin-top:18px;display:grid;gap:8px}
+.xmore .lbtn .num{font-size:20px}
 /* Phone on its side, or any short window: keep the question and the button on screen together */
 @media (max-height:560px) and (orientation:landscape){
 figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;max-height:48vh;margin-inline:auto}
@@ -1247,7 +1249,7 @@ const M=[
  {type:'multi',img:'gear',q:"From your desk, which of these should you be able to find without thinking?",opts:[
   {t:"Your nearest fire alarm pull station",ok:1},{t:"Your nearest exit and stairwell",ok:1},{t:"Your nearest fire extinguisher",ok:1},{t:"Your nearest help station",ok:1},{t:"The Building Manager's office"}],
   fb:"Don't let an emergency be the first time you look for your safety gear."},
- {type:'choice',img:'helpstation',q:"What does a help station do?",opts:[
+ {type:'choice',img:'helpstation',q:"Your phone is dead and a colleague needs Security now. There's a help station on the wall. What does it do?",opts:[
   {t:"Connects you straight to ESQ Security",ok:1,fb:"Use one for medical emergencies, threats, or when you don't have a phone."},
   {t:"Sounds the fire alarm",fb:"That's the red pull station."},
   {t:"Calls 911 automatically",fb:"It connects to the Security desk, which can call for help."}]},
@@ -1931,7 +1933,14 @@ const LESSONS=[
  {id:'5-1',u:5,title:'Working late or alone',goal:'Check in with Security and plan for working alone.',icon:'moon',m:'late',bank:['late-f01']},
  {id:'5-2',u:5,title:'Downtown and the way home',goal:'Choose the right contact and get to your car or train safely.',icon:'city',m:'downtown',bank:['downtown-f01'],mis:'safewalk'}];
 const FINALL={id:'final',u:0,title:'Final challenge: who to call, fast',goal:'Pick the right contact fast, then work through a real situation.',icon:'trophy',final:1};
-const ALL=LESSONS.concat([FINALL]);
+/* Optional practice sets ("More practice"). Reference detail that no unit, badge or the final challenge depends on.
+   Bank questions whose lesson is "x.N" belong to set x-N; "from" keeps the lesson they came from. */
+const EXTRAS=[
+ {id:'x-1',u:0,extra:1,title:'Around the building',goal:'Extra detail on extinguishers, floor-plan symbols, ventilation and storm procedures.',icon:'pin'},
+ {id:'x-2',u:0,extra:1,title:'Numbers and alerts',goal:'Phone numbers from memory, and how each alert channel is used.',icon:'phone'},
+ {id:'x-3',u:0,extra:1,title:'How safety is managed at the U of A',goal:'The terms and lists behind hazard control, worker rights and reporting.',icon:'book'},
+ {id:'x-4',u:0,extra:1,title:'Training and records',goal:'Which safety training applies to whom, and what to do with your record.',icon:'card'}];
+const ALL=LESSONS.concat([FINALL],EXTRAS);
 const LBY=id=>ALL.find(l=>l.id===id);
 const unitL=n=>LESSONS.filter(l=>l.u===n);
 const coreDone=()=>LESSONS.filter(l=>l.u<=4).every(l=>S.done[l.id]);
@@ -2038,6 +2047,8 @@ const player=$('#player'), pBody=$('#pBody'), pMain=$('#pMain'), pPrev=$('#pPrev
 function workedSteps(id){const w=WORKED[id]; if(!w) return [];
   return [{type:'worked',title:w.title,text:w.text,steps:w.steps},{type:'choice',faded:1,q:`${w.title}: what's the expert's next step?`,opts:w.opts.map(([t,ok,fb])=>({t,ok,fb}))}];}
 function lessonPool(l){return BANK?BANK.questions.filter(q=>lessonOfQ(q)===l.id):[];}
+const isExtraQ=id=>!!(QB[id]&&/^x\./.test(QB[id].lesson));
+EXTRAS.forEach(l=>{l.flow=()=>lessonPool(l).slice().sort((a,b)=>a.id<b.id?-1:1).map(toItem).filter(Boolean);});
 function buildLesson(l,pickIds){
   if(l.flow){const body=l.flow().map(s=>s&&s.build?BUILD[s.build]():s).filter(Boolean); const LT=['teach','model','compare','explore'];
     return {steps:[{type:'intro',nl:body.filter(s=>LT.includes(s.type)).length,nq:body.filter(s=>!NONQ.includes(s.type)).length}].concat(body),picks:[]};}
@@ -2091,7 +2102,7 @@ function qmeta(){if(!PL) return ''; const n=PL.q.filter(s=>!NONQ.includes(s.type
 function renderStep(){
   setBar(); const it=PL.q[PL.view]; if(!it) return finish();
   pBody.innerHTML=''; let c=PL.cache[PL.view];
-  if(PL.view>0&&!PL.done){const l=PL.l, U=l&&UNITS[l.u-1]; const t=PL.kind==='episode'?'Keep Ready':l&&l.final?'Final challenge':(U?UFULL[U.n]:''); const sub=PL.kind==='episode'?`Week ${krWeekN()} episode`:l&&!l.final?`Lesson ${l.id.replace('-','.')} · ${l.title}`:'';
+  if(PL.view>0&&!PL.done){const l=PL.l, U=l&&UNITS[l.u-1]; const t=PL.kind==='episode'?'Keep Ready':l&&l.final?'Final challenge':l&&l.extra?'More practice':(U?UFULL[U.n]:''); const sub=PL.kind==='episode'?`Week ${krWeekN()} episode`:l&&l.extra?`Optional · ${l.title}`:l&&!l.final?`Lesson ${l.id.replace('-','.')} · ${l.title}`:'';
     pBody.insertAdjacentHTML('beforeend',`<div class="lhead" style="--uc:${l&&l.u?uc(l.u):'var(--a1)'}"><button type="button" class="lback" aria-label="Back to the previous screen">${ic('back',22,2.6)}</button><div><p class="lt">${t}</p><p class="ls">${sub}</p></div></div>`); $('.lback',pBody).onclick=()=>pPrev.onclick();}
   if(!c){const box=document.createElement('div'); box.style.cssText='display:grid;gap:16px'; PL.cache[PL.view]=c={el:box,eval:null}; pBody.appendChild(box); PL.cur=c; (R[it.type]||R.choice)(it,box);}
   else {pBody.appendChild(c.el); PL.cur=c;}
@@ -2136,12 +2147,12 @@ const uc=n=>`var(${(UNITS[n-1]||{c:'--uf'}).c})`;
 R.intro=(it,el)=>{const l=PL.l, u=UNITS[l.u-1];
   const img=''; // lesson intro pictures removed at Laura's request (Dec 2026); INTROIMG data is kept
   el.style.setProperty('--uc',uc(l.u));
-  el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
+  el.innerHTML=`<p class="tag" style="color:${uc(l.u)}">${l.final?'Final challenge':l.extra?'More practice · Optional':`Unit ${l.u} · ${u.short} · Lesson ${l.id.replace('-','.')}`}</p>
    <h2 class="qh">${l.title}</h2>
-   <div class="goalbox"><b>After this lesson you can:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}</div>
+   <div class="goalbox">${l.extra?`<b>In this set:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}`:`<b>After this lesson you can:</b> ${l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}`}</div>
    <ul class="chips">${it.nl?`<li>${ic('book',16)} ${it.nl} screen${it.nl>1?'s':''} to learn</li>`:''}<li>${ic('target',16)} ${it.nq} practice item${it.nq>1?'s':''}</li><li>About ${l.final?5:Math.max(3,Math.round((it.nl*25+it.nq*30)/60))} min</li></ul>
    ${img}
-   <p class="muted">${l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
+   <p class="muted">${l.extra?'These are extra questions on detail you can always look up. They don\'t count toward a unit, a badge or the final challenge.':l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
 R.teach=(it,el)=>{const pts=typeof it.c.p==='function'?it.c.p():it.c.p, ttl=typeof it.c.t==='function'?it.c.t():it.c.t, fl=S.floor||'2', vk=it.vkey;
   const vis=LIMG[vk]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${LIMG[vk][0]}" alt="${esc(LIMG[vk][1])}"></figure>`:vk==='plan-1'?`<figure class="vis plan-img"><img loading="lazy" decoding="async" src="${VPLAN[fl]}" alt="ESQ emergency plan for the ${F().name}, showing emergency stairwells, exit doors, the mobility rescue location${fl==='4'?'':' and AED locations'}."></figure>`:VIS[vk]?`<figure class="vis" style="--c:${uc(PL.l.u)}"><svg viewBox="0 0 320 180" role="img" aria-label="${esc(VIS[vk][0])}">${VIS[vk][1]}</svg></figure>`:'';
   const xs=typeof it.c.x==='function'?it.c.x():it.c.x;
@@ -2732,7 +2743,7 @@ const L34=()=>[ // guided software walkthrough
    {act:'Check the Alertus icon at the bottom right of your screen. A green check means it works.',cue:"A red X often means you're on Wi-Fi or the wrong VPN setting. Log an IST ticket."},
    {act:"When it's over, the update comes by email or on the U of A website.",cue:"No one calls each desk, and the icon colour has nothing to do with the emergency."}]},
  BQ('alerts-f01'),
- MI('alerts',0),MI('alerts',1),MI('alerts',3),MI('alerts',2),
+ MI('alerts',0),MI('alerts',1),MI('alerts',3),
  {type:'story',time:'New situation',title:'Working from home',text:"It's a home day, and you're on your personal laptop."},
  BQ('alerts-08'),BQ('alerts-05'),
  MSN(['alertus'])];
@@ -2905,7 +2916,7 @@ const L52=()=>[ // Compare → Explain → Transfer
  MSN(['safewalk'])];
 
 Object.entries({'2-1':L21,'2-2':L22,'2-3':L23,'2-4':L24,'3-1':L31,'3-2':L32,'3-3':L33,'3-4':L34,'3-5':L35,'3-6':L36,
- '4-1':L41,'4-2':L42,'4-3':L43,'4-4':L44,'4-5':L45,'4-6':L46,'4-7':L47,'5-1':L51,'5-2':L52}).forEach(([id,f])=>{LBY(id).flow=()=>f().filter((s,i,a)=>s&&a.indexOf(s)===i);});
+ '4-1':L41,'4-2':L42,'4-3':L43,'4-4':L44,'4-5':L45,'4-6':L46,'4-7':L47,'5-1':L51,'5-2':L52}).forEach(([id,f])=>{LBY(id).flow=()=>{const a=f().filter((s,i,a)=>s&&a.indexOf(s)===i&&!(s.bid&&isExtraQ(s.bid))); while(a.length&&a[a.length-1].type==='story') a.pop(); return a;};});
 
 /* ===== part 4: completion, Keep Ready, screens ===== */
 const krWeekN=()=>Object.keys(S.ep).length+(S.ep['w'+WEEK()]?0:1);
@@ -2919,17 +2930,17 @@ function finish(){PL.done=true; pMain.hidden=false; $('#pBar').style.width='100%
   const l=PL.l; delete S.prog[l.id]; const pass=!l.final||acc>=80;
   if(pass) S.done[l.id]=true; S.acc[l.id]=Math.max(S.acc[l.id]||0,acc); if(l.final) S.finalBest=Math.max(S.finalBest||0,acc);
   const got=[]; const add=b=>{if(b) got.push(b);};
-  add(earn('first')); if(ESSENTIALS.every(id=>S.done[id])) add(earn('essentials'));
+  if(!l.extra) add(earn('first')); if(ESSENTIALS.every(id=>S.done[id])) add(earn('essentials'));
   UNITS.forEach(u=>{if(unitL(u.n).every(x=>S.done[x.id])) add(earn('u'+u.n));}); if(l.final&&pass) add(earn('ready')); if(retainedN()>=25) add(earn('ret25'));
   save();
   const mis=l.mis&&!S.missions[l.mis]?MISSIONS.find(m=>m.id===l.mis):null, Ld=l.story?ULES[l.story]:null, nx=nextLesson();
   const nAdd=lessonPool(l).length;
-  pBody.innerHTML=`<div class="done-h"><p class="tag" style="color:${pass?'var(--green)':'var(--amber)'}">${ic(pass?'check':'help',16,3)} ${l.final?(pass?'Everyday Safe badge':'Challenge finished'):'Lesson complete'}</p>
-    <h2 class="qh" tabindex="-1">${l.final?(pass?"You've earned Everyday Safe.":'Almost there.'):'You can now '+l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}</h2></div>
+  pBody.innerHTML=`<div class="done-h"><p class="tag" style="color:${pass?'var(--green)':'var(--amber)'}">${ic(pass?'check':'help',16,3)} ${l.final?(pass?'Everyday Safe badge':'Challenge finished'):l.extra?'Practice set complete':'Lesson complete'}</p>
+    <h2 class="qh" tabindex="-1">${l.final?(pass?"You've earned Everyday Safe.":'Almost there.'):l.extra?'More practice: '+l.title:'You can now '+l.goal.charAt(0).toLowerCase()+l.goal.slice(1)}</h2></div>
    <div class="card"><div class="row2"><span class="icb">${ic('target',22)}</span><div class="t"><b>Right first time: ${l.final?`${PL.right} of ${PL.of}`:`${PL.first} of ${PL.inter}`}</b><span class="muted small">${l.final?acc:Math.round(PL.first/Math.max(PL.inter,1)*100)}%${l.final?' · The Everyday Safe badge takes 80% or more':''}</span></div></div>
-    <p class="muted small">${l.final?(pass?'Keep it that way with Keep Ready each week.':'Replay the challenge when you\'re ready. Your Safety Card has every number.'):`Finishing a lesson is a start. ${nAdd?`Its ${nAdd} questions now come back in Keep Ready, `:'Questions come back in Keep Ready, '}and each one counts as <b>Retained</b> once you get it right on two separate days.`}</p></div>
+    <p class="muted small">${l.final?(pass?'Keep it that way with Keep Ready each week.':'Replay the challenge when you\'re ready. Your Safety Card has every number.'):`${l.extra?'That\'s this optional set done.':'Finishing a lesson is a start.'} ${nAdd?`Its ${nAdd} questions now come back in Keep Ready, `:'Questions come back in Keep Ready, '}and each one counts as <b>Retained</b> once you get it right on two separate days.`}</p></div>
    ${got.map(b=>`<div class="card"><div class="row2">${b.img?bimg(b,'bimg sm'):`<span class="icb">${ic(b.i,22)}</span>`}<div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b><span class="muted small">${b.d}</span></div></div></div>`).join('')}
-   <div class="card recap"><h3>Remember</h3><ul>${lessonRecap(l).map(r=>`<li>${r}</li>`).join('')}</ul></div>
+   ${lessonRecap(l).length?`<div class="card recap"><h3>Remember</h3><ul>${lessonRecap(l).map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}
    ${mis?`<div class="card"><p class="eyebrow">${ic('pin',16)} Try it in the building</p><b>${mis.t}</b><p class="muted">${typeof mis.d==='function'?mis.d():mis.d}</p><div><button type="button" class="btn sec sm" data-gomis>Open field missions</button></div></div>`:''}
    ${Ld?`<div class="card"><h3>My next step this week</h3><div class="opts" role="group" aria-label="My next step">${Ld.commit.map((c,k)=>`<button type="button" class="opt" data-commit="${k}" aria-pressed="${!!(S.next&&S.next.t===c)}"><span class="ot">${c}</span></button>`).join('')}</div><p class="muted small">Your next Keep Ready episode will ask how it went.</p></div>`:''}
    ${Ld&&Ld.reflect?`<div class="card"><h3>Think about it</h3><label for="refl">${Ld.reflect}</label><textarea id="refl" rows="3"></textarea><p class="muted small">Nothing you type here is saved or shared.</p></div>`:''}
@@ -3077,7 +3088,7 @@ function drawPath(){const el=$('#pathBody'); const nx=nextLesson();
   $('#pathH').textContent='Your workday'; const ph=$('#tab-learn .ph p'); if(ph) ph.textContent='Five units, morning to evening. Open any lesson, in any order.';
   const st=n=>{const ls=unitL(n); return {d:ls.filter(l=>S.done[l.id]).length,n:ls.length};};
   const lbtn=l=>{const d=S.done[l.id], p=S.prog[l.id]&&!d, lk=!unlocked(l);
-    return `<li><button type="button" class="lbtn ${d?'done':p?'prog':''} ${lk?'locked':''}" data-start="${l.id}" style="--uc:${uc(l.u)}"><span class="num">${d?ic('check',18,3.2):l.final?ic(lk?'lock':'trophy',18):l.id.replace('-','.')}</span><span class="t"><b>${l.title}</b><span>${d?`Done${S.acc[l.id]!=null?` · ${S.acc[l.id]}% first try`:''}`:p?'In progress · pick up where you left off':lk?'Unlocks after Units 1–4':l.goal}</span></span><span class="sr">${d?'Done':p?'In progress':lk?'Locked':'Not started'}</span></button></li>`;};
+    return `<li><button type="button" class="lbtn ${d?'done':p?'prog':''} ${lk?'locked':''}" data-start="${l.id}" style="--uc:${uc(l.u)}"><span class="num">${d?ic('check',18,3.2):l.final?ic(lk?'lock':'trophy',18):l.extra?'+':l.id.replace('-','.')}</span><span class="t"><b>${l.title}</b><span>${d?`Done${S.acc[l.id]!=null?` · ${S.acc[l.id]}% first try`:''}`:p?'In progress · pick up where you left off':lk?'Unlocks after Units 1–4':l.goal}</span></span><span class="sr">${d?'Done':p?'In progress':lk?'Locked':'Not started'}</span></button></li>`;};
   const unit=u=>{const s=st(u.n), open=OPENU?OPENU.has(u.n):(nx&&nx.u===u.n), full=s.d===s.n, pct=s.n?s.d/s.n*100:0;
     const flat=[1,2,3,4,5].includes(u.n), art=flat?`<img class="scn" src="img/u${u.n}-scene.webp" alt="" loading="lazy" decoding="async">`:`<span class="bg" style="background-image:url(img/bg${u.n}.webp)"></span><img class="ch ch${u.n}" src="img/u${u.n}.webp" alt="" loading="lazy" decoding="async">`;
     return `<li class="su"><button type="button" class="scard u2" aria-expanded="${!!open}" aria-controls="ul${u.n}" data-u="${u.n}">
@@ -3089,7 +3100,9 @@ function drawPath(){const el=$('#pathBody'); const nx=nextLesson();
       <ul class="lessons" id="ul${u.n}" ${open?'':'hidden'}>${unitL(u.n).map(lbtn).join('')}</ul></li>`;};
   const fl=!unlocked(FINALL);
   const fin=`<li class="su"><button type="button" class="scard fin" data-start="final" ${fl?'aria-disabled="true"':''}><span class="c"><span class="n">Final challenge</span><b>Who to call, fast</b><span class="us">${S.done.final?`Passed · ${S.finalBest}% first try`:fl?`Unlocks after Units 1–4 · ${LESSONS.filter(l=>l.u<=4&&!S.done[l.id]).length} lessons to go`:'Open now · about 5 min'}</span></span><span class="tro">${ic(fl?'lock':'trophy',40,1.8)}</span></button></li>`;
-  const pathP=`<ol class="sl">${UNITS.map(unit).join('')}${fin}</ol>`;
+  const xd=EXTRAS.filter(l=>S.done[l.id]).length;
+  const more=`<section class="hcard xmore" aria-labelledby="xmoreH"><p class="eyebrow">Optional</p><h2 id="xmoreH" style="font-size:19px">More practice</h2><p class="muted small">Extra detail you can always look up: building facts, phone numbers from memory, and how safety is managed at the U of A. Not needed to finish a unit, earn a badge or unlock the final challenge. ${xd} of ${EXTRAS.length} done.</p><ul class="lessons" style="padding:0">${EXTRAS.map(lbtn).join('')}</ul></section>`;
+  const pathP=`<ol class="sl">${UNITS.map(unit).join('')}${fin}</ol>${more}`;
   const expP=`<div class="cpaths">${CPATHS.map((c,ci)=>`<div class="hcard cpath-c" style="--uc:var(--a${ci%5+1})"><h2 style="font-size:19px">${c.t}</h2><p class="muted small">${c.why} · ${c.ls.filter(id=>S.done[id]).length} of ${c.ls.length} done</p><ul class="lessons" style="padding:0">${c.ls.map(id=>lbtn(LBY(id))).join('')}</ul></div>`).join('')}</div>`;
   el.innerHTML=`<div class="ltabs" role="tablist" aria-label="Learning path views"><button type="button" role="tab" id="lt-path" aria-selected="${LTAB==='path'}" aria-controls="lp-path" tabindex="${LTAB==='path'?0:-1}">Path</button><button type="button" role="tab" id="lt-exp" aria-selected="${LTAB==='exp'}" aria-controls="lp-exp" tabindex="${LTAB==='exp'?0:-1}">Explore</button></div>
    <div role="tabpanel" id="lp-path" aria-labelledby="lt-path" ${LTAB==='path'?'':'hidden'}>${pathP}</div>

@@ -39,7 +39,14 @@ const LESSONS=[
  {id:'5-1',u:5,title:'Working late or alone',goal:'Check in with Security and plan for working alone.',icon:'moon',m:'late',bank:['late-f01']},
  {id:'5-2',u:5,title:'Downtown and the way home',goal:'Choose the right contact and get to your car or train safely.',icon:'city',m:'downtown',bank:['downtown-f01'],mis:'safewalk'}];
 const FINALL={id:'final',u:0,title:'Final challenge: who to call, fast',goal:'Pick the right contact fast, then work through a real situation.',icon:'trophy',final:1};
-const ALL=LESSONS.concat([FINALL]);
+/* Optional practice sets ("More practice"). Reference detail that no unit, badge or the final challenge depends on.
+   Bank questions whose lesson is "x.N" belong to set x-N; "from" keeps the lesson they came from. */
+const EXTRAS=[
+ {id:'x-1',u:0,extra:1,title:'Around the building',goal:'Extra detail on extinguishers, floor-plan symbols, ventilation and storm procedures.',icon:'pin'},
+ {id:'x-2',u:0,extra:1,title:'Numbers and alerts',goal:'Phone numbers from memory, and how each alert channel is used.',icon:'phone'},
+ {id:'x-3',u:0,extra:1,title:'How safety is managed at the U of A',goal:'The terms and lists behind hazard control, worker rights and reporting.',icon:'book'},
+ {id:'x-4',u:0,extra:1,title:'Training and records',goal:'Which safety training applies to whom, and what to do with your record.',icon:'card'}];
+const ALL=LESSONS.concat([FINALL],EXTRAS);
 const LBY=id=>ALL.find(l=>l.id===id);
 const unitL=n=>LESSONS.filter(l=>l.u===n);
 const coreDone=()=>LESSONS.filter(l=>l.u<=4).every(l=>S.done[l.id]);
