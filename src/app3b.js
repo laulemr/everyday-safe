@@ -206,7 +206,7 @@ const CONSEQ={
  "Only if she uses a wheelchair":"Priya skips the plan, and when the alarm sounds no one knows she needs help.",
  "Her manager or the Floor Warden":"The Floor Warden assigns two helpers, and Security can brief the fire department when it arrives.",
  "No one. Security checks every floor during an alarm":"Nobody plans for her. In an alarm, responders don't know someone on your floor is waiting for help.",
- "The fire department, by calling 911 now":"911 is for emergencies, not planning. Priya still has no helpers on her floor.",
+ "Her teammates, so someone can help her on the day":"On the day, the teammate who offered is at an appointment. Nobody else knows Priya needs help.",
  "Go to the elevator lobby, call 911 with your floor and location, and wait":"Responders know exactly where you are, and that's where they come.",
  "Wait at your desk":"Responders look in the elevator lobby, so it takes them longer to find you.",
  "Try the stairs slowly, holding the rail":"On an injured knee, in a stairwell, you risk a fall with no one around to help.",
