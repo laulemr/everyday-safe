@@ -486,3 +486,10 @@ Laura asked for expert feedback item 1 ("start from behaviours, not documents") 
 Expert-review item 3. Checked the 110 single-choice questions that count toward lessons: all have three shuffled options and no length giveaway (correct answer is the longest in 17, the shortest in 35). Ten throwaway wrong answers that nobody would pick were replaced with the mistake a sensible person makes, each with matching feedback. Correct answers, stems and sources unchanged. Questions: downtown-04, hazmgmt-34, notfire-03, threats-07 (two options), care-06, incidents-02, psych-03, care-31, care-26. The same change is in the review sheet (Question bank tab, Options and Feedback columns, with a note in Reviewer comments). The new wrong answers have not been checked by ESQ Security or HSE.
 
 The same pass was then made on the questions built into the lessons: six more throwaway wrong answers replaced (L1.4-03, L2.1-09, L2.4-03, L3.5-07, L5.1-06, L5.2-05), each with new feedback and, where there is one, a new "what happens" line (`src/content-base.html`, `src/app3b.js`, `src/app3c.js`; Lesson scenarios tab, Options and Feedback columns).
+
+## Numbers on the phone, not in memory (2026-12-21)
+
+Expert-review item 4. Phone-number recall questions were already in More practice. Two changes:
+
+- **Save to my contacts.** `VCONTACTS`, `vcfHref()` and `saveContactsCard()` at the top of `src/app4.js` build a six-entry contact file (ESQ Security, ClikFix urgent, ETS Transit Watch, Edmonton Police non-emergency, U of A Protective Services, U of A Control Centre). The card appears on the Safety Card tab under the two emergency numbers and on the finish screen of Lesson 3.1. Checked in desktop Chrome only (file is valid, six contacts, no sideways scroll at 320); not yet tried on a real iPhone or Android phone.
+- **hazards-02** now asks for a judgment (boxes a hand's width below a sprinkler) instead of choosing between 6, 18 and 36 inches. The 18-inch rule is in the correct answer and the feedback.
