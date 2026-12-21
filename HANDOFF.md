@@ -463,3 +463,7 @@ Laura asked to "make the app responsive". Measured first: the app already had a 
 ### Culture of Care source check (2026-12-21)
 
 A fifth source document is in Laura's Drive and was missed in the first two passes: `A Culture of Care — Information for Staff and Faculty` (extracted 2026-10-23 from ualberta.ca/about/culture-care). All 18 bank items that cite the Culture of Care, and the Lesson 4.1 and 4.2 cards, match it, including the "Immediate Resources to Get Help Now" link name, the three safety definitions, Safety Champions, Stay Home when Unwell and the three news headlines. Nothing was changed. Earlier notes saying the "Immediate Resources" name was unconfirmed are superseded. Details: project doc `claude/source-check-public-facts.md`, section E.
+
+### New Culture of Care plan (2026-12-21)
+
+Checked the app against the Culture of Care: Safety and Well-being Action Plan 2026-27 to 2028-29 and the current U of A Safety Definitions doc. Three tidy-ups made in the app and the review sheet: `care-20` "includes mobility" became "includes ability"; `care-23` "linguistically and culturally" became "in language and culture"; `psych-21` source label now names the 2026-29 plan. Not done, needs a person: look at ualberta.ca/about/culture-care by eye to confirm "Immediate Resources to Get Help Now", "Stay Home when Unwell" and the three news headlines are still there (only an October copy could be retrieved). Recheck Working Safely questions when HSE updates the course (plan initiative OA7). Details: project doc `claude/culture-of-care-2026-plan-check.md`.
