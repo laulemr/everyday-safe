@@ -597,3 +597,9 @@ Flagged for a redo: Priya takes a pale green coat in picture 1, has no coat in 2
 ## Lesson 2.2 demonstration pictures: sent back (2026-12-22)
 
 Batch 11 (`L22-demo-1` to `L22-demo-4`) was not placed. In 3 and 4 the cord runs from the outlet to the caution sign instead of the printer, and in 2 the printer already stands beside its outlet, so the cord protector covers nothing. A corrected prompt with a fixed layout (printer on the left wall, outlet on the right wall, walkway between) was given to Laura in chat and replaces Batch 11 in `claude/image-prompts-remaining.md`. The screen still has no pictures; place all four together.
+
+## Demonstration pictures: Lesson 2.4 (2026-12-22)
+
+Batch 12: "It's not a fire. What now?" now has one picture per step, `l24-demo-1` to `l24-demo-5`, wired as `QIMG.l24demoN`. Optional redo: in `l24-demo-2` the three colleagues look stern (frowns, crossed arms); calm and attentive would suit the step better.
+
+31 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 25 demonstration pictures (Lesson 2.2 redo, Batches 13 to 16) and the four small fixes.

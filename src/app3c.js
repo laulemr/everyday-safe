@@ -103,6 +103,11 @@ QIMG.l11demo3=["img/l11-demo-3.webp","Inside the stairwell, Priya holds the door
 QIMG.l11demo4=["img/l11-demo-4.webp","Priya steps out of a ground-floor exit door onto the sidewalk. The stairwell is visible behind her."];
 QIMG.l11demo5=["img/l11-demo-5.webp","Priya walks along a transit station platform toward three colleagues gathered at a green muster point sign."];
 QIMG.l11demo6=["img/l11-demo-6.webp","Priya and three colleagues wait on the platform in their coats beside the muster point sign. The office tower is in the distance, and a loudspeaker hangs on a post."];
+QIMG.l24demo1=["img/l24-demo-1.webp","Three participants stay seated in a meeting room with the ceiling lights off. An emergency light glows on the wall, the projector is dark and the power bar beside it is switched off."];
+QIMG.l24demo2=["img/l24-demo-2.webp","Dark storm clouds, rain and bending trees show through a large office window. The desks beside it are empty, and three colleagues stand together against an interior wall, away from the glass."];
+QIMG.l24demo3=["img/l24-demo-3.webp","An office with its door closed and its window shut, the blind half down. A laptop on the desk shows a large bell alert."];
+QIMG.l24demo4=["img/l24-demo-4.webp","Water drips from a stained ceiling tile into a puddle on the floor. Beside it, a desk phone is off the hook, and the power bar under the desk is unplugged."];
+QIMG.l24demo5=["img/l24-demo-5.webp","Through an office window, a car sits at an angle on an icy, snow-covered road. Inside, a coat hangs on a hook and a bag sits beside the desk."];
 QIMG.helpstation=['img/l13-help-station.webp','A help station on a corridor wall: a small panel with a speaker and one large button.'];
 QIMG.campus=['img/l34-north-campus.webp','A bell rings over a university campus with a clock tower. In front, a laptop and a smartphone with blank screens sit on a desk.'];
 QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];
@@ -202,11 +207,11 @@ const L23=()=>[ // Compare → Explain → Transfer
 const L24=()=>[ // conditional decision modelling
  MI('notfire',0),
  {type:'model',kicker:'If this happens, do this',title:"It's not a fire. What now?",text:"Each event has its own first move. Watch for the cue that tells you which one you're in.",
-  steps:[{act:'<b>Power cut:</b> turn off equipment, keep people where they are, and wait for building instructions.',cue:"Emergency and exit lights run on a generator for up to 24 hours. If you need to leave, the alarm will sound."},
-   {act:'<b>Severe weather:</b> move away from windows. If glass may break, take cover in a stairwell or under sturdy furniture.',cue:"Report it to Security and follow building staff. Protect your head and neck."},
-   {act:'<b>Shelter in place:</b> stay inside, close doors and windows, and follow U of A updates.',cue:"The danger is outside, so leaving puts you in it. Keep calls short."},
-   {act:'<b>Water leak:</b> call ClikFix (1-866-254-5349) with your name and location. If it\'s safe, power down nearby equipment.',cue:"Water and electricity together are the danger. Move belongings away and follow building staff."},
-   {act:'<b>Dangerous roads:</b> plan to stay put or arrange somewhere nearby.',cue:"Driving in it is the bigger risk. Keep calls to family short."}]},
+  steps:[{img:'l24demo1',act:'<b>Power cut:</b> turn off equipment, keep people where they are, and wait for building instructions.',cue:"Emergency and exit lights run on a generator for up to 24 hours. If you need to leave, the alarm will sound."},
+   {img:'l24demo2',act:'<b>Severe weather:</b> move away from windows. If glass may break, take cover in a stairwell or under sturdy furniture.',cue:"Report it to Security and follow building staff. Protect your head and neck."},
+   {img:'l24demo3',act:'<b>Shelter in place:</b> stay inside, close doors and windows, and follow U of A updates.',cue:"The danger is outside, so leaving puts you in it. Keep calls short."},
+   {img:'l24demo4',act:'<b>Water leak:</b> call ClikFix (1-866-254-5349) with your name and location. If it\'s safe, power down nearby equipment.',cue:"Water and electricity together are the danger. Move belongings away and follow building staff."},
+   {img:'l24demo5',act:'<b>Dangerous roads:</b> plan to stay put or arrange somewhere nearby.',cue:"Driving in it is the bigger risk. Keep calls to family short."}]},
  Object.assign(MI('notfire',1),{q:"You're facilitating a session when the power cuts out across the floor. The emergency lights come on and twenty people look at you. What do you do?"}),BQ('notfire-f01'),
  MI('notfire',2),MI('notfire',3),MI('notfire',4),MI('notfire',5),
  {type:'story',time:'New situation',title:'A drip in the meeting room',text:"Halfway through a session, you notice water dripping from the ceiling."},
