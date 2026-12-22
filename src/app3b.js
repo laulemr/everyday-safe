@@ -85,7 +85,7 @@ R.mission=(it,el)=>{el.innerHTML=`<p class="tag">${ic('pin',16,3)} Check it in t
 
 /* ---------- Unit 1 lesson flows ---------- */
 QIMG.faint=['img/faint.webp','In a meeting room with chairs in a half circle, a participant sits bent forward with a hand to their forehead. The person beside them offers a glass of water.'];
-QIMG.firedoor=['img/fire-door.webp','A colleague pushes the copy room door closed. Through the gap, a small flame shows on the recycling bin inside.'];
+QIMG.firedoor=['img/fire-door.webp','A colleague pulls the copy room door closed by its handle. Through the gap, a small flame shows on the recycling bin inside.'];
 QIMG.firepull=['img/fire-pull.webp','A colleague pulls down the handle of a red fire alarm pull station on the wall.'];
 QIMG.firecall=['img/fire-call.webp','A colleague stands in the corridor on a mobile phone, pointing back at the closed copy room door. Smoke seeps from under the door.'];
 QIMG.firestairs=['img/fire-stairs.webp','A colleague walks down an emergency stairwell, holding the handrail.'];
