@@ -565,3 +565,9 @@ Placed with new alt text: `notfire-lights-out` and `notfire-01-power-fails` (Les
 Not placed: `psych-02-bullying-shadow`. The only darker-skinned person in the new version is the aggressor; the old picture stays until it is redrawn.
 
 62 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 7 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`.
+
+## Lesson 3.1 pictures replaced (2026-12-22)
+
+Batch 7: `lunchroom` to `lunchroom4`, `report5`, `kitchenette`, `ambulance2`, `aed2` and `spill2` replaced with new versions in the target style, with new alt text. Flagged for a redo: `lunchroom3` (Sam smiles during the 911 call; the helper smiles in all four lunchroom pictures) and `report5` (the person who was unresponsive stands beside the desk, well again).
+
+53 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 8 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`.

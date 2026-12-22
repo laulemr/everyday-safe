@@ -2637,15 +2637,15 @@ QIMG.visitor=STORYIMG.coffee;
 QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor shouts with both hands raised, standing beside a small table with a desk phone on it."];
 QIMG.sechears=["img/coffee-security-hears.webp","Seated at a desk in an office, a colleague holds a desk phone to their ear and talks calmly. The office door behind them is closed."];
 STORYIMG.room=['img/room-story.webp','A meeting room set up with rows of chairs facing a projector screen, a coffee urn on a side table, a fire extinguisher on the wall and the door to the hallway propped open under an exit sign.'];
-QIMG.lunchroom=['img/lunchroom.webp','In the lunchroom, one colleague calls 911 while another helps a colleague who has slumped over the table.'];
-QIMG.lunchroom2=['img/lunchroom2.webp','The caller gives the location details while writing them on a notepad; a colleague stays beside the unwell person.'];
-QIMG.lunchroom3=['img/lunchroom3.webp','The caller listens to the 911 dispatcher while another colleague stays beside the unwell person.'];
-QIMG.lunchroom4=['img/lunchroom4.webp','After the 911 call, a colleague calls ESQ Security while another remains with the unwell person.'];
-QIMG.report5=['img/report5.webp','After the emergency, a colleague completes an incident report on a clipboard with coworkers nearby.'];
-QIMG.kitchenette=['img/kitchenette.webp','In the kitchenette, a colleague has slumped over the table while a coworker calls for help.'];
-QIMG.ambulance=['img/ambulance2.webp','An ambulance rests on the roadway outside the building as a paramedic walks toward the entrance.'];
-QIMG.aed=['img/aed2.webp','An older colleague shows an AED mounted inside a green wall cabinet beside the elevators.'];
-QIMG.spill=['img/spill2.webp','A chemical container has spilled onto the tiled floor; one colleague feels dizzy while another calls 911 and keeps away.'];
+QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];
+QIMG.lunchroom2=['img/lunchroom2.webp','Still on the phone, Sam points across the lunchroom as he describes where they are. The other colleague stays beside the slumped person.'];
+QIMG.lunchroom3=['img/lunchroom3.webp','Sam listens on the phone while the other colleague stays beside the slumped person.'];
+QIMG.lunchroom4=['img/lunchroom4.webp','Sam makes a second call from the lunchroom doorway, looking down the corridor. The other colleague stays beside the slumped person.'];
+QIMG.report5=['img/report5.webp','Later, Sam sits at a desk filling in a form on a clipboard while two colleagues talk beside him.'];
+QIMG.kitchenette=['img/kitchenette.webp','In an office kitchenette, a colleague is slumped forward over a small table, eyes closed, beside a tipped-over mug. No one else is there.'];
+QIMG.ambulance=['img/ambulance2.webp','An ambulance is parked outside the building with its back doors open. Two paramedics unload a stretcher near the entrance.'];
+QIMG.aed=['img/aed2.webp','An AED in a wall cabinet marked with a heart and a lightning bolt.'];
+QIMG.spill=['img/spill2.webp','A container has tipped over and its contents have spread across a tiled floor. Two colleagues nearby each hold a hand to their head, looking dizzy.'];
 QIMG.entrance=['img/entrance.webp','Near the main entrance, a visitor lies on the tiled floor while a colleague calls 911 and another signals for help.'];
 QIMG.entrance911=['img/entrance911.webp','A colleague gives the entrance location to the 911 dispatcher while another staff member keeps the doorway clear.'];
 QIMG.callsec=['img/callsec.webp','A colleague makes a calm phone call while seated, next to five blank answer tiles.'];
@@ -2754,7 +2754,7 @@ const L31=()=>[ // Demonstrate → Guide → Apply
    {img:'report5',act:'Once things are stable, tells the supervisor and submits a U of A incident report.',cue:"Reporting comes last, once help is on the way."}]},
  QF('medical-f01',[0,1],{img:'kitchenette'}),
  bridgeS(3,['911 first, with the address','Stay on the line','Then Security: first aid, AED, elevator']),
- Object.assign(MI('medical',0),{simg:['img/kitchenette.webp','In the kitchenette, a colleague has slumped over the table while a coworker calls for help.']}),MI('medical',2),MI('medical',3),MI('medical',4),
+ Object.assign(MI('medical',0),{simg:['img/kitchenette.webp','In an office kitchenette, a colleague is slumped forward over a small table, eyes closed, beside a tipped-over mug. No one else is there.']}),MI('medical',2),MI('medical',3),MI('medical',4),
  {type:'story',simg:['img/entrance.webp','Near the main entrance, a visitor lies on the floor, not responding, while a colleague calls 911.'],time:'New situation',title:'At the main entrance',text:"A visitor collapses near the main entrance. A colleague is already on the phone with 911."},
  Object.assign(BQ('medical-05')||{},{img:'entrance'}),Object.assign(BQ('medical-02')||{},{img:'entrance911'}),
  MSN(['aed'])];
