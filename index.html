@@ -1417,8 +1417,8 @@ const M=[
   {t:"Ask Security for a Safe Walk",ok:1,fb:"It's free within two blocks of ESQ. Call 780-428-1541 or visit the desk, ideally an hour ahead."},
   {t:"Stay on the phone with a friend while you walk",mid:1,fb:"It helps that someone knows where you are. With Safe Walk, someone is there with you."}, {t:"Wait inside until more people are leaving",fb:"After 9 PM that could be a long wait. A Safe Walk gets you there now.",c:"The building is quiet at this hour, so you wait a while and may still walk alone."}]},
  {type:'choice',img:'doors',q:"7:30 PM. Someone you don't recognize is trying office doors down the hall.",opts:[
-  {t:"Ask them what they're looking for",fb:"A friendly question is fine in the daytime. Alone after hours, keep your distance and let Security ask."}, {t:"Lock your own door and keep working",fb:"Locking your door is a good step. Call Security too, so someone checks the rest of the floor.",c:"You're behind a locked door, but no one is checking on the others who are working late."},
-  {t:"Stay at a distance and call Security at 780-428-1541",ok:1,fb:"Trying several doors is a classic warning sign. Security can check safely."}]},
+  {t:"Ask them what they're looking for",fb:"A friendly question is fine when someone just looks lost. Trying several doors is a warning sign, so keep your distance and let Security ask."}, {t:"Lock your own door and keep working",fb:"Locking your door is a good step. Call Security too, so someone checks the rest of the floor.",c:"You're behind a locked door, but no one is checking on the others who are working late."},
+  {t:"Stay at a distance and call Security at 780-428-1541",ok:1,fb:"Trying several doors is a classic warning sign. Go by what someone does, not how they look. Security can check safely."}]},
  {type:'choice',img:'stranger',q:"A stranger walks into your suite, won't say why they're there, and won't leave.",opts:[
   {t:"Call Security, tell them they need to leave because they're trespassing, then call 911 and stay on the line",ok:1,fb:"That's the ESQ procedure. Keep your distance while you do it."},
   {t:"Physically guide them out",fb:"Even a light touch can turn a standoff into a fight. Keep your distance and call."}, {t:"Give them a few minutes and see if they leave",fb:"They've already refused to leave. Calling now means help is on its way if things change.",c:"The minutes pass, they're still there, and nobody knows you need help."}]},
@@ -1472,8 +1472,8 @@ const M=[
   {t:"Stop and explain you don't carry cash, then keep walking",fb:"Stopping to talk keeps you in a situation where you feel intimidated. Get to a safe place first. Being followed or blocked is aggressive panhandling, and you can report it."},
   {t:"Move to a safe place and call police non-emergency: 780-423-4567",ok:1,fb:"Usually a polite reply and carrying on is enough. When it turns aggressive, report it. Call 911 if it's an emergency."}, {t:"Walk away quickly and try to forget about it",fb:"Leaving is the right start. A quick report helps police notice if it keeps happening in the same spot.",c:"You're out of it, but if it happens to someone else tomorrow, police won't see a pattern."}]},
  {type:'choice',img:'tailgate',q:"After hours, someone you don't recognize slips in behind you at the door.",opts:[
-  {t:"Ask them for their ID",fb:"They may well belong here, but checking alone after hours can put you at risk. Security can do it safely."}, {t:"Assume they work here and head up to your floor",fb:"They probably do. A short call to Security makes sure, without accusing anyone.",c:"If they don't work here, they're now inside after hours and nobody knows."},
-  {t:"Don't confront them. Call Security and describe them",ok:1,fb:"Watch for tailgating after hours. Security can follow up safely."}]},
+  {t:"Ask, “Hi, can I help you find someone?”",mid:1,fb:"Fine if you feel safe. Keep some distance. If they avoid the question or you feel uneasy, step away and call Security."}, {t:"Assume they work here and head up to your floor",fb:"They probably do. A short call to Security makes sure, without accusing anyone.",c:"If they don't work here, they're now inside after hours and nobody knows."},
+  {t:"Don't confront them. Call Security and describe them",ok:1,fb:"Watch for tailgating after hours. Security can check who they are, and you don't have to."}]},
  {type:'choice',img:'bikes',q:"Near the bike racks, you see someone using illegal drugs. No one is in danger.",opts:[
   {t:"Call police non-emergency: 780-423-4567 (or #377 from a cell)",ok:1,fb:"You can also report through Crime Stoppers. Give the location or nearest intersection."},
   {t:"Call 911",fb:"Keep 911 for emergencies, like someone who is unresponsive or overdosing."},
@@ -2614,7 +2614,7 @@ const CQM={
    "Ask them firmly to move along":"Someone confused may not understand you, and they still don't get help."},
   3:{"Stop and explain you don't carry cash, then keep walking":"Stopping keeps you close to someone who is already blocking your way.",
    "Move to a safe place and call police non-emergency: 780-423-4567":"You're out of reach, and police can follow up."},
-  4:{"Ask them for their ID":"You're confronting a stranger alone, after hours, with no backup.",
+  4:{"Ask, “Hi, can I help you find someone?”":"They may be here for a meeting. If they brush you off, you still need Security.",
    "Don't confront them. Call Security and describe them":"Security finds and checks on them, and you stay safe."},
   5:{"Call police non-emergency: 780-423-4567 (or #377 from a cell)":"Police can respond, and 911 stays free for emergencies.",
    "Call 911":"No one is in danger, so 911 isn't the right line. Police non-emergency handles this.",

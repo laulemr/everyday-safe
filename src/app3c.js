@@ -76,7 +76,7 @@ const CQM={
    "Ask them firmly to move along":"Someone confused may not understand you, and they still don't get help."},
   3:{"Stop and explain you don't carry cash, then keep walking":"Stopping keeps you close to someone who is already blocking your way.",
    "Move to a safe place and call police non-emergency: 780-423-4567":"You're out of reach, and police can follow up."},
-  4:{"Ask them for their ID":"You're confronting a stranger alone, after hours, with no backup.",
+  4:{"Ask, “Hi, can I help you find someone?”":"They may be here for a meeting. If they brush you off, you still need Security.",
    "Don't confront them. Call Security and describe them":"Security finds and checks on them, and you stay safe."},
   5:{"Call police non-emergency: 780-423-4567 (or #377 from a cell)":"Police can respond, and 911 stays free for emergencies.",
    "Call 911":"No one is in danger, so 911 isn't the right line. Police non-emergency handles this.",
