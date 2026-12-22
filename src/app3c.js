@@ -265,7 +265,7 @@ const L32=()=>[ // situation demonstration + branch
  Object.assign(MI('coffee',0)||{},{simg:STORYIMG.coffee}),MI('coffee',1),Object.assign(MI('coffee',2)||{},{img:'buildcall'}),MI('coffee',3),
  {type:'compare',title:'Two reasons to get out',
   a:{k:'Fire alarm',h:'Get out, with your things',pts:['Grab keys, wallet and coat','Nearest stairwell, main floor exit','Wait at the muster point']},
-  b:{k:'Possible gunfire',h:'Get out, hide, fight only as a last resort',pts:["Leave your things. Warn others, but don't wait",'Can\'t get out? Lock, block, lights off, silent','Once safe: 911, then Protective Services, 780-492-5050']},
+  b:{k:'Possible gunfire',h:'Get out, hide, fight only as a last resort',pts:["Leave your things. Warn others, but don't wait",'Can\'t get out? Lock, block, lights off, silent','Once you\'re safe, call 911']},
   cue:"Both start with getting out. In a fire you take your coat to the muster point. With a threat you leave everything and get away from the sound."},
  MI('coffee',5),
  Object.assign(BQ('security-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),

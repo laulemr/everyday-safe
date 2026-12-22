@@ -1394,7 +1394,7 @@ const M=[
  {type:'choice',img:'shout',q:"The visitor starts shouting and moves toward you.",opts:[
   {t:"Stand your ground and reason with them",fb:"Talking someone down is a real skill, but once they move toward you, distance matters more."}, {t:"Stay at your desk and phone Security from there",fb:"Calling is right. Do it once you're out of reach, with a door between you.",c:"You're on the phone, but still within reach of someone who is moving toward you."},
   {t:"Get to a safe place, warn others, lock the door behind you, then call 911 and Security",ok:1,fb:"Put distance and barriers between you. Block the door with furniture if needed."}]},
- {type:'order',img:'loud',q:"If you hear what may be gunfire, what's the order of response?",items:["Get out","Hide","Fight, only as a last resort"],fb:"Get out if you can, leaving belongings. If not, hide: lock, block, lights off, devices silent. Fight only if your life is in immediate danger. When safe, call 911, then UAPS at 780-492-5050."}
+ {type:'order',img:'loud',q:"If you hear what may be gunfire, what's the order of response?",items:["Get out","Hide","Fight, only as a last resort"],fb:"Get out if you can, leaving belongings. If not, hide: lock, block, lights off, devices silent. Fight only if your life is in immediate danger. Once you're safe, call 911."}
  ],recap:["Call Security at 780-428-1541. Say “Can you bring me a coffee?” first, then your suite.","Don't confront. Get away, warn others, lock the door.","Get out. Hide. Fight only as a last resort."]},
 {id:'medical',icon:'heart',title:'First on scene',blurb:"Two calls in the right order, and where the AED is.",steps:[
  {type:'story',time:'Friday · 11:20 AM',title:'In the kitchenette',text:"A colleague grabs the counter, collapses, and isn't responding. You're the first one there."},
@@ -1558,7 +1558,7 @@ const LEARN={
  coffee:[
   {i:'coffee',t:'The safety phrase',p:["Call Security: <b>780-428-1541</b>.","Say <b>“Can you bring me a coffee?”</b> then your <b>suite</b>.","An officer comes <b>right away</b>."],x:["Add more detail only if you can without raising suspicion.","Security also puts other officers on standby."]},
   {i:'shield',t:'If someone turns threatening',p:["<b>Don't confront.</b> Get to a safe place.","Warn others. <b>Lock and block</b> the door.","Call <b>911</b>, then Security."]},
-  {i:'x',t:'Possible gunfire',p:["<b>Get out</b> if you can. Warn others, but <b>don't wait</b>.","Can't? <b>Hide</b>: lock, block, lights off, silent.","<b>Fight</b> only as a last resort."],x:["Leave your things.","Leaving belongings is different from a fire alarm, when you grab your keys and coat.","Once you're safe, call 911, then U of A Protective Services: 780-492-5050."]}],
+  {i:'x',t:'Possible gunfire',p:["<b>Get out</b> if you can. Warn others, but <b>don't wait</b>.","Can't? <b>Hide</b>: lock, block, lights off, silent.","<b>Fight</b> only as a last resort."],x:["Leave your things.","Leaving belongings is different from a fire alarm, when you grab your keys and coat.","Once you're safe, call 911."]}],
  medical:[
   {i:'phone',t:'Call 911 first',p:["Ask for an <b>ambulance</b>.","Give <b>10230 Jasper Ave</b> (between 102 and 103 St), your <b>name, phone</b> and exact location.","Stay on until the <b>dispatcher hangs up</b>."],x:["Also give your unit.","Put the phone on speaker and follow the dispatcher's instructions, including CPR if they tell you to.","Someone nearby? Ask them to call ESQ Security now for the AED."]},
   {i:'heart',t:'Then call Security',p:()=>["Call <b>780-428-1541</b>. They bring <b>first aid and an AED</b>.",`Your nearest AED: <b>${F().aed}</b>.`,"Spill making people ill? <b>911</b>, keep people away, then Security."],x:()=>["Security also holds an elevator and meets paramedics at the street.",`First aid kits near you: ${F().aid}.`]}],
@@ -2809,7 +2809,7 @@ const L32=()=>[ // situation demonstration + branch
  Object.assign(MI('coffee',0)||{},{simg:STORYIMG.coffee}),MI('coffee',1),Object.assign(MI('coffee',2)||{},{img:'buildcall'}),MI('coffee',3),
  {type:'compare',title:'Two reasons to get out',
   a:{k:'Fire alarm',h:'Get out, with your things',pts:['Grab keys, wallet and coat','Nearest stairwell, main floor exit','Wait at the muster point']},
-  b:{k:'Possible gunfire',h:'Get out, hide, fight only as a last resort',pts:["Leave your things. Warn others, but don't wait",'Can\'t get out? Lock, block, lights off, silent','Once safe: 911, then Protective Services, 780-492-5050']},
+  b:{k:'Possible gunfire',h:'Get out, hide, fight only as a last resort',pts:["Leave your things. Warn others, but don't wait",'Can\'t get out? Lock, block, lights off, silent','Once you\'re safe, call 911']},
   cue:"Both start with getting out. In a fire you take your coat to the muster point. With a threat you leave everything and get away from the sound."},
  MI('coffee',5),
  Object.assign(BQ('security-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
