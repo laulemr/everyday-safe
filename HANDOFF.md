@@ -759,13 +759,13 @@ The 29 old grey pictures still named in the code were replaced with their curren
 - `grab` → `l11-demo-1`
 - `escalator3` → `escalator-faster`
 - `escalator-story` → `escalator-faster`
-- `bf923fc8ed` → `room-banner-heater`
+- `bf923fc8ed` → `care-31-cord-aisle`
 - `d457568d9c` → `room-workshop`
 - `d60cbaae9f` → `hazards-08-storage-room`
 - `callsec` → `mobility-06-sam-call`
 - `coffee-visitor-shouting` → `coffee-agitated-visitor`
 - `mobq4` → `mobility-06-sam-call`
-- `room-story` → `room-banner-heater`
+- `room-story` → `care-31-cord-aisle`
 - `room-hazards` → `hazards-f01-copy-storage-room`
 - `fire-story` → `fire-intro`
 - `thinking` → `emergprep-09-hazard-question`

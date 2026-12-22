@@ -95,7 +95,7 @@ STORYIMG.coffee=["img/coffee-agitated-visitor.webp","In an office, an agitated v
 QIMG.visitor=STORYIMG.coffee;
 QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor, drawn as a plain outline, shouts with both hands raised, standing beside a small table with a desk phone on it."];
 QIMG.sechears=["img/coffee-security-hears.webp","Seated at a desk in an office, a colleague holds a desk phone to their ear and talks calmly. The office door behind them is closed."];
-STORYIMG.room=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
+STORYIMG.room=['img/care-31-cord-aisle.webp','An empty session room set up with tables, chairs and a projector screen. A power cord runs from a wall outlet across the centre aisle to a laptop on a table.'];
 /* Watch it done pictures, one per step */
 QIMG.l11demo1=["img/l11-demo-1.webp","Under a flashing red alarm light, Priya stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk."];
 QIMG.l11demo2=["img/l11-demo-2.webp","Priya walks past closed elevator doors and opens a stairwell door marked with a green stairs sign."];
