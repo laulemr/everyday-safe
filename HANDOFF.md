@@ -661,3 +661,9 @@ All nine pictures placed. Every person who yells or threatens is now a plain out
 109 pictures remain, batches 3 to 16.
 
 Pull request 2 was merged on 2026-12-21 at 5:54 PM Edmonton time, so the live site has the framed layout but none of the pictures added after that.
+
+## Final fixes, batch 3: old-style pictures (2026-12-22)
+
+All seven placed: `entrance`, `entrance911`, `478125b615` (hazard room; all 11 tap targets checked against the new drawing), `guide2`, `building-systems`, `safety-gear-scene`, `psych-31-sorting-drive`. Edited before placing: side bars trimmed off the two entrance pictures; the AED cabinet removed from `entrance`, because the answer to `medical-05` is to call Security for one; haze removed from the guide's edges, and the avatar crop adjusted. Do not use the ChatGPT originals of `entrance`, `entrance911` or `guide2`.
+
+Redo wanted: `entrance911` (the woman at the doors smiles). 102 pictures remain, batches 4 to 16.
