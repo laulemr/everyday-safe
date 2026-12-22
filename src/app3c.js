@@ -455,8 +455,8 @@ const L52=()=>[ // Compare → Explain → Transfer
  teachS('downtown',0,1,2),
  {type:'compare',title:'Inside the doors, or outside?',
   a:{k:'Inside ESQ',h:'Security has authority here',pts:['Emergency: 911, then ESQ Security','Not urgent: ESQ Security, 780-428-1541','Afterwards: a U of A incident report']},
-  b:{k:'Sidewalks, roads and the LRT',h:'City jurisdiction',pts:['Emergency: 911','Not urgent: start with ESQ Security; police or ETS may take over','On the LRT: ETS Transit Watch, 780-442-4900']},
-  cue:"Is someone in danger right now? Call 911, wherever you are. If not, start with ESQ Security, and know that outside the doors, police or ETS may take over."},
+  b:{k:'Sidewalks, roads and the LRT',h:'City jurisdiction',pts:['Emergency: 911','Not urgent: start with ESQ Security, unless there\'s a direct line','Someone intoxicated: 211, press 3','On the LRT: ETS Transit Watch, 780-442-4900']},
+  cue:"Is someone in danger right now? Call 911, wherever you are. If not, start with ESQ Security, unless there's a direct line. Outside the doors, police or ETS may take over."},
  teachS('downtown',1,2,2),
  Object.assign(MI('downtown',1)||{},{img:'l52overdose'}),Object.assign(MI('downtown',2)||{},{img:'l52intox'}),Object.assign(MI('downtown',3)||{},{img:'l52panhandle'}),Object.assign(MI('downtown',4)||{},{img:'l52tailgate'}),Object.assign(MI('downtown',5)||{},{img:'l52bikes'}),Object.assign(MI('alerts',5)||{},{img:'l52lrt'}),Object.assign(MI('downtown',6)||{},{img:'l52police'}), // Laura's pictures for the questions written into Lesson 5.2 (Dec 2026)
  BQ('downtown-f01'),BQ('downtown-05'),

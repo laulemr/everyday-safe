@@ -39,7 +39,7 @@ function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
   if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
   const d=q[f];
   if(f==='dialogue') return Object.assign(b,{type:'dialogue',opts:shuffle(d.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')}))});
-  if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),fb:escR(c.fb||'')}))});
+  if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),also:c.also?escR(c.also):'',fb:escR(c.fb||'')}))});
   if(f==='order') return Object.assign(b,{type:'order',items:d.steps.map(escR),extra:d.distractor?[escR(d.distractor)]:[],fb:escR(d.fb||'')});
   if(f==='rank') return Object.assign(b,{type:'rank',items:d.items.map(i=>({t:escR(i.t),reason:escR(i.reason||'')}))});
   if(f==='hotspot'){const img=q.id==='plan-09'?['plan',(S.floor||'2')]:q.id==='alerts-f01'&&!b.img?['qv','redx']:null;
@@ -220,10 +220,10 @@ R.sort=(it,el)=>{head(it,el); it.auto=1; const cards=shuffle(it.cards); let k=0,
   const box=document.createElement('div'); box.className='sortc'; el.appendChild(box);
   const lg=document.createElement('ul'); lg.className='sortlog'; lg.setAttribute('aria-label','Sorted so far'); el.appendChild(lg);
   function show(){const c=cards[k]; box.innerHTML=`<p class="cnt">Card ${k+1} of ${cards.length}</p><p class="card-t">${c.t}</p><div class="buckets" role="group" aria-label="Where does it go?">${it.buckets.map((b,j)=>`<button type="button" class="bucket" data-key="${j+1}" data-b="${j}">${b}</button>`).join('')}</div><div class="cfb" aria-live="polite"></div>`;
-    $$('.bucket',box).forEach(btn=>btn.onclick=()=>{if($('.bucket[disabled]',box)) return; const b=it.buckets[+btn.dataset.b], ok=b===c.bucket; if(ok) nR++;
-      $$('.bucket',box).forEach(x=>{x.disabled=true; const bb=it.buckets[+x.dataset.b]; if(bb===c.bucket) x.classList.add('ok'); else if(x===btn) x.classList.add('no');});
-      btn.insertAdjacentHTML('beforeend',markL(ok?'✓ Your choice · right':'Your choice','ok'.replace('ok',ok?'ok':'you')));
-      log.push({c,b,ok}); $('.cfb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}"><p class="fbt">${ic(ok?'check':'help',18,3)} ${ok?'Right':`Goes to: ${c.bucket}`}</p><p>${c.fb}</p><button type="button" class="btn sm" id="sNext">${k<cards.length-1?'Next card':'See results'}</button></div>`;
+    $$('.bucket',box).forEach(btn=>btn.onclick=()=>{if($('.bucket[disabled]',box)) return; const b=it.buckets[+btn.dataset.b], alt=!!c.also&&b===c.also, ok=b===c.bucket||alt; if(ok) nR++;
+      $$('.bucket',box).forEach(x=>{x.disabled=true; const bb=it.buckets[+x.dataset.b]; if(bb===c.bucket) x.classList.add('ok'); else if(x===btn) x.classList.add(alt?'ok':'no');});
+      btn.insertAdjacentHTML('beforeend',markL(alt?'✓ Your choice · works too':ok?'✓ Your choice · right':'Your choice','ok'.replace('ok',ok?'ok':'you')));
+      log.push({c,b,ok}); $('.cfb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}"><p class="fbt">${ic(ok?'check':'help',18,3)} ${alt?`That works. Even stronger: ${c.bucket}`:ok?'Right':`Goes to: ${c.bucket}`}</p><p>${c.fb}</p><button type="button" class="btn sm" id="sNext">${k<cards.length-1?'Next card':'See results'}</button></div>`;
       lg.insertAdjacentHTML('beforeend',`<li>${ok?ic('check',16,3):ic('help',16,3)}<span>${c.t.replace(/<[^>]+>/g,'').slice(0,90)} → <b>${c.bucket}</b></span></li>`);
       const nb=$('#sNext',box); nb.focus(); nb.onclick=()=>{k++; if(k<cards.length){show(); const f=$('.bucket',box); f&&f.focus();} else {box.remove(); resolve({ok:nR>=cards.length-1,right:nR,of:cards.length,title:`${nR} of ${cards.length} sorted right`,body:nR<cards.length?`<p>Missed ones are listed above with the right answer. ${nR>=cards.length-1?'One slip is fine here.':''}</p>`:'<p>Every situation in the right place.</p>'});}};});}
   show(); PL.cur.ready=false;};

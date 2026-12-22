@@ -1240,7 +1240,7 @@ const FINAL=[
  {t:"Water is pooling under the kitchen sink.",img:'flood',bin:'clik',fb:"Report floods with your name and location."},
  {t:"A wastebasket is on fire and spreading.",img:'firebin',bin:'911',fb:"Get clear, close the door, pull the fire alarm, call 911."},
  {t:"Someone on the sidewalk outside looks like they're overdosing.",img:'overdose',bin:'911',fb:"Then get a naloxone kit from the Security desk, or ask someone to."},
- {t:"A person outside the entrance is very intoxicated and confused, but not in danger.",img:'intox',bin:'211',fb:"Crisis Diversion responds 24/7."},
+ {t:"A person outside the entrance is very intoxicated and confused, but not in danger.",img:'intox',bin:'211',also:'sec',fb:"Crisis Diversion responds 24/7. Calling ESQ Security works too."},
  {t:"A panhandler follows you down the block and you feel threatened.",img:'panhandle',bin:'pol',fb:"Aggressive panhandling can be reported. In an emergency, call 911."}
 ];
 
@@ -1465,7 +1465,7 @@ const M=[
   {t:"Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to",ok:1,fb:"Naloxone kits are at the Security desk, main floor, by the elevators. Give 911 the nearest intersection."},
   {t:"Call 211 and press 3 for Crisis Diversion",fb:"Crisis Diversion is for someone who isn't in immediate danger. Barely breathing is an emergency: call 911."}]},
  {type:'choice',img:'intox',q:"Someone near the entrance is very intoxicated and confused, but not in danger.",opts:[
-  {t:"Call 211 and press 3 for Crisis Diversion",ok:1,fb:"That 24/7 team is set up for exactly this."},
+  {t:"Call 211 and press 3 for Crisis Diversion",ok:1,fb:"That 24/7 team is set up for exactly this. Calling ESQ Security works too."},
   {t:"Call 911",fb:"Keep 911 for emergencies, for example if the person becomes unresponsive."},
   {t:"Ask them firmly to move along",fb:"Engaging can escalate things. Connect them with Crisis Diversion."}]},
  {type:'choice',img:'panhandle',q:"Someone asking for money follows you and blocks your way. You feel intimidated.",opts:[
@@ -1481,7 +1481,7 @@ const M=[
  {type:'choice',img:'police',q:"Police dealt with an incident involving you outside ESQ. What's left to do?",opts:[
   {t:"Submit a U of A incident report",ok:1,fb:"Once the authorities have responded, report it so the U of A can track and follow up."},
   {t:"Nothing. The police have it",fb:"The police file stays with the police. Your report is how the U of A finds out and follows up with you."}, {t:"Mention it to your supervisor when you get a chance",fb:"Do tell your supervisor. The incident report is what gets it tracked and followed up.",c:"Your supervisor knows, but nothing is on record at the U of A."}]}
- ],recap:["Emergency anywhere: 911. Then submit a U of A incident report.","Non-emergency outside: start with ESQ Security. Crisis Diversion: 211, press 3. Drug use: police non-emergency.","Naloxone kits: Security desk, main floor."]},
+ ],recap:["Emergency anywhere: 911. Then submit a U of A incident report.","Non-emergency outside: start with ESQ Security, unless there's a direct line. Crisis Diversion: 211, press 3. Drug use: police non-emergency.","Naloxone kits: Security desk, main floor."]},
 {id:'alerts',icon:'bell',title:'Alerts & close calls',blurb:"How you'll be warned, and what to report.",steps:[
  {type:'multi',img:'channels',q:"In an emergency, how could U of A Protective Services reach you at ESQ?",opts:[
   {t:"A full-screen Alertus message on your U of A computer",ok:1,fb:"For incidents at ESQ, when your computer is on the wired network."},{t:"A spoken message on the ESQ public address (PA) system",ok:1,fb:"Reaches everyone in the building, with or without a screen."},{t:"A MyUAlberta app notification",ok:1,fb:"Reaches your phone wherever you are."},{t:"An email to your U of A address",ok:1,fb:"Slower to notice, but it has the details and the updates."},{t:"A post on the U of A's X (Twitter) account",ok:1,fb:"Useful if you follow the account."},{t:"A phone call from Security to every desk",fb:"There are too many desks to call one by one. That's why these channels exist."}],
@@ -1507,7 +1507,7 @@ const M=[
 {id:'final',icon:'trophy',title:'Everyday Safe challenge',blurb:"Match the numbers, then 10 rapid-fire situations.",final:1,steps:()=>[
  {type:'pairs',q:"Match each contact to its number.",pairs:[["Emergency","911"],["ESQ Security","780-428-1541"],["ClikFix","1-866-254-5349"],["ETS Transit Watch","780-442-4900"],["Police non-emergency","780-423-4567"]]},
  ...shuffle(FINAL).slice(0,10).map(it=>{const right=BINS.find(b=>b.id===it.bin); const others=shuffle(BINS.filter(b=>b.id!==it.bin)).slice(0,3);
-   return {type:'choice',tag:'Who do you call first?',img:it.img,q:it.t,opts:[{t:right.l,sub:right.s,ok:1,fb:it.fb},...others.map(b=>({t:b.l,sub:b.s,fb:"They can't act on this one first. The best first call is marked above."}))]};})
+   return {type:'choice',tag:'Who do you call first?',img:it.img,q:it.t,opts:[{t:right.l,sub:right.s,ok:1,fb:it.fb},...others.map(b=>b.id===it.also?{t:b.l,sub:b.s,mid:1,fb:"A fine first call for something non-urgent outside."}:({t:b.l,sub:b.s,fb:"They can't act on this one first. The best first call is marked above."}))]};})
  ],recap:["Replay this challenge in two weeks to keep it fresh.","Your Safety card has every number. Find it in the menu."]},
 {id:'warden',icon:'shield',bonus:1,title:'Floor Warden duties',blurb:"Optional. For anyone who serves as a Floor Warden or alternate.",steps:[
  {type:'story',time:'Thursday · 9:15 AM',title:'Your first week as Floor Warden',text:"Your manager has asked you to be your unit's Floor Warden. Here's what the role looks like in practice."},
@@ -1570,7 +1570,7 @@ const LEARN={
   {i:'phone',t:'A threat by phone',p:["Stay calm. <b>Keep them talking.</b>","Ask <b>when, where</b>, what it looks like, and who they are.","<b>Don't hang up.</b> Use another phone: 911, then Security."],x:["Also ask where they're calling from and why.","Note their voice, accent, manner and background noise.","Tell your supervisor, then wait calmly at your desk without alarming others."]},
   {i:'card',t:'A suspicious package',p:["<b>Don't touch</b> or open it.","Tell Security <b>where, why and what it looks like</b>.","Then call police non-emergency: <b>780-423-4567</b>."],x:["If people need to move within the building, follow building personnel."]}],
  downtown:[
-  {i:'city',t:'Who to call',p:["Emergency inside: <b>911</b>, then ESQ Security.","Non-emergency outside: start with <b>ESQ Security</b>.","Afterwards: file a <b>U of A incident report</b>."],x:["ESQ Security (Paladin Security) is 24/7 at 780-428-1541. From a desk phone you may need to dial 9 first.","Sidewalks, roads and the LRT are City jurisdiction, so police or ETS may take over.","Security shares incidents with U of A Protective Services."]},
+  {i:'city',t:'Who to call',p:["Emergency inside: <b>911</b>, then ESQ Security.","Non-emergency outside: start with <b>ESQ Security</b>, unless there's a direct line, like 211 for someone intoxicated.","Afterwards: file a <b>U of A incident report</b>."],x:["ESQ Security (Paladin Security) is 24/7 at 780-428-1541. From a desk phone you may need to dial 9 first.","Sidewalks, roads and the LRT are City jurisdiction, so police or ETS may take over.","Security shares incidents with U of A Protective Services."]},
   {i:'cross',t:'Know your options',p:["Unresponsive or overdose? <b>911</b> + <b>naloxone</b> from the Security desk.","Intoxicated, not in danger: <b>211, press 3</b>.","Drug use: police non-emergency <b>780-423-4567</b>."],x:["The naloxone kit is at the Security desk on the main floor, by the elevators. You can ask someone to get it.","Police non-emergency from a cell: #377. You can also contact Crime Stoppers.","Aggressive panhandling that leaves you feeling threatened: police non-emergency. A polite reply and moving on is usually enough."]},
   {i:'pin',t:'Everyday downtown sense',p:["Stay <b>aware</b>. Watch for <b>tailgating</b> after hours.","<b>211</b> connects you to resources.","Book ESQ's <b>Safe Walk</b> through Security."],x:["211: call, text INFO to 211, or visit the website.","ESQ's Safe Walk is run by Paladin Security, not the Students' Union Safewalk.","The City of Edmonton's Community Response Guide covers many more situations."]}],
  warden:[
@@ -2076,7 +2076,7 @@ function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
   if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
   const d=q[f];
   if(f==='dialogue') return Object.assign(b,{type:'dialogue',opts:shuffle(d.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')}))});
-  if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),fb:escR(c.fb||'')}))});
+  if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),also:c.also?escR(c.also):'',fb:escR(c.fb||'')}))});
   if(f==='order') return Object.assign(b,{type:'order',items:d.steps.map(escR),extra:d.distractor?[escR(d.distractor)]:[],fb:escR(d.fb||'')});
   if(f==='rank') return Object.assign(b,{type:'rank',items:d.items.map(i=>({t:escR(i.t),reason:escR(i.reason||'')}))});
   if(f==='hotspot'){const img=q.id==='plan-09'?['plan',(S.floor||'2')]:q.id==='alerts-f01'&&!b.img?['qv','redx']:null;
@@ -2257,10 +2257,10 @@ R.sort=(it,el)=>{head(it,el); it.auto=1; const cards=shuffle(it.cards); let k=0,
   const box=document.createElement('div'); box.className='sortc'; el.appendChild(box);
   const lg=document.createElement('ul'); lg.className='sortlog'; lg.setAttribute('aria-label','Sorted so far'); el.appendChild(lg);
   function show(){const c=cards[k]; box.innerHTML=`<p class="cnt">Card ${k+1} of ${cards.length}</p><p class="card-t">${c.t}</p><div class="buckets" role="group" aria-label="Where does it go?">${it.buckets.map((b,j)=>`<button type="button" class="bucket" data-key="${j+1}" data-b="${j}">${b}</button>`).join('')}</div><div class="cfb" aria-live="polite"></div>`;
-    $$('.bucket',box).forEach(btn=>btn.onclick=()=>{if($('.bucket[disabled]',box)) return; const b=it.buckets[+btn.dataset.b], ok=b===c.bucket; if(ok) nR++;
-      $$('.bucket',box).forEach(x=>{x.disabled=true; const bb=it.buckets[+x.dataset.b]; if(bb===c.bucket) x.classList.add('ok'); else if(x===btn) x.classList.add('no');});
-      btn.insertAdjacentHTML('beforeend',markL(ok?'✓ Your choice · right':'Your choice','ok'.replace('ok',ok?'ok':'you')));
-      log.push({c,b,ok}); $('.cfb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}"><p class="fbt">${ic(ok?'check':'help',18,3)} ${ok?'Right':`Goes to: ${c.bucket}`}</p><p>${c.fb}</p><button type="button" class="btn sm" id="sNext">${k<cards.length-1?'Next card':'See results'}</button></div>`;
+    $$('.bucket',box).forEach(btn=>btn.onclick=()=>{if($('.bucket[disabled]',box)) return; const b=it.buckets[+btn.dataset.b], alt=!!c.also&&b===c.also, ok=b===c.bucket||alt; if(ok) nR++;
+      $$('.bucket',box).forEach(x=>{x.disabled=true; const bb=it.buckets[+x.dataset.b]; if(bb===c.bucket) x.classList.add('ok'); else if(x===btn) x.classList.add(alt?'ok':'no');});
+      btn.insertAdjacentHTML('beforeend',markL(alt?'✓ Your choice · works too':ok?'✓ Your choice · right':'Your choice','ok'.replace('ok',ok?'ok':'you')));
+      log.push({c,b,ok}); $('.cfb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}"><p class="fbt">${ic(ok?'check':'help',18,3)} ${alt?`That works. Even stronger: ${c.bucket}`:ok?'Right':`Goes to: ${c.bucket}`}</p><p>${c.fb}</p><button type="button" class="btn sm" id="sNext">${k<cards.length-1?'Next card':'See results'}</button></div>`;
       lg.insertAdjacentHTML('beforeend',`<li>${ok?ic('check',16,3):ic('help',16,3)}<span>${c.t.replace(/<[^>]+>/g,'').slice(0,90)} → <b>${c.bucket}</b></span></li>`);
       const nb=$('#sNext',box); nb.focus(); nb.onclick=()=>{k++; if(k<cards.length){show(); const f=$('.bucket',box); f&&f.focus();} else {box.remove(); resolve({ok:nR>=cards.length-1,right:nR,of:cards.length,title:`${nR} of ${cards.length} sorted right`,body:nR<cards.length?`<p>Missed ones are listed above with the right answer. ${nR>=cards.length-1?'One slip is fine here.':''}</p>`:'<p>Every situation in the right place.</p>'});}};});}
   show(); PL.cur.ready=false;};
@@ -2993,8 +2993,8 @@ const L52=()=>[ // Compare → Explain → Transfer
  teachS('downtown',0,1,2),
  {type:'compare',title:'Inside the doors, or outside?',
   a:{k:'Inside ESQ',h:'Security has authority here',pts:['Emergency: 911, then ESQ Security','Not urgent: ESQ Security, 780-428-1541','Afterwards: a U of A incident report']},
-  b:{k:'Sidewalks, roads and the LRT',h:'City jurisdiction',pts:['Emergency: 911','Not urgent: start with ESQ Security; police or ETS may take over','On the LRT: ETS Transit Watch, 780-442-4900']},
-  cue:"Is someone in danger right now? Call 911, wherever you are. If not, start with ESQ Security, and know that outside the doors, police or ETS may take over."},
+  b:{k:'Sidewalks, roads and the LRT',h:'City jurisdiction',pts:['Emergency: 911','Not urgent: start with ESQ Security, unless there\'s a direct line','Someone intoxicated: 211, press 3','On the LRT: ETS Transit Watch, 780-442-4900']},
+  cue:"Is someone in danger right now? Call 911, wherever you are. If not, start with ESQ Security, unless there's a direct line. Outside the doors, police or ETS may take over."},
  teachS('downtown',1,2,2),
  Object.assign(MI('downtown',1)||{},{img:'l52overdose'}),Object.assign(MI('downtown',2)||{},{img:'l52intox'}),Object.assign(MI('downtown',3)||{},{img:'l52panhandle'}),Object.assign(MI('downtown',4)||{},{img:'l52tailgate'}),Object.assign(MI('downtown',5)||{},{img:'l52bikes'}),Object.assign(MI('alerts',5)||{},{img:'l52lrt'}),Object.assign(MI('downtown',6)||{},{img:'l52police'}), // Laura's pictures for the questions written into Lesson 5.2 (Dec 2026)
  BQ('downtown-f01'),BQ('downtown-05'),
