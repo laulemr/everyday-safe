@@ -557,3 +557,11 @@ Batch 5 of `claude/image-prompts-remaining.md`: `care-27-slush-slip`, `hazards-0
 Not placed: `care-26-adaptor`. The new version shows British wall sockets and the keyboard's cable plugged into the adaptor; the old picture stays until it is redrawn. 65 pictures remain, including `care-26-adaptor`; `cart-scene` is also flagged for a redo.
 
 `fire-06-hallway` and `fire-07-vents` (More practice) also had yellow extinguishers, cabinets and alarm light after the restyle; recoloured red to match their descriptions and the other pictures.
+
+## Batch 6 pictures (2026-12-22)
+
+Placed with new alt text: `notfire-lights-out` and `notfire-01-power-fails` (Lesson 2.4), `care-pub-table` (Lesson 4.2). The clock in `notfire-01` read about 8:22, so its minute hand was redrawn to 8:00 to match the question. Flagged for a redo: `notfire-01` shows the stairwell door standing open, which hints at evacuating (the wrong answer).
+
+Not placed: `psych-02-bullying-shadow`. The only darker-skinned person in the new version is the aggressor; the old picture stays until it is redrawn.
+
+62 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 7 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`.
