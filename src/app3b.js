@@ -84,10 +84,10 @@ R.mission=(it,el)=>{el.innerHTML=`<p class="tag">${ic('pin',16,3)} Check it in t
   $$('[data-mi]',el).forEach(b=>b.onclick=()=>{S.missions[b.dataset.mi]=DAY(); const bd=earn('field'); save(); kpiPush(); toast(bd?`${ic('pin',18)} Badge earned: ${bd.n}`:`${ic('check',18)} Mission done`); b.replaceWith(Object.assign(document.createElement('span'),{className:'pill ok',textContent:'Done'}));});};
 
 /* ---------- Unit 1 lesson flows ---------- */
-QIMG.faint=['img/faint.webp','One colleague calls for help on the phone with a hand on the shoulder of a seated participant, who holds their head and feels dizzy. Another colleague steps in to help. A first aid kit sits on a nearby table.'];
-QIMG.firedoor=['img/fire-door.webp','Walking away, a colleague pushes the copy room door shut behind her, closing off a small fire in a recycling bin inside.'];
-QIMG.firepull=['img/fire-pull.webp','On her way out, a colleague pulls the handle of a fire alarm pull station on the wall.'];
-QIMG.firecall=['img/fire-call.webp','On the phone with a 911 dispatcher, a colleague points to the room on a wall floor plan where the fire is, while smoke seeps under a closed door down the hall.'];
+QIMG.faint=['img/faint.webp','In a meeting room with chairs in a half circle, a participant sits bent forward with a hand to their forehead. The person beside them offers a glass of water.'];
+QIMG.firedoor=['img/fire-door.webp','A colleague pushes the copy room door closed. Through the gap, a small flame shows on the recycling bin inside.'];
+QIMG.firepull=['img/fire-pull.webp','A colleague pulls down the handle of a red fire alarm pull station on the wall.'];
+QIMG.firecall=['img/fire-call.webp','A colleague stands in the corridor on a mobile phone, pointing back at the closed copy room door. Smoke seeps from under the door.'];
 QIMG.firestairs=['img/fire-stairs.webp','A colleague walks down an emergency stairwell, holding the handrail.'];
 INTROIMG.mobility=['img/intro-mobility2.webp','A colleague pushes a teammate in a wheelchair past the stairwell door to the elevator lobby, marked with a wheelchair sign.'];
 QIMG.escalator=['img/escalator-faster.webp','In an atrium, one colleague points toward a pair of escalators while the colleague beside him looks unsure.'];
@@ -95,13 +95,13 @@ QIMG.smokestair=['img/smoke-stair2.webp','A closed stairwell door in a corridor.
 QIMG.missing=['img/missing3.webp','A group of colleagues gathers on a transit platform beside a sign with a group-of-people symbol. One colleague faces the group, counting on her fingers.'];
 QIMG.route3f=['img/route-3f.webp','An empty meeting room with the chairs pushed back and the door open to the corridor. A red alarm light flashes on the wall outside.'];
 delete INTROIMG.room;
-QIMG.extinguisher=['img/extinguisher-q.webp','A small fire smoulders in a wastebasket next to a photocopier, with a fire extinguisher in a wall cabinet and an alarm station nearby.'];
-QIMG.kitchfire=['img/kitchenette-fire.webp','Flames and thick smoke rise from a toaster in an empty office kitchenette. A fire extinguisher and a fire alarm are on the wall beside the open door.'];
+QIMG.extinguisher=['img/extinguisher-q.webp','A small flame rises from a wastebasket beside a photocopier. A fire extinguisher hangs on the wall nearby.'];
+QIMG.kitchfire=['img/kitchenette-fire.webp','Flames and smoke rise from a toaster on the counter of an empty office kitchenette. The door to the corridor stands open.'];
 QIMG.unwell=['img/unwell.webp','A participant sits on a stool looking unwell while a colleague stands nearby, concerned.'];
 QIMG.deskrow=['img/deskrow-illustration.webp','A row of five identical desks. The lamp on the middle desk is switched on.'];
 QIMG.mob1=['img/mob1.webp','A colleague on crutches talks with her manager in his office.'];
 QIMG.thinking=['img/thinking.webp','A colleague at their desk pauses to think, surrounded by question marks.'];
-QIMG.gear=['img/desk-find.webp','An empty desk with a computer, notebook and mug, surrounded by question marks.'];
+QIMG.gear=['img/desk-find.webp','A desk seen from above with a keyboard, a mug and a notebook, and four blank location pins around it.'];
 QIMG.mob2=['img/mob2.webp','A Floor Warden in a yellow vest, holding a clipboard, introduces a colleague on crutches to the two coworkers who will help her.'];
 QIMG.mob3=['img/mob3.webp','As the alarm sounds, a colleague on crutches walks with her two helpers toward the elevator lobby.'];
 QIMG.mob4=['img/mob4.webp','In the elevator lobby, the colleague with crutches sits on a bench while her two helpers stay beside her, waiting for responders.'];

@@ -532,3 +532,7 @@ Laura decided the course will be delivered as a SCORM package, so progress is ke
 - **User names are switched off** (`SYNC_URL` is empty; the code and `apps-script/Code.gs` are kept). They are also disabled whenever the app runs in an LMS.
 - **Wording.** Laura asked that the app not promise anonymity. Removed: "No one else sees it", "The app owner can't see it", "Saved without your name", "anonymous/unnamed" totals, "Scores stay private". In an LMS the welcome screen and the Me tab say that progress is saved to the course record, where course administrators can see completion, score and progress.
 - **Tested** with `/home/claude/preview/scorm_test.py` (not in the repo): both packages against a stand-in LMS, 29 checks passing. **Not yet tested in the real LMS.**
+
+## Fire-lesson pictures replaced (2026-12-22)
+
+Batch 2 of `claude/image-prompts-remaining.md`: `faint`, `fire-intro`, `fire-door`, `fire-pull`, `fire-call`, `fire-stairs`, `desk-find`, `extinguisher-q` and `kitchenette-fire` replaced with new versions in the target style (Lessons 1.2 and 1.3), with new alt text. The first try was sent back because Jae was smiling at the fire, `fire-door` had a second flame at the door handle, and `faint` showed a tool workshop. 84 pictures remain.
