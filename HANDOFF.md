@@ -540,3 +540,12 @@ Batch 2 of `claude/image-prompts-remaining.md`: `faint`, `fire-intro`, `fire-doo
 ## Lesson 1.4 pictures replaced (2026-12-22)
 
 Batch 3 of `claude/image-prompts-remaining.md`: `mob1` to `mob4`, `mobq1`, `mobq2` replaced with new versions in the target style, with new alt text. The Floor Warden is now in a red cap and vest and the rescue location has a blue wheelchair sign, matching the app's text. Flagged to Laura for a possible redo: `mob3` (everyone smiling during an alarm; the second helper is a different person from `mob2`) and `mobq1` (the calendar has no shaded six-week block). 78 pictures remain.
+
+## Lesson 2.1 and 4.1 teaching pictures replaced (2026-12-22)
+
+Batch 4 of `claude/image-prompts-remaining.md`: `2b1a620c7c`, `83805de4f0`, `fadb6b1bc1`, `cart-scene`, `breaker-scene`, `smoking-scene` (Lesson 2.1) and `care-three-circles` (Lesson 4.1) replaced with new versions in the target style, with new alt text.
+
+- `care-three-circles` no longer carries the words Physical, Psychological and Cultural, so the sentence that names them moved from "More detail" to the visible points on that card (L4.1-02; sheet row updated, wording unchanged).
+- Flagged to Laura for a redo: `cart-scene` shows the stairwell door standing open, which this lesson teaches people to close.
+
+71 pictures remain: Batches 5 to 16 and the small fixes.
