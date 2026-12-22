@@ -735,3 +735,9 @@ No pictures remain on the fix list.
 
 - `l11-demo-1` to `-5`: door in step 2 redrawn (it was inside out), cardigan now buttons at the front and reaches the hip in steps 2 to 4, coat is knee length in step 4, yellow top under the coat in step 5, softer eyebrows in steps 1 to 3.
 - `team2` (home screen): the second and fourth people are now clearly men (beards, no earrings) with warmer smiles. The other three are unchanged at Laura's request.
+
+## Full picture check (2026-12-22)
+
+All 373 pictures reviewed. Fixed: the five Lesson 1.3 fire pictures (angry eyebrows, green patch on the head, skin tone now the same in all five); smiles removed in `entrance911`, `mob4` and `medical-05-lobby-collapse`; blank edge strip in `alerts-red-x` and `l34-demo-4`; `threats-01-bomb-call` now matches `threats-02`.
+
+About 30 old grey pictures are still named in the code but are not shown on any of the 408 review screens. They can be removed in a clean-up.
