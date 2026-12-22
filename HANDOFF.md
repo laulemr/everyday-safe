@@ -699,3 +699,9 @@ Redo wanted: `care-20-venue-stairs` and `care-24-basic-question`, where everyone
 Redo wanted: `l44-demo-2` (the supervisor looks angry at someone refusing unsafe work). Optional: she is thinner in `l44-demo-1`, `-2` and `-4` than in Lessons 1.4 and 3.6.
 
 67 pictures remain, batches 9 to 16.
+
+## Final fixes, batch 9: Sam in the lunchroom (2026-12-22)
+
+`lunchroom`, `lunchroom2` to `4` and `report5` placed (Lesson 3.1). The eyebrows of Sam and the helper were redrawn in all five, from angry to concerned. The same edit was made to `l44-demo-2` (also: lines beside her head removed) and `security-04-hallway-threat`, so those two no longer need a redo for expression. Do not use the ChatGPT originals of these seven.
+
+62 pictures remain, batches 10 to 16.
