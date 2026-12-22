@@ -685,3 +685,9 @@ Redo wanted: `care-20-venue-stairs` and `care-24-basic-question`, where everyone
 `mob1` to `mob4`, `mobq1` and `mobq2` placed (Lesson 1.4). Priya matches Lesson 1.1, the two helpers are the same people in `mob2`, `mob3` and `mob4`, and the stairwell door in `mobq1` is closed. Optional redo: in `mob4` all three smile while they wait during an alarm.
 
 83 pictures remain, batches 7 to 16.
+
+## Final fixes, batch 7: a cut during setup (2026-12-22)
+
+`l36-demo-1` to `-5`, `incidents-30`, `incidents-31` and `incidents-f02` placed (Lesson 3.6). Edited before placing: a second, unhurt Priya was removed from `l36-demo-2`, and `incidents-31` was mirrored so the bandage is on her right arm, as in the others. Do not use the ChatGPT originals of those two.
+
+75 pictures remain, batches 8 to 16.
