@@ -521,3 +521,14 @@ Laura sent `EverydaySafe-restyled.zip`: all 160 pictures from the restyle pack (
 ## Unit pictures and building picture replaced (2026-12-22)
 
 Batch 1 of `claude/image-prompts-remaining.md`: `u1-scene` to `u5-scene` (Learn tab unit cards) and `enterprise-square-illustration` (Home tile and Building tab) replaced with Laura's new versions in the target style, same names and sizes. 93 pictures remain: Batches 2 to 16 and the four small fixes.
+
+## SCORM package, user names off, no anonymity promise (2026-12-22)
+
+Laura decided the course will be delivered as a SCORM package, so progress is kept by the LMS.
+
+- **Build.** `python3 build.py` then `python3 build_scorm.py` writes `dist/everyday-safe-scorm12.zip` and `dist/everyday-safe-scorm2004.zip` (not committed). Each holds `imsmanifest.xml`, the single-file app as `index.html`, and `img/`.
+- **In the app** ("LMS" section of `src/app5.js`). `lmsInit()` runs before the first render. It finds the SCORM API (2004 first, then 1.2), reads `cmi.suspend_data` and makes that the learner's progress. This browser's saved copy is merged in only if it belongs to the same learner id, so a second person on a shared computer starts clean. `lmsPush()` runs 1.5 seconds after each save and on page hide, then the session is closed.
+- **What is reported.** Status is incomplete until the final challenge is passed (80% or more, first try), then completed and passed. Score is the best final-challenge score. SCORM 2004 also gets a progress measure (lessons done out of 24). Stored in suspend_data: progress only, without the first name, the Floor Warden's name or the weekly "since last week" answers. SCORM 1.2 allows 4,096 characters, so the review schedule is trimmed to the most recently seen questions when it would not fit; lessons, scores and badges are always kept.
+- **User names are switched off** (`SYNC_URL` is empty; the code and `apps-script/Code.gs` are kept). They are also disabled whenever the app runs in an LMS.
+- **Wording.** Laura asked that the app not promise anonymity. Removed: "No one else sees it", "The app owner can't see it", "Saved without your name", "anonymous/unnamed" totals, "Scores stay private". In an LMS the welcome screen and the Me tab say that progress is saved to the course record, where course administrators can see completion, score and progress.
+- **Tested** with `/home/claude/preview/scorm_test.py` (not in the repo): both packages against a stand-in LMS, 29 checks passing. **Not yet tested in the real LMS.**
