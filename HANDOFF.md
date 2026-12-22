@@ -751,7 +751,7 @@ The 29 old grey pictures still named in the code were replaced with their curren
 - `push2` → `l11-demo-3`
 - `q-crutches` → `mobq1`
 - `outside2` → `l11-demo-5`
-- `plan2` → `room-workshop`
+- `plan2` → `plan-find-three` (new: stairwell, AED and mobility rescue sign in one hallway)
 - `missing2` → `missing3`
 - `levels2` → `evac-04-mainfloor`
 - `l-mobility1` → `mobility-05-lobby-wait`
