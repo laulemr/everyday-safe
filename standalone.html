@@ -2440,12 +2440,12 @@ const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","Hold the
 const FIRE=["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"];
 const L11=()=>[
  {type:'model',kicker:'Demonstrate',title:'Priya gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Priya is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
-  steps:[{act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
-   {act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
-   {act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
-   {act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
-   {act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
-   {act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
+  steps:[{img:'l11demo1',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
+   {img:'l11demo2',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
+   {img:'l11demo3',act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
+   {img:'l11demo4',act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
+   {img:'l11demo5',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
+   {img:'l11demo6',act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Priya's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Stairs only, main floor exit, upper LRT platform, then wait for the All Clear."},
  bridgeS(5,['Stairs, not elevators','Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
@@ -2637,6 +2637,13 @@ QIMG.visitor=STORYIMG.coffee;
 QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor shouts with both hands raised, standing beside a small table with a desk phone on it."];
 QIMG.sechears=["img/coffee-security-hears.webp","Seated at a desk in an office, a colleague holds a desk phone to their ear and talks calmly. The office door behind them is closed."];
 STORYIMG.room=['img/room-story.webp','A meeting room set up with rows of chairs facing a projector screen, a coffee urn on a side table, a fire extinguisher on the wall and the door to the hallway propped open under an exit sign.'];
+/* Watch it done pictures, one per step */
+QIMG.l11demo1=["img/l11-demo-1.webp","Under a flashing red alarm light, Priya stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk."];
+QIMG.l11demo2=["img/l11-demo-2.webp","Priya walks past closed elevator doors and opens a stairwell door marked with a green stairs sign."];
+QIMG.l11demo3=["img/l11-demo-3.webp","Inside the stairwell, Priya holds the door's push bar down with both hands. The lock beeps, and an hourglass sign shows that she is waiting."];
+QIMG.l11demo4=["img/l11-demo-4.webp","Priya steps out of a ground-floor exit door onto the sidewalk. The stairwell is visible behind her."];
+QIMG.l11demo5=["img/l11-demo-5.webp","Priya walks along a transit station platform toward three colleagues gathered at a green muster point sign."];
+QIMG.l11demo6=["img/l11-demo-6.webp","Priya and three colleagues wait on the platform in their coats beside the muster point sign. The office tower is in the distance, and a loudspeaker hangs on a post."];
 QIMG.helpstation=['img/l13-help-station.webp','A help station on a corridor wall: a small panel with a speaker and one large button.'];
 QIMG.campus=['img/l34-north-campus.webp','A bell rings over a university campus with a clock tower. In front, a laptop and a smartphone with blank screens sit on a desk.'];
 QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];

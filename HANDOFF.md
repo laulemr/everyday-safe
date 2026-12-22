@@ -585,3 +585,11 @@ Three questions that had only a built-in line drawing or nothing now have pictur
 The real look of an ESQ help station is not confirmed. The source documents give locations but no colour or description; the earlier built-in drawing was blue. Check against a real one when photos are taken.
 
 42 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 10 to 16 (the 36 demonstration pictures) and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`.
+
+## Demonstration pictures: Lesson 1.1 (2026-12-22)
+
+Batch 10: "Priya gets out: desk to All Clear" now has one picture per step, `l11-demo-1` to `l11-demo-6`. Each is registered in `src/app3c.js` as `QIMG.l11demoN` and attached in `src/app3b.js` with `img:'l11demoN'` on the step. The other demonstrations use the same pattern.
+
+Flagged for a redo: Priya takes a pale green coat in picture 1, has no coat in 2 to 5, and wears a gold coat in 6.
+
+36 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 11 to 16 (30) and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`, and Priya's coat in the `l11-demo` set.

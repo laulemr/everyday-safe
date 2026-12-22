@@ -96,6 +96,13 @@ QIMG.visitor=STORYIMG.coffee;
 QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor shouts with both hands raised, standing beside a small table with a desk phone on it."];
 QIMG.sechears=["img/coffee-security-hears.webp","Seated at a desk in an office, a colleague holds a desk phone to their ear and talks calmly. The office door behind them is closed."];
 STORYIMG.room=['img/room-story.webp','A meeting room set up with rows of chairs facing a projector screen, a coffee urn on a side table, a fire extinguisher on the wall and the door to the hallway propped open under an exit sign.'];
+/* Watch it done pictures, one per step */
+QIMG.l11demo1=["img/l11-demo-1.webp","Under a flashing red alarm light, Priya stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk."];
+QIMG.l11demo2=["img/l11-demo-2.webp","Priya walks past closed elevator doors and opens a stairwell door marked with a green stairs sign."];
+QIMG.l11demo3=["img/l11-demo-3.webp","Inside the stairwell, Priya holds the door's push bar down with both hands. The lock beeps, and an hourglass sign shows that she is waiting."];
+QIMG.l11demo4=["img/l11-demo-4.webp","Priya steps out of a ground-floor exit door onto the sidewalk. The stairwell is visible behind her."];
+QIMG.l11demo5=["img/l11-demo-5.webp","Priya walks along a transit station platform toward three colleagues gathered at a green muster point sign."];
+QIMG.l11demo6=["img/l11-demo-6.webp","Priya and three colleagues wait on the platform in their coats beside the muster point sign. The office tower is in the distance, and a loudspeaker hangs on a post."];
 QIMG.helpstation=['img/l13-help-station.webp','A help station on a corridor wall: a small panel with a speaker and one large button.'];
 QIMG.campus=['img/l34-north-campus.webp','A bell rings over a university campus with a clock tower. In front, a laptop and a smartphone with blank screens sit on a desk.'];
 QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];
