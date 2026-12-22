@@ -549,3 +549,9 @@ Batch 4 of `claude/image-prompts-remaining.md`: `2b1a620c7c`, `83805de4f0`, `fad
 - Flagged to Laura for a redo: `cart-scene` shows the stairwell door standing open, which this lesson teaches people to close.
 
 71 pictures remain: Batches 5 to 16 and the small fixes.
+
+## Lesson 2.1 question pictures replaced (2026-12-22)
+
+Batch 5 of `claude/image-prompts-remaining.md`: `care-27-slush-slip`, `hazards-01-wedged-door`, `hazards-02-sprinkler-shelf`, `hazards-03-streamers`, `hazards-07-chairs-exit-light` and `hazards-f02-stairwell-walk` replaced with new versions in the target style, with new alt text where the content changed. The extinguisher in `hazards-07` came back yellow and was recoloured red here.
+
+Not placed: `care-26-adaptor`. The new version shows British wall sockets and the keyboard's cable plugged into the adaptor; the old picture stays until it is redrawn. 65 pictures remain, including `care-26-adaptor`; `cart-scene` is also flagged for a redo.
