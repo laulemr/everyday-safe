@@ -2648,6 +2648,11 @@ QIMG.l34demo2=["img/l34-demo-2.webp","A round loudspeaker on a corridor ceiling,
 QIMG.l34demo3=["img/l34-demo-3.webp","Four objects in a row: a mobile phone showing a bell, an envelope, a web browser window and a megaphone."];
 QIMG.l34demo4=["img/l34-demo-4.webp","The bottom right corner of a computer screen. The last icon in the taskbar is a small bell with a green check on it."];
 QIMG.l34demo5=["img/l34-demo-5.webp","An envelope with a check mark on it, beside a web browser window with a check mark on a green banner."];
+QIMG.l36demo1=["img/l36-demo-1.webp","Priya sits on a chair pressing a clean cloth to her forearm. A colleague kneels beside her with an open first-aid kit. Tipped boxes lie beside a table."];
+QIMG.l36demo2=["img/l36-demo-2.webp","A colleague stands in front of the tipped boxes with one arm out, keeping two other colleagues back."];
+QIMG.l36demo3=["img/l36-demo-3.webp","Priya, her forearm bandaged, sits at a table talking with her supervisor. Both are calm."];
+QIMG.l36demo4=["img/l36-demo-4.webp","Priya, her forearm bandaged, types on a laptop. The screen shows a blank form with a warning triangle at the top."];
+QIMG.l36demo5=["img/l36-demo-5.webp","Priya, a small bandage on her forearm, and a colleague set out chairs. The boxes are stacked neatly against the wall."];
 QIMG.helpstation=['img/l13-help-station.webp','A help station on a corridor wall: a small panel with a speaker and one large button.'];
 QIMG.campus=['img/l34-north-campus.webp','A bell rings over a university campus with a clock tower. In front, a laptop and a smartphone with blank screens sit on a desk.'];
 QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];
@@ -2828,7 +2833,7 @@ const L35=()=>[ // contrasting cases
 const L36=()=>{const S6=QB['incidents-f02']?QB['incidents-f02'].order.steps:[]; const cues=["People first. Get first aid or medical help right away.","Keep others from getting hurt, and leave things as they are so you can see what happened.","As soon as it's safe to step away.","Serious means likely hospital care, an uncontrolled fire or flood, or a structure failure. Also call 780-492-5555.","Getting back to work safely is part of the process."];
  return [
  {type:'model',kicker:'Demonstrate',title:'A cut during setup, start to finish',text:"Tuesday, 8:40 AM. Setting up a workshop, Priya trips over a stack of boxes and cuts her forearm on a table edge. Here's the full timeline.",
-  steps:S6.map((t,k)=>({act:escR(t),cue:cues[k]||''}))},
+  steps:S6.map((t,k)=>({img:'l36demo'+(k+1),act:escR(t),cue:cues[k]||''}))},
  teachS('u-report',2,1,2),teachS('u-report',3,2,2),
  QF('incidents-f02',[0,1],{img:'cutarm'}),
  BQ('incidents-31'),BQ('incidents-32'),

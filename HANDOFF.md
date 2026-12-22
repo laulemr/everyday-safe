@@ -611,3 +611,11 @@ Batch 13: "Where alerts reach you" now has one picture per step, `l34-demo-1` to
 `alerts-red-x` was made from `l34-demo-4` by swapping the green check for a red X, so the two states of the icon match. It no longer has the word "Alertus" in it, and its alt text was updated. To confirm with IST or Security: the real Alertus icon may not be a bell.
 
 25 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 20 demonstration pictures (Lesson 2.2 redo, Batches 14 to 16) and three small fixes (`threats-04-two-calls`, `medical-05-lobby-collapse`, `badge-field5`).
+
+## Demonstration pictures: Lesson 3.6 (2026-12-22)
+
+Batch 14: "A cut during setup, start to finish" now has one picture per step, `l36-demo-1` to `l36-demo-5`. The steps come from `incidents-f02` in the bank, so the pictures are attached by position (`'l36demo'+(k+1)`): if those steps are reordered, reorder the pictures too.
+
+Redo wanted: `l36-demo-1` (Priya holds the cloth on her left forearm; the bandage in 3 to 5 is on her right) and `l36-demo-2` (one of the two colleagues being kept back looks exactly like Priya, with no injury).
+
+20 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 15 demonstration pictures (Lesson 2.2 redo, Batches 15 and 16) and three small fixes.
