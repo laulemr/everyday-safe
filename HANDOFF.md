@@ -593,3 +593,7 @@ Batch 10: "Priya gets out: desk to All Clear" now has one picture per step, `l11
 Flagged for a redo: Priya takes a pale green coat in picture 1, has no coat in 2 to 5, and wears a gold coat in 6.
 
 36 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 11 to 16 (30) and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`, and Priya's coat in the `l11-demo` set.
+
+## Lesson 2.2 demonstration pictures: sent back (2026-12-22)
+
+Batch 11 (`L22-demo-1` to `L22-demo-4`) was not placed. In 3 and 4 the cord runs from the outlet to the caution sign instead of the printer, and in 2 the printer already stands beside its outlet, so the cord protector covers nothing. A corrected prompt with a fixed layout (printer on the left wall, outlet on the right wall, walkway between) was given to Laura in chat and replaces Batch 11 in `claude/image-prompts-remaining.md`. The screen still has no pictures; place all four together.
