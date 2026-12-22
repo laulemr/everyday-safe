@@ -691,3 +691,11 @@ Redo wanted: `care-20-venue-stairs` and `care-24-basic-question`, where everyone
 `l36-demo-1` to `-5`, `incidents-30`, `incidents-31` and `incidents-f02` placed (Lesson 3.6). Edited before placing: a second, unhurt Priya was removed from `l36-demo-2`, and `incidents-31` was mirrored so the bandage is on her right arm, as in the others. Do not use the ChatGPT originals of those two.
 
 75 pictures remain, batches 8 to 16.
+
+## Final fixes, batch 8: Marco and the Supervisor (2026-12-22)
+
+`l44-demo-1` to `-6` (Lesson 4.4) and `l51-demo-1` to `-5` (Lesson 5.1) placed; alt text updated. Edited before placing: the second speech bubble tail removed from `l44-demo-1`, and the swaying lines removed from `l44-demo-5`. Do not use the ChatGPT originals of those two.
+
+Redo wanted: `l44-demo-2` (the supervisor looks angry at someone refusing unsafe work). Optional: she is thinner in `l44-demo-1`, `-2` and `-4` than in Lessons 1.4 and 3.6.
+
+67 pictures remain, batches 9 to 16.
