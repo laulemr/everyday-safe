@@ -730,3 +730,8 @@ Limit: body types cannot be changed by editing. That needs new drawings.
 To confirm: the real Alertus icon (drawn as a bell).
 
 No pictures remain on the fix list.
+
+## Laura's review: Lesson 1.1 demonstration and home picture (2026-12-22)
+
+- `l11-demo-1` to `-5`: door in step 2 redrawn (it was inside out), cardigan now buttons at the front and reaches the hip in steps 2 to 4, coat is knee length in step 4, yellow top under the coat in step 5, softer eyebrows in steps 1 to 3.
+- `team2` (home screen): the second and fourth people are now clearly men (beards, no earrings) with warmer smiles. The other three are unchanged at Laura's request.
