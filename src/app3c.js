@@ -95,7 +95,7 @@ STORYIMG.coffee=["img/coffee-agitated-visitor.webp","In an office, an agitated v
 QIMG.visitor=STORYIMG.coffee;
 QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor, drawn as a plain outline, shouts with both hands raised, standing beside a small table with a desk phone on it."];
 QIMG.sechears=["img/coffee-security-hears.webp","Seated at a desk in an office, a colleague holds a desk phone to their ear and talks calmly. The office door behind them is closed."];
-STORYIMG.room=['img/room-story.webp','A meeting room set up with rows of chairs facing a projector screen, a coffee urn on a side table, a fire extinguisher on the wall and the door to the hallway propped open under an exit sign.'];
+STORYIMG.room=['img/room-banner-heater.webp','A meeting room where a string of pennant flags is tied to a ceiling sprinkler head and a space heater glows beside the desk, plugged into the wall.'];
 /* Watch it done pictures, one per step */
 QIMG.l11demo1=["img/l11-demo-1.webp","Under a flashing red alarm light, Priya stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk."];
 QIMG.l11demo2=["img/l11-demo-2.webp","Priya walks past closed elevator doors and opens a stairwell door marked with a green stairs sign."];
@@ -146,7 +146,7 @@ QIMG.aed=['img/aed2.webp','An AED in a wall cabinet marked with a heart and a li
 QIMG.spill=['img/spill2.webp','A container has tipped over and its contents have spread across a tiled floor. Two colleagues nearby each hold a hand to their head, looking dizzy.'];
 QIMG.entrance=['img/entrance.webp','Near the main entrance, a visitor lies on the tiled floor while a colleague calls 911 and another signals for help.'];
 QIMG.entrance911=['img/entrance911.webp','A visitor lies on the floor near the main entrance. A colleague kneels beside them, talking on the phone, while another waves at the doors.'];
-QIMG.callsec=['img/callsec.webp','A colleague makes a calm phone call while seated, next to five blank answer tiles.'];
+QIMG.callsec=['img/mobility-06-sam-call.webp','In an office at night, a colleague on crutches with a foot brace stands by his desk talking on a phone while a fire alarm flashes on the wall. No one else is in the room.'];
 QIMG.facilitate=['img/room-workshop.webp','Four workshop participants sit at two tables, one of them using a wheelchair, looking toward the front of the room. An emergency floor plan is posted on the wall beside a closed door.'];
 QIMG.alone=['img/mobility-alone.webp','An empty office in the evening, dark outside the window, with a knee brace left on the desk chair. In the hallway, a fire alarm light flashes beside a closed stairwell door.'];
 QIMG.boxhall=['img/control-box-hallway.webp','In a narrow hallway leading to the kitchen, a colleague carrying a hot drink steps around a box of printer paper left on the floor.'];
@@ -155,7 +155,7 @@ QIMG.storm=["img/notfire-storm-window.webp","A large window with a long crack br
 QIMG.shelter=["img/notfire-shelter-in-place.webp","Two panels side by side. On the left, a person stands calmly in a room with the door and window closed. On the right, a container lies tipped over in a hallway, spilling a pool of bright liquid that gives off fumes."];
 QIMG.flood=["img/notfire-kitchenette-leak.webp","A kitchenette with a sink set in a long counter. Water runs out from under the sink cabinet and spreads in a wide pool across the floor."];
 QIMG.icy=["img/notfire-icy-roads.webp","Seen through a wide window, a road glazed with ice curves between snow-covered lawns and trees. A single car sits in a parking area beside it."];
-QIMG.shout=["img/coffee-visitor-shouting.webp","At a reception desk, a visitor leans forward and shouts, stepping toward a staff member who is seated at her laptop with a desk phone beside her."];
+QIMG.shout=["img/coffee-agitated-visitor.webp","In an office, an agitated visitor, drawn as a plain outline, shouts with both hands raised. The visitor stands between the desk, where a laptop sits open at an empty chair, and the door."];
 QIMG.bombcheck=["img/threats-checklist.webp","A clipboard holding a blank checklist with four empty tick boxes."];
 QIMG.bomborder=["img/threats-order-steps.webp","Three pages in a row."];
 QIMG.boxsusp=["img/threats-box-hallway.webp","A taped cardboard box sits on the floor against the wall of an empty office hallway, between two closed doors."];
@@ -203,7 +203,7 @@ const L21=()=>[ // Compare → Explain → Transfer
  MSN(['cords'])];
 
 const L22=()=>[ // Problem → Model → Solve
- Object.assign(UST('u-control'),{simg:['img/control-cord-walkway.webp','In an open office, a colleague carrying a folder catches her foot on a power cord that runs across the walkway from the shared printer to the desks.']}),
+ Object.assign(UST('u-control'),{simg:['img/hazmgmt-13-cord-fixes.webp','In an open office, a colleague stands with a hand on their chin, looking down at a power cord that runs across the walkway from the shared printer to the desks.']}),
  teachS('u-control',0,1,2),teachS('u-control',1,2,2),
  {type:'model',kicker:'Watch an expert weigh the options',title:'Three fixes for the printer cord',text:"Your team suggests three fixes. Here's how an expert sizes up each one against the hierarchy of controls.",
   steps:[{img:'l22demo1',act:'Move the printer so no cord crosses the walkway.',cue:"Elimination. The hazard is gone, so no one has to remember anything. This is the strongest fix."},

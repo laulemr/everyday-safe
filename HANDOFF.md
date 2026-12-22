@@ -740,4 +740,34 @@ No pictures remain on the fix list.
 
 All 373 pictures reviewed. Fixed: the five Lesson 1.3 fire pictures (angry eyebrows, green patch on the head, skin tone now the same in all five); smiles removed in `entrance911`, `mob4` and `medical-05-lobby-collapse`; blank edge strip in `alerts-red-x` and `l34-demo-4`; `threats-01-bomb-call` now matches `threats-02`.
 
-About 30 old grey pictures are still named in the code but are not shown on any of the 408 review screens. They can be removed in a clean-up.
+The 29 old grey pictures still named in the code were replaced with their current-style equivalents and the old files removed. They were not shown on any of the 408 review screens. The files can be recovered from git history (commit 1b5d694).
+
+- `intro-evac2` → `l11-demo-2`
+- `intro-mobility` → `mobility-05-lobby-wait`
+- `intro-mobility2` → `mobility-05-lobby-wait`
+- `s-mobility` → `mob1`
+- `unwell` → `faint`
+- `stair4` → `l11-demo-2`
+- `push2` → `l11-demo-3`
+- `q-crutches` → `mobq1`
+- `outside2` → `l11-demo-5`
+- `plan2` → `room-workshop`
+- `missing2` → `missing3`
+- `levels2` → `evac-04-mainfloor`
+- `l-mobility1` → `mobility-05-lobby-wait`
+- `l-mobility0` → `mob3`
+- `grab` → `l11-demo-1`
+- `escalator3` → `escalator-faster`
+- `escalator-story` → `escalator-faster`
+- `bf923fc8ed` → `room-banner-heater`
+- `d457568d9c` → `room-workshop`
+- `d60cbaae9f` → `hazards-08-storage-room`
+- `callsec` → `mobility-06-sam-call`
+- `coffee-visitor-shouting` → `coffee-agitated-visitor`
+- `mobq4` → `mobility-06-sam-call`
+- `room-story` → `room-banner-heater`
+- `room-hazards` → `hazards-f01-copy-storage-room`
+- `fire-story` → `fire-intro`
+- `thinking` → `emergprep-09-hazard-question`
+- `smoke-stair` → `smoke-stair2`
+- `control-cord-walkway` → `hazmgmt-13-cord-fixes`

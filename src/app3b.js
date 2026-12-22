@@ -89,7 +89,7 @@ QIMG.firedoor=['img/fire-door.webp','A colleague pulls the copy room door closed
 QIMG.firepull=['img/fire-pull.webp','A colleague pulls down the handle of a red fire alarm pull station on the wall.'];
 QIMG.firecall=['img/fire-call.webp','A colleague stands in the corridor on a mobile phone, pointing back at the closed copy room door. Smoke seeps from under the door.'];
 QIMG.firestairs=['img/fire-stairs.webp','A colleague walks down an emergency stairwell, holding the handrail.'];
-INTROIMG.mobility=['img/intro-mobility2.webp','A colleague pushes a teammate in a wheelchair past the stairwell door to the elevator lobby, marked with a wheelchair sign.'];
+INTROIMG.mobility=['img/mobility-05-lobby-wait.webp','In the elevator lobby, three colleagues sit together on a bench, looking serious. A pair of crutches leans between them. The stairwell door is closed.'];
 QIMG.escalator=['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'];
 QIMG.smokestair=['img/smoke-stair2.webp','A closed stairwell door in a corridor. Grey smoke fills the door\'s window and seeps out underneath.'];
 QIMG.missing=['img/missing3.webp','A group of colleagues gathers on a transit platform beside a sign with a group-of-people symbol. One colleague faces the group, counting on her fingers.'];
@@ -97,18 +97,18 @@ QIMG.route3f=['img/route-3f.webp','An empty meeting room with the chairs pushed 
 delete INTROIMG.room;
 QIMG.extinguisher=['img/extinguisher-q.webp','A small flame rises from a wastebasket beside a photocopier. A fire extinguisher hangs on the wall nearby.'];
 QIMG.kitchfire=['img/kitchenette-fire.webp','Flames and smoke rise from a toaster on the counter of an empty office kitchenette. The door to the corridor stands open.'];
-QIMG.unwell=['img/unwell.webp','A participant sits on a stool looking unwell while a colleague stands nearby, concerned.'];
+QIMG.unwell=['img/faint.webp','In a meeting room with chairs in a half circle, a participant sits bent forward with a hand to their forehead. The person beside them offers a glass of water.'];
 QIMG.deskrow=['img/deskrow-illustration.webp','A row of five identical desks. The lamp on the middle desk is switched on.'];
 QIMG.mob1=['img/mob1.webp','A colleague on crutches talks with her manager in an office with the door closed.'];
-QIMG.thinking=['img/thinking.webp','A colleague at their desk pauses to think, surrounded by question marks.'];
+QIMG.thinking=['img/emergprep-09-hazard-question.webp','In an office, a colleague stands with a hand on her chin, looking down at a cord that runs across the floor from a wall outlet to the desk.'];
 QIMG.gear=['img/desk-find.webp','A desk seen from above with a keyboard, a mug and a notebook, and four blank location pins around it.'];
 QIMG.mob2=['img/mob2.webp','A Floor Warden in a red cap and red vest, holding a clipboard, introduces a colleague on crutches to the two coworkers who will help her.'];
 QIMG.mob3=['img/mob3.webp','As the alarm sounds, a colleague on crutches walks with her two helpers toward the elevator lobby.'];
 QIMG.mob4=['img/mob4.webp','In the elevator lobby, under a blue wheelchair sign, the colleague sits on a bench with her crutches beside her. Her two helpers sit with her, waiting for responders.'];
 QIMG.mobq2=['img/mobq2.webp','A colleague on crutches stands thinking in a corridor beside an open office door.'];
-QIMG.mobq4=['img/mobq4.webp','Working late, a colleague with crutches and a knee brace is alone in the office as the alarm sounds, near the stairwell door.'];
+QIMG.mobq4=['img/mobility-06-sam-call.webp','In an office at night, a colleague on crutches with a foot brace stands by his desk talking on a phone while a fire alarm flashes on the wall. No one else is in the room.'];
 QIMG.mobq1=['img/mobq1.webp','A colleague on crutches stands between a closed stairwell door and a wall calendar with a block of weeks shaded, looking unsure.'];
-QIMG.grab=['img/grab.webp','The alarm bell rings. A colleague, still on the phone, hurries away from the desk, grabbing a winter coat.'];
+QIMG.grab=['img/l11-demo-1.webp','Under a flashing red alarm light, Priya stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk.'];
 const MS=(m,img)=>{const s=MBY(m).steps.find(x=>x.img===img); return s?Object.assign({},s):null;};
 const teachS=(src,k,n,of)=>({type:'teach',c:LEARN[src][k],vkey:src+'-'+k,n,of});
 const bridgeS=(n,titles)=>({type:'bridge',nq:n,titles});
@@ -126,7 +126,7 @@ const L11=()=>[
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Priya's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Stairs only, main floor exit, upper LRT platform, then wait for the All Clear."},
  bridgeS(5,['Stairs, not elevators','Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
- {type:'story',alarm:1,simg:['img/escalator-story.webp','Two colleagues stop near the escalators and look up as a wall alarm sounds. One reaches toward the escalators.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues near the escalators when the alarm sounds. Things don't go to plan."},
+ {type:'story',alarm:1,simg:['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues near the escalators when the alarm sounds. Things don't go to plan."},
  MS('evac','escalator'),MS('evac','smokestair'),MS('evac','quiet'),MS('evac','missing'),
  {type:'order',img:'route3f',q:"New situation: you're in a 3rd-floor meeting room when the alarm sounds. Put your whole route in order, on your own.",items:EVAC,fb:"Same route from anywhere in ESQ. Smoke in your stairwell? Use another one or a crossover section."}];
 const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?'2':'3';
@@ -139,7 +139,7 @@ const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?
  if(PLANS[mine].items.some(x=>x[0]==='aed')) steps.push({type:'locate',floor:'mine',kind:'aed',q:"Tap an AED on the {floor}.",list:aedList(mine)});
  else if(PLANS[mine].items.some(x=>x[0]==='noexit')) steps.push({type:'locate',floor:'mine',kind:'noexit',q:"Tap the spot on the {floor} that is NOT a way out during an alarm.",list:[{t:"The red NO EXIT sign: a roll shutter that closes during an alarm",ok:1},{t:"A red EXIT arrow",ok:0},{t:"The blue wheelchair sign",ok:0}]});
  steps.push(MS('plan','deskrow'));
- steps.push({type:'story',simg:['img/unwell.webp','A participant sits on a stool looking unwell while a colleague stands nearby, concerned.'],time:'Wednesday · 1:00 PM',title:'Another floor',text:`You're running a workshop on the ${FLOORS[other].name}, a floor you don't know well. A participant feels unwell.`},
+ steps.push({type:'story',simg:['img/faint.webp','In a meeting room with chairs in a half circle, a participant sits bent forward with a hand to their forehead. The person beside them offers a glass of water.'],time:'Wednesday · 1:00 PM',title:'Another floor',text:`You're running a workshop on the ${FLOORS[other].name}, a floor you don't know well. A participant feels unwell.`},
   {type:'locate',floor:other,kind:'aed',q:"Tap the AED on the {floor} plan.",list:aedList(other),fb:`The red heart with a lightning bolt marks the AED. On the ${FLOORS[other].name}: ${FLOORS[other].aed}. Call 911 first, then ESQ Security, who will bring an AED.`},
   {type:'choice',img:'faint',q:"The participant says they feel faint. Who do you call first?",opts:shuffle([{t:"911, then ESQ Security at 780-428-1541",ok:1,fb:"911 gets help moving. Security brings first aid and the AED, holds an elevator and guides paramedics to your room.",c:"Paramedics are on the way, and Security arrives with the AED and knows exactly which room to bring them to."},{t:"Security first, and let them decide whether to call 911",ok:0,fb:"If someone may need medical help, call 911 first. Then call Security.",c:"Minutes pass before anyone calls for an ambulance."},{t:"Go back to your own floor to get the AED you know",ok:0,fb:"Stay with the person. The AED on this floor is closer, and Security will bring one.",c:"The participant is left alone, and you lose time on a floor you don't know."}])},
   {type:'mission',title:'Now find them for real',text:"A plan only helps if you've walked it. These take a couple of minutes from your desk.",ids:['stairs','aed']});
