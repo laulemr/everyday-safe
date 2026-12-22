@@ -705,3 +705,13 @@ Redo wanted: `l44-demo-2` (the supervisor looks angry at someone refusing unsafe
 `lunchroom`, `lunchroom2` to `4` and `report5` placed (Lesson 3.1). The eyebrows of Sam and the helper were redrawn in all five, from angry to concerned. The same edit was made to `l44-demo-2` (also: lines beside her head removed) and `security-04-hallway-threat`, so those two no longer need a redo for expression. Do not use the ChatGPT originals of these seven.
 
 62 pictures remain, batches 10 to 16.
+
+## Final fixes, batch 10: people doing something that looked wrong (2026-12-22)
+
+New pictures placed: `allclear`, `escalator-faster`, `mobility-05-lobby-wait`, `rights-08-still-swaying`, `threats-03-coworkers-ask`. Alt text updated.
+
+Not used, because the new scene no longer fitted the question: `incidents-34` (no injuries), `mobility-04` (walking to the elevator, which gives the answer away), `mobility-06` (not alone, no crutches) and `mobility-07` (would not match 06). The earlier versions were edited instead: smiles removed; in `mobility-04` the stairwell door is now closed and the alarm looks like an alarm; in `incidents-34` the spine drawings are gone.
+
+Redo wanted: `missing3` (new version is indoors, not at the muster point; the old one, still in the app, shows everyone smiling).
+
+53 pictures remain: `missing3` and batches 11 to 16.
