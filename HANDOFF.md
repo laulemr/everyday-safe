@@ -784,3 +784,5 @@ Source list: project doc `claude/revision-preguntas-feedback.md` (59 items). App
 - `hazmgmt-13` left the 2.2 flow (still in the bank). `alerts-07` moved to 3.5; `late-04` and `late-05` moved to 5.1.
 - The review view appends the whole bank pool after each lesson. Learners do not see those questions in the lesson, so repetition there is not real.
 - The Google review sheet (both tabs and both baselines) matches the app as of this change.
+
+- Lesson 1.1 (2026-12-22): the woman in the demonstration and in "Finish the route" is now **Monica**, not Priya. Priya is only the colleague on crutches in 1.4. Her hand on the stairwell door in `l11-demo-2` was redrawn.

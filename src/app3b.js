@@ -108,7 +108,7 @@ QIMG.mob4=['img/mob4.webp','In the elevator lobby, under a blue wheelchair sign,
 QIMG.mobq2=['img/mobq2.webp','A colleague on crutches stands thinking in a corridor beside an open office door.'];
 QIMG.mobq4=['img/mobility-06-sam-call.webp','In an office at night, a colleague on crutches with a foot brace stands by his desk talking on a phone while a fire alarm flashes on the wall. No one else is in the room.'];
 QIMG.mobq1=['img/mobq1.webp','A colleague on crutches stands between a closed stairwell door and a wall calendar with a block of weeks shaded, looking unsure.'];
-QIMG.grab=['img/l11-demo-1.webp','Under a flashing red alarm light, Priya stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk.'];
+QIMG.grab=['img/l11-demo-1.webp','Under a flashing red alarm light, Monica stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk.'];
 const MS=(m,img)=>{const s=MBY(m).steps.find(x=>x.img===img); return s?Object.assign({},s):null;};
 const teachS=(src,k,n,of)=>({type:'teach',c:LEARN[src][k],vkey:src+'-'+k,n,of});
 const bridgeS=(n,titles)=>({type:'bridge',nq:n,titles});
@@ -116,7 +116,7 @@ const BQ=id=>QB[id]?toItem(QB[id]):null;
 const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","If the door beeps and stays shut, hold the push bar 15 seconds","Exit at the main floor","Meet at the upper LRT platform","Wait for the All Clear"];
 const FIRE=["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"];
 const L11=()=>[
- {type:'model',kicker:'Demonstrate',title:'Priya gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Priya is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
+ {type:'model',kicker:'Demonstrate',title:'Monica gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Monica is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
   steps:[{img:'l11demo1',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
    {img:'l11demo2',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
    {img:'l11demo3',act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
@@ -124,7 +124,7 @@ const L11=()=>[
    {img:'l11demo5',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
    {img:'l11demo6',act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
- {type:'fade',img:'alarm',q:"Your turn, with help. Finish Priya's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Doors that open right away don't need the 15 seconds."},
+ {type:'fade',img:'alarm',q:"Your turn, with help. Finish Monica's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Doors that open right away don't need the 15 seconds."},
  bridgeS(5,['Stairs, not elevators','Door stays shut? Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
  {type:'story',alarm:1,simg:['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues near the escalators when the alarm sounds. Things don't go to plan."},
  MS('evac','escalator'),MS('evac','smokestair'),MS('evac','quiet'),MS('evac','missing'),
