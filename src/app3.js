@@ -36,15 +36,15 @@ const epiOf=()=>EPIS[WEEK()%EPIS.length];
 function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
   if(Array.isArray(q.img)&&q.img[0]){QIMG['bank-'+q.id]=q.img; b.img='bank-'+q.id;} // optional question image from bank.json: "img":["img/file.webp","alt text"]
   const f=q.format;
-  if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
+  if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
   const d=q[f];
-  if(f==='dialogue') return Object.assign(b,{type:'dialogue',opts:shuffle(d.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')}))});
+  if(f==='dialogue') return Object.assign(b,{type:'dialogue',opts:shuffle(d.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')}))});
   if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),fb:escR(c.fb||'')}))});
   if(f==='order') return Object.assign(b,{type:'order',items:d.steps.map(escR),extra:d.distractor?[escR(d.distractor)]:[],fb:escR(d.fb||'')});
   if(f==='rank') return Object.assign(b,{type:'rank',items:d.items.map(i=>({t:escR(i.t),reason:escR(i.reason||'')}))});
   if(f==='hotspot'){const img=q.id==='plan-09'?['plan',(S.floor||'2')]:q.id==='alerts-f01'&&!b.img?['qv','redx']:null;
-    const opts=shuffle(d.list_alternative).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')}));
-    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',img2:img,opts,fb:escR(d.miss_fb||'')});}
+    const opts=shuffle(d.list_alternative).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')}));
+    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',img2:img,opts,hunt:1,fb:escR(d.miss_fb||'')});}
   if(f==='branching') return Object.assign(b,{type:'branch',title:escR(q.title||''),setup:escR(d.setup||''),nodes:d.nodes.map(n=>({id:n.id,prompt:escR(n.prompt),choices:shuffle(n.choices).map(c=>({t:escR(c.t),consequence:escR(c.consequence||''),next:c.next,good:!!c.good}))})),resolution:escR(d.resolution||'')});
   return null;}
 
@@ -177,10 +177,12 @@ R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.cla
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});
   el.appendChild(box);
   PL.cur.eval=()=>{const o=it.opts[sel], right=it.opts.find(x=>x.ok); $$('.opt',box).forEach((x,k)=>{x.disabled=true; x.setAttribute('aria-pressed','false'); const tx=$('.ot',x);
-      if(it.opts[k].ok){x.classList.add('ok'); tx.insertAdjacentHTML('beforeend',markL(k===sel?'✓ Your choice · best move':'✓ Best move','ok'));} else if(k===sel){x.classList.add('no'); tx.insertAdjacentHTML('beforeend',markL('Your choice','you'));}});
+      if(it.opts[k].ok){x.classList.add('ok'); tx.insertAdjacentHTML('beforeend',markL(k===sel?'✓ Your choice · best move':'✓ Best move','ok'));} else if(k===sel){x.classList.add(o.mid?'ok':'no'); tx.insertAdjacentHTML('beforeend',o.mid?markL('Your choice · works too','ok'):markL('Your choice','you'));}});
     const cq=x=>x.c||CONSEQ[x.t.replace(/<[^>]+>/g,'')]||'';
     const youC=cq(o), bestC=cq(right);
     if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">What happens</p><p>${youC||o.fb||it.fb||''}</p></div>${youC&&(o.fb||it.fb)?`<p class="why"><b>Why it works:</b> ${o.fb||it.fb}</p>`:''}`};
+    if(o.mid) return {ok:true,title:'That works',body:`<div class="cq good"><p class="lab">You chose: ${o.t}</p><p>${youC||o.fb||''}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
+      <div class="cq good"><p class="lab">An even stronger move: ${right.t}</p><p>${bestC||right.fb||''}</p></div>`};
     return {ok:false,title:'What would happen',body:`<div class="cq"><p class="lab">You chose: ${o.t}</p><p>${youC||o.fb||''}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
       <div class="cq good"><p class="lab">A stronger move: ${right.t}</p><p>${bestC||right.fb||''}</p></div>`};};
   const ev=PL.cur.eval;};
@@ -192,7 +194,7 @@ R.multi=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend','<p class="hint
     $$('.opt',box).forEach((x,k)=>{const on=x.getAttribute('aria-pressed')==='true', o=it.opts[k]; x.disabled=true; x.setAttribute('aria-pressed','false'); const tx=$('.ot',x);
       if(o.ok){x.classList.add('ok'); if(on) nR++; else exact=false; tx.insertAdjacentHTML('beforeend',markL(on?'✓ You chose this · counts':'✓ Also counts','ok'));} else if(on){x.classList.add('no'); exact=false; tx.insertAdjacentHTML('beforeend',markL("You chose this · doesn't count",'you'));} else nR++;
       if(o.fb&&(on||o.ok)) fbs.push(`<li><b>${o.t}</b>: ${o.fb}</li>`);});
-    return {ok:exact,right:nR,of:it.opts.length,title:exact?"That's right":'Almost',body:`${it.fb?`<p>${it.fb}</p>`:''}${fbs.length?`<ul>${fbs.join('')}</ul>`:''}`};};};
+    return {ok:exact,right:nR,of:it.opts.length,title:exact?"That's right":'Almost',body:`${it.hunt&&exact?'<p>You found them all.</p>':it.fb?`<p>${it.fb}</p>`:''}${fbs.length?`<ul>${fbs.join('')}</ul>`:''}`};};};
 R.order=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend',`<p class="hint">Tap the steps in order.${it.extra&&it.extra.length?` ${it.extra.length===1?'One step doesn\'t':'Some steps don\'t'} belong.`:''} Tap a placed step to send it back.</p>`);
   const n=it.items.length; const tiles=shuffle(it.items.map((t,k)=>({t,k})).concat((it.extra||[]).map((t,k)=>({t,k:n+k})))); let seq=[];
   const ans=document.createElement('div'); ans.className='answer'; ans.dataset.empty='Your order appears here'; ans.setAttribute('role','group'); ans.setAttribute('aria-label','Your order');

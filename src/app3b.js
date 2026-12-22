@@ -113,7 +113,7 @@ const MS=(m,img)=>{const s=MBY(m).steps.find(x=>x.img===img); return s?Object.as
 const teachS=(src,k,n,of)=>({type:'teach',c:LEARN[src][k],vkey:src+'-'+k,n,of});
 const bridgeS=(n,titles)=>({type:'bridge',nq:n,titles});
 const BQ=id=>QB[id]?toItem(QB[id]):null;
-const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","Hold the push bar 15 seconds","Exit at the main floor","Meet at the upper LRT platform","Wait for the All Clear"];
+const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","If the door beeps and stays shut, hold the push bar 15 seconds","Exit at the main floor","Meet at the upper LRT platform","Wait for the All Clear"];
 const FIRE=["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"];
 const L11=()=>[
  {type:'model',kicker:'Demonstrate',title:'Priya gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Priya is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
@@ -124,8 +124,8 @@ const L11=()=>[
    {img:'l11demo5',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
    {img:'l11demo6',act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
- {type:'fade',img:'alarm',q:"Your turn, with help. Finish Priya's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Stairs only, main floor exit, upper LRT platform, then wait for the All Clear."},
- bridgeS(5,['Stairs, not elevators','Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
+ {type:'fade',img:'alarm',q:"Your turn, with help. Finish Priya's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Doors that open right away don't need the 15 seconds."},
+ bridgeS(5,['Stairs, not elevators','Door stays shut? Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
  {type:'story',alarm:1,simg:['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues near the escalators when the alarm sounds. Things don't go to plan."},
  MS('evac','escalator'),MS('evac','smokestair'),MS('evac','quiet'),MS('evac','missing'),
  {type:'order',img:'route3f',q:"New situation: you're in a 3rd-floor meeting room when the alarm sounds. Put your whole route in order, on your own.",items:EVAC,fb:"Same route from anywhere in ESQ. Smoke in your stairwell? Use another one or a crossover section."}];
@@ -142,7 +142,7 @@ const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?
  steps.push({type:'story',simg:['img/faint.webp','In a meeting room with chairs in a half circle, a participant sits bent forward with a hand to their forehead. The person beside them offers a glass of water.'],time:'Wednesday · 1:00 PM',title:'Another floor',text:`You're running a workshop on the ${FLOORS[other].name}, a floor you don't know well. A participant feels unwell.`},
   {type:'locate',floor:other,kind:'aed',q:"Tap the AED on the {floor} plan.",list:aedList(other),fb:`The red heart with a lightning bolt marks the AED. On the ${FLOORS[other].name}: ${FLOORS[other].aed}. Call 911 first, then ESQ Security, who will bring an AED.`},
   {type:'choice',img:'faint',q:"The participant says they feel faint. Who do you call first?",opts:shuffle([{t:"911, then ESQ Security at 780-428-1541",ok:1,fb:"911 gets help moving. Security brings first aid and the AED, holds an elevator and guides paramedics to your room.",c:"Paramedics are on the way, and Security arrives with the AED and knows exactly which room to bring them to."},{t:"Security first, and let them decide whether to call 911",ok:0,fb:"If someone may need medical help, call 911 first. Then call Security.",c:"Minutes pass before anyone calls for an ambulance."},{t:"Go back to your own floor to get the AED you know",ok:0,fb:"Stay with the person. The AED on this floor is closer, and Security will bring one.",c:"The participant is left alone, and you lose time on a floor you don't know."}])},
-  {type:'mission',title:'Now find them for real',text:"A plan only helps if you've walked it. These take a couple of minutes from your desk.",ids:['stairs','aed']});
+  {type:'mission',title:'Now find them for real',text:"The walk makes the plan easier to remember. These take a couple of minutes from your desk.",ids:['stairs','aed']});
  return steps.filter((s,i,a)=>s&&a.indexOf(s)===i);};
 const L13=()=>[
  {type:'model',kicker:'Demonstrate',title:'Jae finds a fire',text:"Monday, 3:05 PM. Walking past the copy room, Jae sees smoke and a small flame coming from a recycling bin. Here's the approved response.",

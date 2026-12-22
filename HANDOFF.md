@@ -771,3 +771,16 @@ The 29 old grey pictures still named in the code were replaced with their curren
 - `thinking` → `emergprep-09-hazard-question`
 - `smoke-stair` → `smoke-stair2`
 - `control-cord-walkway` → `hazmgmt-13-cord-fixes`
+
+## Corrections to questions and feedback (2026-12-22)
+
+Source list: project doc `claude/revision-preguntas-feedback.md` (59 items). Applied: everything Laura can decide plus form fixes. Not applied: items that change a procedure and need ESQ Security, HSE, HR, IST or building management (1, 3-14, 17-21, 24, 36, 37, 39, 42, 45, 57), and 59 (skip-ahead), which is a new feature.
+
+- **New option flag `mid`** (bank options and built-in options): the option works, but another is stronger. It shows "That works" and "An even stronger move", counts as right, and is not repeated. Used in `care-24`, `psych-15`, `psych-27`, `psych-39`, lesson 2.1 (Floor Warden) and 5.1 (phone a friend).
+- **`hunt`** (set by `toItem` for `hotspot`): "You found them all." replaces `miss_fb` when every answer is right.
+- Feedback no longer starts with "Right.", "Correct.", "Yes." or a redundant "No.". Keep it that way: the screen already says it.
+- `CONSEQ` and `CQM` are keyed by exact option text. Change an option, change its key.
+- Dialogues: the right answer is no longer the longest one. Two-option questions in the lessons have a third, believable option.
+- `hazmgmt-13` left the 2.2 flow (still in the bank). `alerts-07` moved to 3.5; `late-04` and `late-05` moved to 5.1.
+- The review view appends the whole bank pool after each lesson. Learners do not see those questions in the lesson, so repetition there is not real.
+- The Google review sheet (both tabs and both baselines) matches the app as of this change.
