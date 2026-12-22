@@ -536,3 +536,7 @@ Laura decided the course will be delivered as a SCORM package, so progress is ke
 ## Fire-lesson pictures replaced (2026-12-22)
 
 Batch 2 of `claude/image-prompts-remaining.md`: `faint`, `fire-intro`, `fire-door`, `fire-pull`, `fire-call`, `fire-stairs`, `desk-find`, `extinguisher-q` and `kitchenette-fire` replaced with new versions in the target style (Lessons 1.2 and 1.3), with new alt text. The first try was sent back because Jae was smiling at the fire, `fire-door` had a second flame at the door handle, and `faint` showed a tool workshop. 84 pictures remain.
+
+## Lesson 1.4 pictures replaced (2026-12-22)
+
+Batch 3 of `claude/image-prompts-remaining.md`: `mob1` to `mob4`, `mobq1`, `mobq2` replaced with new versions in the target style, with new alt text. The Floor Warden is now in a red cap and vest and the rescue location has a blue wheelchair sign, matching the app's text. Flagged to Laura for a possible redo: `mob3` (everyone smiling during an alarm; the second helper is a different person from `mob2`) and `mobq1` (the calendar has no shaded six-week block). 78 pictures remain.
