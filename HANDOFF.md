@@ -577,3 +577,11 @@ Batch 7: `lunchroom` to `lunchroom4`, `report5`, `kitchenette`, `ambulance2`, `a
 Batch 8: `coffee-call`, `coffee-say`, `coffee-detail`, `coffee-lock` and `security-07-lock-office` replaced with new versions in the target style, with new alt text. The visitor in the four coffee pictures is drawn as a blank outline figure; Laura has been asked whether that is intended, because other Lesson 3.2 pictures show the visitor as a man in a yellow shirt. Flagged for a redo: `coffee-call` (wedge-shaped mouth on the outline figure) and `coffee-lock` (colleague smiles during the 911 call; finer, more detailed style than the rest).
 
 48 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 9 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`.
+
+## Batch 9 pictures (2026-12-22)
+
+Three questions that had only a built-in line drawing or nothing now have pictures: `l13-help-station` (Lesson 1.3 help station, `QIMG.helpstation`), `l34-north-campus` (Lesson 3.4 North Campus alert, `QIMG.campus`) and `rights-01-broken-chair` (Lesson 4.3, `img` field added to rights-01 in the bank). `incidents-30`, `incidents-31` and `incidents-f02` (Lesson 3.6) replaced: they are now set in a meeting room, not a tool workshop. New alt text for all six.
+
+The real look of an ESQ help station is not confirmed. The source documents give locations but no colour or description; the earlier built-in drawing was blue. Check against a real one when photos are taken.
+
+42 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 10 to 16 (the 36 demonstration pictures) and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`.
