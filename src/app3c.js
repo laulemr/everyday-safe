@@ -108,6 +108,11 @@ QIMG.l24demo2=["img/l24-demo-2.webp","Dark storm clouds, rain and bending trees 
 QIMG.l24demo3=["img/l24-demo-3.webp","An office with its door closed and its window shut, the blind half down. A laptop on the desk shows a large bell alert."];
 QIMG.l24demo4=["img/l24-demo-4.webp","Water drips from a stained ceiling tile into a puddle on the floor. Beside it, a desk phone is off the hook, and the power bar under the desk is unplugged."];
 QIMG.l24demo5=["img/l24-demo-5.webp","Through an office window, a car sits at an angle on an icy, snow-covered road. Inside, a coat hangs on a hook and a bag sits beside the desk."];
+QIMG.l34demo1=["img/l34-demo-1.webp","A desktop computer on a desk. A gold alert with a large bell fills the whole screen."];
+QIMG.l34demo2=["img/l34-demo-2.webp","A round loudspeaker on a corridor ceiling, with sound waves spreading out from it."];
+QIMG.l34demo3=["img/l34-demo-3.webp","Four objects in a row: a mobile phone showing a bell, an envelope, a web browser window and a megaphone."];
+QIMG.l34demo4=["img/l34-demo-4.webp","The bottom right corner of a computer screen. The last icon in the taskbar is a small bell with a green check on it."];
+QIMG.l34demo5=["img/l34-demo-5.webp","An envelope with a check mark on it, beside a web browser window with a check mark on a green banner."];
 QIMG.helpstation=['img/l13-help-station.webp','A help station on a corridor wall: a small panel with a speaker and one large button.'];
 QIMG.campus=['img/l34-north-campus.webp','A bell rings over a university campus with a clock tower. In front, a laptop and a smartphone with blank screens sit on a desk.'];
 QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];
@@ -135,7 +140,7 @@ QIMG.bombcheck=["img/threats-checklist.webp","A clipboard holding a blank checkl
 QIMG.bomborder=["img/threats-order-steps.webp","Three pages in a row."];
 QIMG.boxsusp=["img/threats-box-hallway.webp","A taped cardboard box sits on the floor against the wall of an empty office hallway, between two closed doors."];
 QIMG.channels=["img/alerts-channels.webp","Three ways a message can reach you, side by side: a laptop, a smartphone and an envelope."];
-QIMG.redx=["img/alerts-red-x.webp","A computer monitor. In the bottom-right corner of the screen, a bell icon labelled Alertus has a red X beside it."];
+QIMG.redx=["img/alerts-red-x.webp","The bottom right corner of a computer screen. The last icon in the taskbar is a small bell with a red X on it."];
 QIMG.over=["img/alerts-over-phone.webp","A smartphone with a large question mark on its screen."];
 QIMG.boxfell=["img/report-box-fell.webp","A storage room with shelves full of boxes. One taped box sits on the floor in front of the shelves."];
 QIMG.chairfell=["img/report-broken-chair.webp","In an office, a colleague sits on the floor laughing beside an office chair. One of the chair's wheels has snapped off and lies on the floor."];
@@ -260,11 +265,11 @@ const L33=()=>[ // Compare → Explain → Transfer
 
 const L34=()=>[ // guided software walkthrough
  {type:'model',kicker:'Walk through it',title:'Where alerts reach you',text:"U of A Protective Services sends emergency alerts several ways. Here's which ones reach you, and where.",
-  steps:[{act:'At ESQ, on your U of A computer: a full-screen Alertus message.',cue:"Alertus and the PA system are used only for incidents that affect ESQ."},
-   {act:"In the building: a spoken message on the public address (PA) system.",cue:"PA is the building's speaker system."},
-   {act:'Anywhere: the MyUAlberta app, your U of A email, the U of A website and X.',cue:"These cover every campus. Install the app so alerts reach you away from ESQ."},
-   {act:'Check the Alertus icon at the bottom right of your screen. A green check means it works.',cue:"A red X often means you're on Wi-Fi or the wrong VPN setting. Log an IST ticket."},
-   {act:"When it's over, the update comes by email or on the U of A website.",cue:"No one calls each desk, and the icon colour has nothing to do with the emergency."}]},
+  steps:[{img:'l34demo1',act:'At ESQ, on your U of A computer: a full-screen Alertus message.',cue:"Alertus and the PA system are used only for incidents that affect ESQ."},
+   {img:'l34demo2',act:"In the building: a spoken message on the public address (PA) system.",cue:"PA is the building's speaker system."},
+   {img:'l34demo3',act:'Anywhere: the MyUAlberta app, your U of A email, the U of A website and X.',cue:"These cover every campus. Install the app so alerts reach you away from ESQ."},
+   {img:'l34demo4',act:'Check the Alertus icon at the bottom right of your screen. A green check means it works.',cue:"A red X often means you're on Wi-Fi or the wrong VPN setting. Log an IST ticket."},
+   {img:'l34demo5',act:"When it's over, the update comes by email or on the U of A website.",cue:"No one calls each desk, and the icon colour has nothing to do with the emergency."}]},
  BQ('alerts-f01'),
  MI('alerts',0),MI('alerts',1),MI('alerts',3),
  {type:'story',time:'New situation',title:'Working from home',text:"It's a home day, and you're on your personal laptop."},

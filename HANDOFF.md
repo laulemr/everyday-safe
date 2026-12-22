@@ -603,3 +603,11 @@ Batch 11 (`L22-demo-1` to `L22-demo-4`) was not placed. In 3 and 4 the cord runs
 Batch 12: "It's not a fire. What now?" now has one picture per step, `l24-demo-1` to `l24-demo-5`, wired as `QIMG.l24demoN`. Optional redo: in `l24-demo-2` the three colleagues look stern (frowns, crossed arms); calm and attentive would suit the step better.
 
 31 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 25 demonstration pictures (Lesson 2.2 redo, Batches 13 to 16) and the four small fixes.
+
+## Demonstration pictures: Lesson 3.4, and the red X (2026-12-22)
+
+Batch 13: "Where alerts reach you" now has one picture per step, `l34-demo-1` to `l34-demo-5`, wired as `QIMG.l34demoN`.
+
+`alerts-red-x` was made from `l34-demo-4` by swapping the green check for a red X, so the two states of the icon match. It no longer has the word "Alertus" in it, and its alt text was updated. To confirm with IST or Security: the real Alertus icon may not be a bell.
+
+25 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 20 demonstration pictures (Lesson 2.2 redo, Batches 14 to 16) and three small fixes (`threats-04-two-calls`, `medical-05-lobby-collapse`, `badge-field5`).
