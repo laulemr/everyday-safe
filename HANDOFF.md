@@ -571,3 +571,9 @@ Not placed: `psych-02-bullying-shadow`. The only darker-skinned person in the ne
 Batch 7: `lunchroom` to `lunchroom4`, `report5`, `kitchenette`, `ambulance2`, `aed2` and `spill2` replaced with new versions in the target style, with new alt text. Flagged for a redo: `lunchroom3` (Sam smiles during the 911 call; the helper smiles in all four lunchroom pictures) and `report5` (the person who was unresponsive stands beside the desk, well again).
 
 53 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 8 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`.
+
+## Lesson 3.2 pictures replaced (2026-12-22)
+
+Batch 8: `coffee-call`, `coffee-say`, `coffee-detail`, `coffee-lock` and `security-07-lock-office` replaced with new versions in the target style, with new alt text. The visitor in the four coffee pictures is drawn as a blank outline figure; Laura has been asked whether that is intended, because other Lesson 3.2 pictures show the visitor as a man in a yellow shirt. Flagged for a redo: `coffee-call` (wedge-shaped mouth on the outline figure) and `coffee-lock` (colleague smiles during the 911 call; finer, more detailed style than the rest).
+
+48 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 9 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`.

@@ -2622,10 +2622,10 @@ const CQM={
   for(const [m,byI] of Object.entries(CQM)){const mod=MBY(m); if(!mod) continue;
     for(const [i,map] of Object.entries(byI)){const s=mod.steps[+i]; if(!s||!s.opts) continue; s.opts.forEach(o=>{const c=map[strip(o.t)]; if(c&&!o.c) o.c=c;});}}})();
 
-QIMG.coffeecall=['img/coffee-call.webp','At her desk, a colleague calmly calls on the desk phone while a visitor standing nearby shouts and gestures at her.'];
-QIMG.coffeesay=['img/coffee-say.webp','Seated at her desk, a colleague speaks calmly into the phone, beside a floor plan with her suite highlighted, while a visitor nearby keeps shouting.'];
-QIMG.coffeedetail=['img/coffee-detail.webp','Still on the phone at her desk, a colleague stays calm and keeps the conversation casual while the shouting visitor stands between her desk and the open office door.'];
-QIMG.coffeelock=['img/coffee-lock.webp','A colleague has locked herself in an office and calls for help, while in the hallway outside the visitor shouts at the locked door and another colleague steers coworkers away down the corridor.'];
+QIMG.coffeecall=['img/coffee-call.webp','At a front desk, a colleague calmly makes a call on the desk phone. A visitor, drawn as a plain outline, leans over the desk with one arm raised.'];
+QIMG.coffeesay=['img/coffee-say.webp','The colleague speaks calmly into the phone, with a cup of coffee in her speech bubble. The visitor still leans over the desk with one arm raised.'];
+QIMG.coffeedetail=['img/coffee-detail.webp','Still on the phone, the colleague stays calm. The visitor now stands between her desk and the open door, one arm raised.'];
+QIMG.coffeelock=['img/coffee-lock.webp','Seen through the window of a closed office door, the colleague is on the phone inside. The visitor stands outside the door with one arm raised, while another colleague leads two coworkers away down the corridor.'];
 STORYIMG.coffee=["img/coffee-agitated-visitor.webp","In an office, an agitated visitor shouts with both hands raised. He stands between the desk, where a laptop sits open at an empty chair, and the door."];
 QIMG.visitor=STORYIMG.coffee;
 QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor shouts with both hands raised, standing beside a small table with a desk phone on it."];
