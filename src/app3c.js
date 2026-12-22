@@ -129,6 +129,10 @@ QIMG.l51demo2=["img/l51-demo-2.webp","Marco looks up from his desk toward his su
 QIMG.l51demo3=["img/l51-demo-3.webp","At night, Marco talks on the desk phone and looks up at the wall clock."];
 QIMG.l51demo4=["img/l51-demo-4.webp","Seen from a lobby at night, two sets of footprints run side by side along the sidewalk toward a car parked under a street lamp."];
 QIMG.l51demo5=["img/l51-demo-5.webp","At night, a red alarm light flashes above a building entrance. Marco stands outside in his coat, talking on his mobile phone."];
+QIMG.l22demo1=["img/l22-demo-1.webp","A printer stands against a hallway wall, right beside its outlet, with a short cord. The walkway is clear."];
+QIMG.l22demo2=["img/l22-demo-2.webp","A printer on one side of a hallway is plugged into an outlet on the other side. A yellow cord protector covers the cord across the walkway."];
+QIMG.l22demo3=["img/l22-demo-3.webp","A printer's bare cord crosses a hallway to an outlet on the other side. A yellow caution sign stands beside the cord."];
+QIMG.l22demo4=["img/l22-demo-4.webp","Three panels climb like stairs, with an arrow pointing up. The caution sign is lowest, the cord protector is in the middle, and the printer beside its outlet is at the top, framed in gold."];
 QIMG.helpstation=['img/l13-help-station.webp','A help station on a corridor wall: a small panel with a speaker and one large button.'];
 QIMG.campus=['img/l34-north-campus.webp','A bell rings over a university campus with a clock tower. In front, a laptop and a smartphone with blank screens sit on a desk.'];
 QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];
@@ -202,10 +206,10 @@ const L22=()=>[ // Problem → Model → Solve
  Object.assign(UST('u-control'),{simg:['img/control-cord-walkway.webp','In an open office, a colleague carrying a folder catches her foot on a power cord that runs across the walkway from the shared printer to the desks.']}),
  teachS('u-control',0,1,2),teachS('u-control',1,2,2),
  {type:'model',kicker:'Watch an expert weigh the options',title:'Three fixes for the printer cord',text:"Your team suggests three fixes. Here's how an expert sizes up each one against the hierarchy of controls.",
-  steps:[{act:'Move the printer so no cord crosses the walkway.',cue:"Elimination. The hazard is gone, so no one has to remember anything. This is the strongest fix."},
-   {act:'Cover the cord with a rubber cord protector strip.',cue:"Engineering. It separates feet from the cord, but the cord is still there. A good backup if the printer can't move."},
-   {act:'Put up a bright "Watch your step" sign.',cue:"Administrative. It relies on people noticing and remembering. Two people have already tripped, so a sign alone isn't enough."},
-   {act:'Pick the highest one you can, then reassess.',cue:"Walk the route again with the fix in place. Is the walkway clear now? Then the risk is acceptable."}]},
+  steps:[{img:'l22demo1',act:'Move the printer so no cord crosses the walkway.',cue:"Elimination. The hazard is gone, so no one has to remember anything. This is the strongest fix."},
+   {img:'l22demo2',act:'Cover the cord with a rubber cord protector strip.',cue:"Engineering. It separates feet from the cord, but the cord is still there. A good backup if the printer can't move."},
+   {img:'l22demo3',act:'Put up a bright "Watch your step" sign.',cue:"Administrative. It relies on people noticing and remembering. Two people have already tripped, so a sign alone isn't enough."},
+   {img:'l22demo4',act:'Pick the highest one you can, then reassess.',cue:"Walk the route again with the fix in place. Is the walkway clear now? Then the risk is acceptable."}]},
  BQ('hazmgmt-13'),
  ...workedSteps('u-control').map((s,i)=>i===0?Object.assign(s,{simg:QIMG.boxhall}):Object.assign(s,{img:'boxhall'})),
  {type:'story',simg:['img/hazmgmt-f01-top-shelf.webp','A colleague looks down at a dented box lying on the floor in front of a tall open storage cabinet. The cabinet\'s shelves hold more boxes, with a gap on the top shelf where one is missing.'],time:'New case',title:'The top shelf',text:"A box slid off the top shelf of a tall storage cabinet and landed where a colleague had been standing a second earlier. Nobody was hurt. Your turn to be the expert."},

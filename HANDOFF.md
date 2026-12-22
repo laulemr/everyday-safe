@@ -653,3 +653,11 @@ When placing them: check that alt text still fits (several scenes change place o
 All nine pictures placed. Every person who yells or threatens is now a plain outline (Lessons 2.3, 3.2 and 5.2), and the alt text says so. `psych-02-bullying-shadow` no longer shows the old peach shadow picture; the file name was kept. Optional redo: in `security-04-hallway-threat` the coworker looks angry; worried would fit better.
 
 113 pictures remain, batches 2 to 16.
+
+## Final fixes, batch 2: printer cord (2026-12-21)
+
+"Three fixes for the printer cord" (Lesson 2.2) now has one picture per step, `l22-demo-1` to `l22-demo-4`. All 11 "Watch it done" screens now have pictures. Laura decided these screens stay as scrolling pages; do not turn them into one step at a time.
+
+109 pictures remain, batches 3 to 16.
+
+Pull request 2 was merged on 2026-12-21 at 5:54 PM Edmonton time, so the live site has the framed layout but none of the pictures added after that.
