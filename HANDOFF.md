@@ -673,3 +673,9 @@ Redo wanted: `entrance911` (the woman at the doors smiles). 102 pictures remain,
 All six placed: `care-20`, `care-21`, `care-22` (the word "Fri" is gone), `care-23`, `care-24` and `care-28`.
 
 Redo wanted: `care-20-venue-stairs` and `care-24-basic-question`, where everyone has the same bright yellow skin. 96 pictures remain, batches 5 to 16.
+
+## Final fixes, batch 5: Priya getting out (2026-12-22)
+
+`alarm3` and `l11-demo-1` to `-6` now show the same Priya with the same pale green coat. The `L11-demo-4` that came back was a copy of picture 2 (opening the stairwell door), so it was not used. `l11-demo-4` is the earlier exit scene with Priya's skin and jacket recoloured to match; the coat is shorter there than in 5 and 6.
+
+89 pictures remain, batches 6 to 16.
