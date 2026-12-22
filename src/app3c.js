@@ -59,7 +59,7 @@ const CQM={
  late:{2:{"Just your name":"Security knows you're in the building, but not where, how to reach you, or when to check on you.",
    "Your name, exact location, phone number and when you'll leave":"If something happens, Security knows exactly where you are and when to check on you."},
   3:{"Head home":"Responders may search the building for you, putting themselves at risk.",
-   "Tell Security you're out":"Responders know you're safe and don't go looking for you."},
+   "Go to the muster point and tell Security you're out":"Responders know you're safe and don't go looking for you."},
   4:{"Ask Security for a Safe Walk":"Someone walks with you to your car. It's free within two blocks.",
    "Stay on the phone with a friend while you walk":"Your friend knows where you are and could call for help. Nobody is with you on the street."},
   5:{"Ask them what they're looking for":"You're now face to face, alone and after hours, with someone who may be up to something.",

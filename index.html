@@ -1412,7 +1412,7 @@ const M=[
   {t:"Your name, exact location, phone number and when you'll leave",ok:1,fb:"Call again if your plans change. Security checks on you hourly."}]},
  {type:'choice',img:'nightalarm',q:"8:30 PM. The alarm sounds and you get out. Now what?",opts:[
   {t:"Head home",fb:"If you checked in but don't report out, responders will assume you're still inside and search for you."},
-  {t:"Tell Security you're out",ok:1,fb:"That stops responders from searching for you."}, {t:"Go to the muster point and wait there",fb:"Right place to go. After hours, tell Security too, since you're on their list as inside.",c:"You're safe, but Security still has you down as inside and may send someone to look."}]},
+  {t:"Go to the muster point and tell Security you're out",ok:1,fb:"That stops responders from searching for you."}, {t:"Go to the muster point and wait there",fb:"Right place to go. After hours, tell Security too, since you're on their list as inside.",c:"You're safe, but Security still has you down as inside and may send someone to look."}]},
  {type:'choice',img:'car',q:"9:05 PM. It's dark and your car is a block away.",opts:[
   {t:"Ask Security for a Safe Walk",ok:1,fb:"It's free within two blocks of ESQ. Call 780-428-1541 or visit the desk, ideally an hour ahead."},
   {t:"Stay on the phone with a friend while you walk",mid:1,fb:"It helps that someone knows where you are. With Safe Walk, someone is there with you."}, {t:"Wait inside until more people are leaving",fb:"After 9 PM that could be a long wait. A Safe Walk gets you there now.",c:"The building is quiet at this hour, so you wait a while and may still walk alone."}]},
@@ -2597,7 +2597,7 @@ const CQM={
  late:{2:{"Just your name":"Security knows you're in the building, but not where, how to reach you, or when to check on you.",
    "Your name, exact location, phone number and when you'll leave":"If something happens, Security knows exactly where you are and when to check on you."},
   3:{"Head home":"Responders may search the building for you, putting themselves at risk.",
-   "Tell Security you're out":"Responders know you're safe and don't go looking for you."},
+   "Go to the muster point and tell Security you're out":"Responders know you're safe and don't go looking for you."},
   4:{"Ask Security for a Safe Walk":"Someone walks with you to your car. It's free within two blocks.",
    "Stay on the phone with a friend while you walk":"Your friend knows where you are and could call for help. Nobody is with you on the street."},
   5:{"Ask them what they're looking for":"You're now face to face, alone and after hours, with someone who may be up to something.",
