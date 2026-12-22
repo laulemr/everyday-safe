@@ -619,3 +619,13 @@ Batch 14: "A cut during setup, start to finish" now has one picture per step, `l
 Redo wanted: `l36-demo-1` (Priya holds the cloth on her left forearm; the bandage in 3 to 5 is on her right) and `l36-demo-2` (one of the two colleagues being kept back looks exactly like Priya, with no injury).
 
 20 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 15 demonstration pictures (Lesson 2.2 redo, Batches 15 and 16) and three small fixes.
+
+## Demonstration pictures: Lesson 4.4 (2026-12-22)
+
+Batch 15: "The swaying shelf: refusing, step by step" now has one picture per step, `l44-demo-1` to `l44-demo-6`. As in Lesson 3.6, the steps come from the bank (`rights-f01`) and the pictures are attached by position.
+
+Edited before placing: in 1 and 2 the speech bubble had a second tail pointing at the supervisor, which made her look like the one refusing (removed); in 5 the motion lines were removed, because the step is about the danger having been dealt with. The files Laura has from ChatGPT do not include these edits.
+
+Redo wanted: `l44-demo-4` (the supervisor crouches right under the leaning, loaded shelf, with the cone on the far side). Optional: `l44-demo-2` (she smiles and seems to wave).
+
+14 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 9 demonstration pictures (Lesson 2.2 redo, Batch 16) and three small fixes.

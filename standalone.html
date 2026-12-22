@@ -2659,6 +2659,12 @@ QIMG.l36demo2=["img/l36-demo-2.webp","A colleague stands in front of the tipped 
 QIMG.l36demo3=["img/l36-demo-3.webp","Priya, her forearm bandaged, sits at a table talking with her supervisor. Both are calm."];
 QIMG.l36demo4=["img/l36-demo-4.webp","Priya, her forearm bandaged, types on a laptop. The screen shows a blank form with a warning triangle at the top."];
 QIMG.l36demo5=["img/l36-demo-5.webp","Priya, a small bandage on her forearm, and a colleague set out chairs. The boxes are stacked neatly against the wall."];
+QIMG.l44demo1=["img/l44-demo-1.webp","A tall storage shelving unit loaded with boxes sways. A supervisor stands beside it with one hand on the frame, looking concerned. A speech bubble from outside the picture shows a warning triangle."];
+QIMG.l44demo2=["img/l44-demo-2.webp","Beside the swaying shelving unit, the supervisor holds a clipboard and listens. A speech bubble from outside the picture shows a raised hand."];
+QIMG.l44demo3=["img/l44-demo-3.webp","A desk phone with its handset lifted, beside a shield with a check mark."];
+QIMG.l44demo4=["img/l44-demo-4.webp","The supervisor crouches to look at the foot of the leaning shelving unit, a clipboard under one arm. A caution cone stands on the other side."];
+QIMG.l44demo5=["img/l44-demo-5.webp","One person's hand passes a page with a green check mark on it to another person's hand. The shelving unit stands behind them."];
+QIMG.l44demo6=["img/l44-demo-6.webp","An envelope flies out of a laptop screen on a desk. Behind it, the shelving unit is still swaying."];
 QIMG.helpstation=['img/l13-help-station.webp','A help station on a corridor wall: a small panel with a speaker and one large button.'];
 QIMG.campus=['img/l34-north-campus.webp','A bell rings over a university campus with a clock tower. In front, a laptop and a smartphone with blank screens sit on a desk.'];
 QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];
@@ -2897,7 +2903,7 @@ const L43=()=>[ // case comparison
 const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const cues=["Most unsafe tasks get fixed here. Refusing is a last resort.","Say it clearly, so you both know the refusal process has started.","HSE helps you and your supervisor through it.","Refusing in good faith is protected.","You know what changed before the work goes ahead.","You can still escalate if the danger remains."];
  return [
  {type:'model',kicker:'Demonstrate',title:'The swaying shelf: refusing, step by step',text:"A coworker asks you to climb a storage shelving unit that sways when you touch it. A fall could seriously hurt you. Here's the approved process.",
-  steps:S4.map((t,k)=>({act:escR(t),cue:cues[k]||''})),note:"Never do work you believe is a serious and immediate threat, not even \"just quickly\" while someone holds it steady."},
+  steps:S4.map((t,k)=>({img:'l44demo'+(k+1),act:escR(t),cue:cues[k]||''})),note:"Never do work you believe is a serious and immediate threat, not even \"just quickly\" while someone holds it steady."},
  teachS('u-rights',3,1,1),
  {type:'compare',title:'Raise it, or refuse it?',
   a:{k:'Raise it and fix it together',h:'An unfamiliar task, no dolly',pts:['Not a serious, immediate threat yet','Ask for the right equipment and a competent worker','Work with your supervisor to make it safe']},
