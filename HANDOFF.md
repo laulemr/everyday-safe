@@ -679,3 +679,9 @@ Redo wanted: `care-20-venue-stairs` and `care-24-basic-question`, where everyone
 `alarm3` and `l11-demo-1` to `-6` now show the same Priya with the same pale green coat. The `L11-demo-4` that came back was a copy of picture 2 (opening the stairwell door), so it was not used. `l11-demo-4` is the earlier exit scene with Priya's skin and jacket recoloured to match; the coat is shorter there than in 5 and 6.
 
 89 pictures remain, batches 6 to 16.
+
+## Final fixes, batch 6: Priya on crutches (2026-12-22)
+
+`mob1` to `mob4`, `mobq1` and `mobq2` placed (Lesson 1.4). Priya matches Lesson 1.1, the two helpers are the same people in `mob2`, `mob3` and `mob4`, and the stairwell door in `mobq1` is closed. Optional redo: in `mob4` all three smile while they wait during an alarm.
+
+83 pictures remain, batches 7 to 16.
