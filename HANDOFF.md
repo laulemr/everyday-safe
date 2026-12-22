@@ -517,3 +517,7 @@ Laura sent `EverydaySafe-restyled.zip`: all 160 pictures from the restyle pack (
 - **Not placed:** `alerts-red-x`. The new version shows a blank monitor with no bell and no red X, which is the point of the picture. The old one stays until it is regenerated.
 - **Placed, but worth regenerating:** `threats-04-two-calls` (the two labels are blank bars, so nothing tells the phones apart); `incidents-30-priya-bleeding`, `incidents-31-bandaged-resting`, `incidents-f02-cut-arm` (still set in a tool workshop with a pegboard and drill press).
 - **Still to make:** the 57 new scenes in Job 1 (47 clearly different pictures, the five unit pictures, the building, three questions with no picture, one badge) and the 36 demonstration pictures.
+
+## Unit pictures and building picture replaced (2026-12-22)
+
+Batch 1 of `claude/image-prompts-remaining.md`: `u1-scene` to `u5-scene` (Learn tab unit cards) and `enterprise-square-illustration` (Home tile and Building tab) replaced with Laura's new versions in the target style, same names and sizes. 93 pictures remain: Batches 2 to 16 and the four small fixes.
