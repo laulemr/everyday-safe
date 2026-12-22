@@ -2017,7 +2017,7 @@ const BADGES=[
  {id:'kr4',img:'img/badge-kr4.webp',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
  {id:'ret25',img:'img/badge-ret25.webp',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
  {id:'field',img:'img/badge-field.webp',n:'Out in the building',d:'Complete a field mission',i:'pin'},
- {id:'field5',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
+ {id:'field5',img:'img/badge-field5.webp',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
 const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
 const bimg=(b,cls)=>b.img?`<img class="${cls}" src="${b.img}" alt="" width="72" height="72" decoding="async">`:'';
@@ -2683,7 +2683,7 @@ QIMG.entrance=['img/entrance.webp','Near the main entrance, a visitor lies on th
 QIMG.entrance911=['img/entrance911.webp','A visitor lies on the floor near the main entrance. A colleague kneels beside them, talking on the phone, while another waves at the doors.'];
 QIMG.callsec=['img/callsec.webp','A colleague makes a calm phone call while seated, next to five blank answer tiles.'];
 QIMG.facilitate=['img/room-workshop.webp','Four workshop participants sit at two tables, one of them using a wheelchair, looking toward the front of the room. An emergency floor plan is posted on the wall beside a closed door.'];
-QIMG.alone=['img/mobility-alone.webp','An empty office in the evening, dark outside the window, with a knee brace left on the desk chair. In the hallway, a fire alarm light flashes beside an open stairwell door.'];
+QIMG.alone=['img/mobility-alone.webp','An empty office in the evening, dark outside the window, with a knee brace left on the desk chair. In the hallway, a fire alarm light flashes beside a closed stairwell door.'];
 QIMG.boxhall=['img/control-box-hallway.webp','In a narrow hallway leading to the kitchen, a colleague carrying a hot drink steps around a box of printer paper left on the floor.'];
 QIMG.lightsout=["img/notfire-lights-out.webp","A meeting room full of seated participants, all looking toward the front. The ceiling lights are off and an emergency light glows on the wall."];
 QIMG.storm=["img/notfire-storm-window.webp","A large window with a long crack branching across the glass. Outside, trees bend in the wind and leaves blow past."];

@@ -715,3 +715,18 @@ Not used, because the new scene no longer fitted the question: `incidents-34` (n
 Redo wanted: `missing3` (new version is indoors, not at the muster point; the old one, still in the app, shows everyone smiling).
 
 53 pictures remain: `missing3` and batches 11 to 16.
+
+## Final fixes, batches 11 to 16 and `missing3`: edited in code (2026-12-22)
+
+ChatGPT was drifting from the style, so the remaining 53 pictures were edited directly instead of being redrawn. The original drawings are kept and only the faulty part is changed.
+
+- Stairwell doors are closed (fire separations stay shut).
+- Places and objects: ESQ, muster point, cords, cracked window, ceiling drip, alert icons, North American outlet, broken caster and others corrected.
+- People: a wider range of skin colours, hair and faiths (including a hijab, a kippah, and a turban with a full beard and covered hair). About a dozen pictures include an East Asian colleague. Smiles removed where people face danger.
+- New badge `badge-field5` for "Building-ready".
+- Alt text updated where the picture changed.
+
+Limit: body types cannot be changed by editing. That needs new drawings.
+To confirm: the real Alertus icon (drawn as a bell).
+
+No pictures remain on the fix list.
