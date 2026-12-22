@@ -87,13 +87,13 @@ const CQM={
   for(const [m,byI] of Object.entries(CQM)){const mod=MBY(m); if(!mod) continue;
     for(const [i,map] of Object.entries(byI)){const s=mod.steps[+i]; if(!s||!s.opts) continue; s.opts.forEach(o=>{const c=map[strip(o.t)]; if(c&&!o.c) o.c=c;});}}})();
 
-QIMG.coffeecall=['img/coffee-call.webp','At a front desk, a colleague calmly makes a call on the desk phone. A visitor, drawn as a plain outline, leans over the desk with one arm raised.'];
+QIMG.coffeecall=['img/coffee-call.webp','At a front desk, a colleague calmly makes a call on the desk phone. A visitor, drawn as a plain outline, leans over the desk shouting, one arm raised.'];
 QIMG.coffeesay=['img/coffee-say.webp','The colleague speaks calmly into the phone, with a cup of coffee in her speech bubble. The visitor still leans over the desk with one arm raised.'];
 QIMG.coffeedetail=['img/coffee-detail.webp','Still on the phone, the colleague stays calm. The visitor now stands between her desk and the open door, one arm raised.'];
 QIMG.coffeelock=['img/coffee-lock.webp','Seen through the window of a closed office door, the colleague is on the phone inside. The visitor stands outside the door with one arm raised, while another colleague leads two coworkers away down the corridor.'];
-STORYIMG.coffee=["img/coffee-agitated-visitor.webp","In an office, an agitated visitor shouts with both hands raised. He stands between the desk, where a laptop sits open at an empty chair, and the door."];
+STORYIMG.coffee=["img/coffee-agitated-visitor.webp","In an office, an agitated visitor, drawn as a plain outline, shouts with both hands raised. The visitor stands between the desk, where a laptop sits open at an empty chair, and the door."];
 QIMG.visitor=STORYIMG.coffee;
-QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor shouts with both hands raised, standing beside a small table with a desk phone on it."];
+QIMG.buildcall=["img/coffee-build-call.webp","An agitated visitor, drawn as a plain outline, shouts with both hands raised, standing beside a small table with a desk phone on it."];
 QIMG.sechears=["img/coffee-security-hears.webp","Seated at a desk in an office, a colleague holds a desk phone to their ear and talks calmly. The office door behind them is closed."];
 STORYIMG.room=['img/room-story.webp','A meeting room set up with rows of chairs facing a projector screen, a coffee urn on a side table, a fire extinguisher on the wall and the door to the hallway propped open under an exit sign.'];
 /* Watch it done pictures, one per step */

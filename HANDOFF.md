@@ -647,3 +647,9 @@ Laura's rules from this round:
 - People show a real variety of races, skin colours, faiths and body types.
 
 When placing them: check that alt text still fits (several scenes change place or people), keep `478125b615` (the hazard room) lined up with its tap targets, and rebuild the SCORM packages at the end.
+
+## Final fixes, batch 1: yelling people (2026-12-21)
+
+All nine pictures placed. Every person who yells or threatens is now a plain outline (Lessons 2.3, 3.2 and 5.2), and the alt text says so. `psych-02-bullying-shadow` no longer shows the old peach shadow picture; the file name was kept. Optional redo: in `security-04-hallway-threat` the coworker looks angry; worried would fit better.
+
+113 pictures remain, batches 2 to 16.
