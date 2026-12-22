@@ -124,6 +124,11 @@ QIMG.l44demo3=["img/l44-demo-3.webp","A desk phone with its handset lifted, besi
 QIMG.l44demo4=["img/l44-demo-4.webp","The supervisor crouches to look at the foot of the leaning shelving unit, a clipboard under one arm. A caution cone stands on the other side."];
 QIMG.l44demo5=["img/l44-demo-5.webp","One person's hand passes a page with a green check mark on it to another person's hand. The shelving unit stands behind them."];
 QIMG.l44demo6=["img/l44-demo-6.webp","An envelope flies out of a laptop screen on a desk. Behind it, the shelving unit is still swaying."];
+QIMG.l51demo1=["img/l51-demo-1.webp","At dusk, Marco sits at his desk with a laptop open, talking on the desk phone."];
+QIMG.l51demo2=["img/l51-demo-2.webp","Marco looks up from his desk toward his supervisor, who stands in the doorway with her coat and bag, talking to him."];
+QIMG.l51demo3=["img/l51-demo-3.webp","At night, Marco talks on the desk phone and looks up at the wall clock."];
+QIMG.l51demo4=["img/l51-demo-4.webp","Seen from a lobby at night, two sets of footprints run side by side along the sidewalk toward a car parked under a street lamp."];
+QIMG.l51demo5=["img/l51-demo-5.webp","At night, a red alarm light flashes above a building entrance. Marco stands outside in his coat, talking on his mobile phone."];
 QIMG.helpstation=['img/l13-help-station.webp','A help station on a corridor wall: a small panel with a speaker and one large button.'];
 QIMG.campus=['img/l34-north-campus.webp','A bell rings over a university campus with a clock tower. In front, a laptop and a smartphone with blank screens sit on a desk.'];
 QIMG.lunchroom=['img/lunchroom.webp','In a staff lunchroom, a colleague is slumped forward over the table, eyes closed. Sam stands beside them making a call on a mobile phone, and another colleague crouches with a hand on their back.'];
@@ -428,11 +433,11 @@ const L47=()=>[ // contrasting interpersonal cases
 const L51=()=>[ // scenario planning + decision branch
  MI('late',0),
  {type:'model',kicker:'Watch the plan',title:'Plan the evening before it starts',text:"Before a late night alone, an experienced colleague does five things.",
-  steps:[{act:'Tells Security their name, exact location, phone number and when they\'ll leave.',cue:"Call 780-428-1541, sign the After-Hours Logbook, or email ESQ Security."},
-   {act:"Tells their supervisor they're working alone tonight.",cue:"Working alone is a hazard, so your supervisor should know."},
-   {act:'If plans change, calls Security to update the time.',cue:"Security's plan is only as good as your last update."},
-   {act:'Books a Safe Walk through Security for the walk to the car.',cue:"It's a free escort within two blocks. Book about an hour ahead if you can."},
-   {act:"If the alarm sounds, gets out, then tells Security they're out.",cue:"Otherwise responders may search the building for you."}]},
+  steps:[{img:'l51demo1',act:'Tells Security their name, exact location, phone number and when they\'ll leave.',cue:"Call 780-428-1541, sign the After-Hours Logbook, or email ESQ Security."},
+   {img:'l51demo2',act:"Tells their supervisor they're working alone tonight.",cue:"Working alone is a hazard, so your supervisor should know."},
+   {img:'l51demo3',act:'If plans change, calls Security to update the time.',cue:"Security's plan is only as good as your last update."},
+   {img:'l51demo4',act:'Books a Safe Walk through Security for the walk to the car.',cue:"It's a free escort within two blocks. Book about an hour ahead if you can."},
+   {img:'l51demo5',act:"If the alarm sounds, gets out, then tells Security they're out.",cue:"Otherwise responders may search the building for you."}]},
  MI('late',1),MI('late',2),MI('late',3),MI('late',4),
  {type:'compare',title:'Down the hall, or in your space?',
   a:{k:'Someone trying doors down the hall',h:'Keep your distance',pts:["Don't confront or question them",'Call Security: 780-428-1541','Say who, where and what they\'re doing']},

@@ -629,3 +629,11 @@ Edited before placing: in 1 and 2 the speech bubble had a second tail pointing a
 Redo wanted: `l44-demo-4` (the supervisor crouches right under the leaning, loaded shelf, with the cone on the far side). Optional: `l44-demo-2` (she smiles and seems to wave).
 
 14 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 9 demonstration pictures (Lesson 2.2 redo, Batch 16) and three small fixes.
+
+## Demonstration pictures: Lesson 5.1, and the final fixes list (2026-12-21)
+
+Batch 16: "Plan the evening before it starts" now has one picture per step, `l51-demo-1` to `l51-demo-5`, wired as `QIMG.l51demoN`. Every demonstration screen now has pictures except "Three fixes for the printer cord" in Lesson 2.2.
+
+Redo wanted: `l51-demo-2` (Marco is still on the phone while his supervisor talks to him, and she has glasses here only) and the purple and navy skies in 1 to 3 (night windows elsewhere are green).
+
+All outstanding pictures are in one list, `claude/image-prompts-final-fixes.md` in the project: 28 pictures, 9 still to finish and 19 corrections. The coffee visitor in Lesson 3.2 is assumed to stay a plain outline figure.
