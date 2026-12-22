@@ -246,7 +246,7 @@ const L31=()=>[ // Demonstrate → Guide → Apply
  {type:'model',kicker:'Demonstrate',title:'Sam is first on scene',text:"Wednesday, 12:10 PM. In the staff lunchroom, a colleague slumps over and doesn't respond. Sam is the first one there. Watch the order.",
   steps:[{img:'lunchroom',act:'Calls 911 and asks for an ambulance.',cue:"911 first. It gets the ambulance moving."},
    {img:'lunchroom2',act:'Gives the address, 10230 Jasper Avenue (between 102 and 103 Streets), plus name, phone, unit and exact location.',cue:"Paramedics need the building and the exact spot inside it."},
-   {img:'lunchroom3',act:'Stays on the line until the dispatcher hangs up.',cue:"Don't put 911 on hold to call someone else. Finish that call first."},
+   {img:'lunchroom3',act:'Stays on the line until the dispatcher hangs up.',cue:"On speaker, Sam can follow the dispatcher's instructions, including CPR. If someone were nearby, Sam would ask them to call Security now for the AED."},
    {img:'lunchroom4',act:'Then calls ESQ Security at 780-428-1541: an ambulance is coming, and here is exactly where.',cue:"Security brings first aid and an AED, holds an elevator, and meets paramedics at the street."},
    {img:'report5',act:'Once things are stable, tells the supervisor and submits a U of A incident report.',cue:"Reporting comes last, once help is on the way."}]},
  QF('medical-f01',[0,1],{img:'kitchenette'}),

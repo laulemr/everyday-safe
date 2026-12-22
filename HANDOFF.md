@@ -786,3 +786,9 @@ Source list: project doc `claude/revision-preguntas-feedback.md` (59 items). App
 - The Google review sheet (both tabs and both baselines) matches the app as of this change.
 
 - Lesson 1.1 (2026-12-22): the woman in the demonstration and in "Finish the route" is now **Monica**, not Priya. Priya is only the colleague on crutches in 1.4. Her hand on the stairwell door in `l11-demo-2` was redrawn.
+
+## Question-by-question decisions with Laura (started 2026-12-22)
+
+She is going through the rows that are partly stated, apply a general rule, disagree with a source, or are critical (62 rows plus the collapse group). New text that is not in the policy texts is highlighted yellow in both Google Sheets, with who must confirm.
+
+1. **A colleague collapses** (`medical-01`, `medical-09`, `medical-f01`, `case-collapse`, Lesson 3.1 demonstration): added speaker, dispatcher-led CPR, and asking someone nearby to call Security for the AED. 911 still comes first and nobody hangs up early. HSE and ESQ Security to confirm.
