@@ -637,3 +637,13 @@ Batch 16: "Plan the evening before it starts" now has one picture per step, `l51
 Redo wanted: `l51-demo-2` (Marco is still on the phone while his supervisor talks to him, and she has glasses here only) and the purple and navy skies in 1 to 3 (night windows elsewhere are green).
 
 All outstanding pictures are in one list, `claude/image-prompts-final-fixes.md` in the project: 28 pictures, 9 still to finish and 19 corrections. The coffee visitor in Lesson 3.2 is assumed to stay a plain outline figure.
+
+## Full picture check (2026-12-21)
+
+All 316 pictures shown in the lessons were looked at, plus the badges, the guide, the hazard room and the two drawings in Lesson 1.3. 122 go back to ChatGPT, in 16 batches. The list, the reasons and the prompts are in the project doc `claude/image-prompts-final-fixes.md`, which replaces every earlier list.
+
+Laura's rules from this round:
+- A person who is yelling or threatening is always drawn as a plain outline.
+- People show a real variety of races, skin colours, faiths and body types.
+
+When placing them: check that alt text still fits (several scenes change place or people), keep `478125b615` (the hazard room) lined up with its tap targets, and rebuild the SCORM packages at the end.
