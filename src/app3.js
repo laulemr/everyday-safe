@@ -180,11 +180,12 @@ R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.cla
       if(it.opts[k].ok){x.classList.add('ok'); tx.insertAdjacentHTML('beforeend',markL(k===sel?'✓ Your choice · best move':'✓ Best move','ok'));} else if(k===sel){x.classList.add(o.mid?'ok':'no'); tx.insertAdjacentHTML('beforeend',o.mid?markL('Your choice · works too','ok'):markL('Your choice','you'));}});
     const cq=x=>x.c||CONSEQ[x.t.replace(/<[^>]+>/g,'')]||'';
     const youC=cq(o), bestC=cq(right);
-    if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">What happens</p><p>${youC||o.fb||it.fb||''}</p></div>${youC&&(o.fb||it.fb)?`<p class="why"><b>Why it works:</b> ${o.fb||it.fb}</p>`:''}`};
-    if(o.mid) return {ok:true,title:'That works',body:`<div class="cq good"><p class="lab">You chose: ${o.t}</p><p>${youC||o.fb||''}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
-      <div class="cq good"><p class="lab">An even stronger move: ${right.t}</p><p>${bestC||right.fb||''}</p></div>`};
-    return {ok:false,title:'What would happen',body:`<div class="cq"><p class="lab">You chose: ${o.t}</p><p>${youC||o.fb||''}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
-      <div class="cq good"><p class="lab">A stronger move: ${right.t}</p><p>${bestC||right.fb||''}</p></div>`};};
+    if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">${youC?'What happens':'Why it works'}</p><p>${youC||o.fb||it.fb||''}</p></div>${youC&&(o.fb||it.fb)?`<p class="why"><b>Why it works:</b> ${o.fb||it.fb}</p>`:''}`};
+    const one=(c,f,w)=>c||(f?`<b>${w}:</b> ${f}`:'');
+    if(o.mid) return {ok:true,title:'That works',body:`<div class="cq good"><p class="lab">You chose: ${o.t}</p><p>${one(youC,o.fb,'Why')}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
+      <div class="cq good"><p class="lab">An even stronger move: ${right.t}</p><p>${one(bestC,right.fb,'Why it works')}</p></div>`};
+    return {ok:false,title:youC?'What would happen':'Not the best move',body:`<div class="cq"><p class="lab">You chose: ${o.t}</p><p>${one(youC,o.fb,'Why')}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
+      <div class="cq good"><p class="lab">A stronger move: ${right.t}</p><p>${one(bestC,right.fb,'Why it works')}</p></div>`};};
   const ev=PL.cur.eval;};
 R.dialogue=R.choice;
 R.multi=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend','<p class="hint">Select all that apply.</p>'); const box=document.createElement('div'); box.className='opts';
