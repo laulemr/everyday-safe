@@ -1333,7 +1333,7 @@ const M=[
   {t:"Wait a minute in case it's a drill",fb:"Drills happen at random. Treat every alarm as real."},
   {t:"End the call and grab your keys, wallet, coat and good shoes",ok:1,fb:"You may be outside for a while in Edmonton weather. Take what you need, quickly."},
   {t:"Leave right away with nothing",fb:"Speed matters, but the procedure says to take keys, wallet and outdoor clothing on your way."}]},
- {type:'choice',img:'escalator',q:"A colleague says, “Escalators are faster.”",opts:[
+ {type:'choice',img:'escalator',q:"You're near the escalators. One of your colleagues says, “Escalators are faster.” What do you do?",opts:[
   {t:"Take the escalators together",fb:"Never evacuate by elevator or escalator."},
   {t:"Take the nearest emergency stairwell, and take your colleague with you",ok:1,fb:"ESQ has 8 emergency stairwells. Close the stairwell doors behind you."},
   {t:"Wait for an elevator",fb:"Elevators return to the main floor and stop. Only people who need help on stairs wait at the elevators."}]},
@@ -1348,11 +1348,11 @@ const M=[
   {t:"Stay by the front doors",fb:"That blocks people leaving and responders arriving."},
   {t:"The upper platform of the Bay/Enterprise Square LRT station",ok:1,fb:"That's ESQ's muster point. Use the 103 Street entrance."},
   {t:"The parkade, to move your car",fb:"Never take a vehicle out of the parkade during an alarm."}]},
- {type:'choice',img:'quiet',q:"The alarm stops. Someone says, “Let's go back in.”",opts:[
+ {type:'choice',img:'quiet',q:"You're outside at the muster point when the alarm stops. Someone says, “Let's go back in.” What do you do?",opts:[
   {t:"Go back in once it's quiet",fb:"Quiet doesn't mean safe. Staff still need to reset the building."},
   {t:"Wait for the All Clear signs outside and the public address (PA) announcement",ok:1,fb:"Nobody goes back in until Security or a Floor Warden gives the All Clear."},
   {t:"Go back when the fire trucks leave",fb:"Wait for the building's All Clear, not the trucks."}]},
- {type:'choice',img:'smokestair',q:"Smoke is filling the stairwell you planned to use.",opts:[
+ {type:'choice',img:'smokestair',q:"You reach the nearest stairwell, but smoke is filling it. What do you do?",opts:[
   {t:"Use another stairwell or a crossover section, and close the door behind you",ok:1,fb:"Six of ESQ's 8 stairwells have crossover sections for exactly this."},
   {t:"Cover your mouth and keep going down, since it's the shortest way",fb:"Don't go through smoke. Use another stairwell or a crossover section."},
   {t:"Take the elevator instead",fb:"Elevators return to the main floor and stop during an alarm."}]},
@@ -2476,7 +2476,7 @@ const L11=()=>[
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Kim's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Doors that open right away don't need the 15 seconds."},
  bridgeS(5,['Stairs, not elevators','Door stays shut? Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
- {type:'story',alarm:1,simg:['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues near the escalators when the alarm sounds. Things don't go to plan."},
+ {type:'story',alarm:1,simg:['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues when the alarm sounds, and things don't go to plan. You'll make four decisions, from the first moment until it's safe to go back in."},
  MS('evac','escalator'),MS('evac','smokestair'),MS('evac','quiet'),MS('evac','missing'),
  {type:'order',img:'route3f',q:"New situation: you're in a 3rd-floor meeting room when the alarm sounds. Put your whole route in order, on your own.",items:EVAC,fb:"Same route from anywhere in ESQ. Smoke in your stairwell? Use another one or a crossover section."}];
 const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?'2':'3';

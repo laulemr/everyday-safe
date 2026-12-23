@@ -126,7 +126,7 @@ const L11=()=>[
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Kim's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Doors that open right away don't need the 15 seconds."},
  bridgeS(5,['Stairs, not elevators','Door stays shut? Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
- {type:'story',alarm:1,simg:['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues near the escalators when the alarm sounds. Things don't go to plan."},
+ {type:'story',alarm:1,simg:['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues when the alarm sounds, and things don't go to plan. You'll make four decisions, from the first moment until it's safe to go back in."},
  MS('evac','escalator'),MS('evac','smokestair'),MS('evac','quiet'),MS('evac','missing'),
  {type:'order',img:'route3f',q:"New situation: you're in a 3rd-floor meeting room when the alarm sounds. Put your whole route in order, on your own.",items:EVAC,fb:"Same route from anywhere in ESQ. Smoke in your stairwell? Use another one or a crossover section."}];
 const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?'2':'3';
