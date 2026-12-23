@@ -185,7 +185,7 @@ R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.cla
     const one=(c,f,w)=>c||(f?`<b>${w}:</b> ${f}`:'');
     if(o.mid) return {ok:true,title:'That works',body:`<div class="cq good"><p class="lab">You chose: ${o.t}</p><p>${one(youC,o.fb,'Why')}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
       <div class="cq good"><p class="lab">An even stronger move: ${right.t}</p><p>${one(bestC,right.fb,'Why it works')}</p></div>`};
-    return {ok:false,title:youC?'What would happen':'Not the best move',body:`<div class="cq"><p class="lab">You chose: ${o.t}</p><p>${one(youC,o.fb,'Why')}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
+    return {ok:false,title:youC?'What would happen':"There's a stronger move",body:`<div class="cq"><p class="lab">You chose: ${o.t}</p><p>${one(youC,o.fb,'Why')}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
       <div class="cq good"><p class="lab">A stronger move: ${right.t}</p><p>${one(bestC,right.fb,'Why it works')}</p></div>`};};
   const ev=PL.cur.eval;};
 R.dialogue=R.choice;
