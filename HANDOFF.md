@@ -823,7 +823,8 @@ She is going through the rows that are partly stated, apply a general rule, disa
 - Kept by Laura's decision though outside the documents: CPR/speaker, faint guidance, 9-8-8, noting dates (CCOHS), 'tell others to come with you as you go'.
 
 ## "Your turn" cards (December 23, 2026)
-- Every lesson (1.1 to 5.2) has exactly one "Your turn" card (`type:'bridge'` with `s:{time,title,text}`), right before independent practice. It holds the situation for the first question(s) and the count of practice items, which is worked out automatically.
-- Opening "Your situation" story cards were moved into it. 4.3 keeps one opening story (the swaying shelf, used by the teaching cards), labelled "Setting the scene". "New situation" cards still mark later changes of scene.
+- Every lesson (1.1 to 5.2) has two cards right before independent practice. Card 1, "Your turn": the number of practice items and "Keep in mind". Card 2: the "First situation" ("Your situation" if every question shares it, "Setting the scene" if none does), with a line saying how many questions belong to it. Laura asked for the split because one card made the count look like it all belonged to the situation.
+- `splitTurn()` in app3.js builds both cards from one `type:'bridge'` step and works out the counts. `n` = questions about the situation; leave it out when it is every question up to the next "New situation" card.
+- 4.3 also keeps an opening story (the swaying shelf, used by the teaching cards), labelled "Setting the scene".
 - Every card also has a short "Keep in mind" list, taken only from what the lesson has already taught by that point.
 - Lesson flows use `YT(...)` / `YTS(story)` in app3c.js and `bridgeS(n,titles,s)` in app3b.js.

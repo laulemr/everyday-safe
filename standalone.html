@@ -2148,8 +2148,15 @@ function workedSteps(id){const w=WORKED[id]; if(!w) return [];
 function lessonPool(l){return BANK?BANK.questions.filter(q=>lessonOfQ(q)===l.id):[];}
 const isExtraQ=id=>!!(QB[id]&&/^x\./.test(QB[id].lesson));
 EXTRAS.forEach(l=>{l.flow=()=>lessonPool(l).slice().sort((a,b)=>a.id<b.id?-1:1).map(toItem).filter(Boolean);});
+/* "Your turn" is two cards: the practice (count, Keep in mind), then its first situation, which says how many questions belong to it.
+   s.n = questions about the situation; left out, it is every question up to the next "New situation" card. s.n===0: only sets the scene. */
+function splitTurn(body){const isQ=x=>!NONQ.includes(x.type), i=body.findIndex(s=>s.type==='bridge'&&s.s); if(i<0) return;
+  const b=body[i], after=body.slice(i+1), j=after.findIndex(x=>x.type==='story'), run=(j<0?after:after.slice(0,j)).filter(isQ).length, all=after.filter(isQ).length;
+  const n=b.s.n==null?run:b.s.n, rest=run-n; b.nq=all; b.many=n<all;
+  const about=!n?'':n===all?`All ${n} questions are about this.`:(n===1?'The next question is about this.':`The next ${n} questions are about this.`)+(rest>1?' The ones after that are separate.':rest===1?' The one after that is separate.':'');
+  body.splice(i+1,0,{type:'story',first:1,label:!n?'Setting the scene':n===all?'Your situation':'First situation',time:b.s.time,title:b.s.title,text:b.s.text,alarm:b.s.alarm,about});}
 function buildLesson(l,pickIds){
-  if(l.flow){const body=l.flow().map(s=>s&&s.build?BUILD[s.build]():s).filter(Boolean); const LT=['teach','model','compare','explore']; body.forEach((s,i)=>{if(s.type==='bridge') s.nq=body.slice(i+1).filter(x=>!NONQ.includes(x.type)).length;});
+  if(l.flow){const body=l.flow().map(s=>s&&s.build?BUILD[s.build]():s).filter(Boolean); const LT=['teach','model','compare','explore']; splitTurn(body);
     return {steps:[{type:'intro',nl:body.filter(s=>LT.includes(s.type)).length,nq:body.filter(s=>!NONQ.includes(s.type)).length}].concat(body),picks:[]};}
   const cards=l.m?(LEARN[l.m]||[]).map((c,k)=>({c,vkey:l.m+'-'+k})):(l.cards||[]).map(([s,k])=>({c:LEARN[s][k],vkey:s+'-'+k}));
   let prac=[], picks=pickIds||[];
@@ -2260,9 +2267,9 @@ R.teach=(it,el)=>{const pts=typeof it.c.p==='function'?it.c.p():it.c.p, ttl=type
    ${xs&&xs.length?`<details class="more"><summary>More detail</summary><ul>${xs.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}`;};
 R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>${it.simg?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${it.simg[0]}" alt="${esc(it.simg[1])}"></figure>`:''}
   <ol class="wsteps">${it.steps.map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join('')}<li><b>Your turn.</b> Choose the next step on the next screen.</li></ol>`;};
-R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic('check',16,3)} Learn · done</p><h2 class="qh">Your turn: ${it.nq} practice item${it.nq>1?'s':''}</h2>${it.s?`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.s.alarm?'alarm':''}">${ic(it.s.alarm?'bell':'pin',28)}<div><p class="when">${it.s.time}</p><h3 class="qh">${it.s.title}</h3></div></div><p class="txt">${it.s.text}</p>`:''}${it.titles.length?`<p class="muted">Keep in mind:</p><ul class="chips">${it.titles.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}`;};
+R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic('check',16,3)} Learn · done</p><h2 class="qh">Your turn: ${it.nq} practice item${it.nq>1?'s':''}</h2>${it.many?`<p class="txt">You'll see more than one situation.</p>`:''}${it.titles.length?`<p class="muted">Keep in mind:</p><ul class="chips">${it.titles.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}`;};
 R.story=(it,el)=>{const m=PL.l&&PL.l.m, nw=/^New situation/.test(it.time);
-  el.innerHTML=`<p class="tag">${ic('pin',16,3)} ${nw?it.time:'Setting the scene'}</p><div class="scene2 ${it.alarm?'alarm':nw?'newsit':''}">${ic(it.alarm?'bell':'pin',28)}<div>${nw?'':`<p class="when">${it.time}</p>`}<h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
+  el.innerHTML=`<p class="tag">${ic('pin',16,3)} ${nw?it.time:it.label||'Setting the scene'}</p><div class="scene2 ${it.alarm?'alarm':nw?'newsit':''}">${ic(it.alarm?'bell':'pin',28)}<div>${nw?'':`<p class="when">${it.time}</p>`}<h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>${it.about?`<p class="muted">${it.about}</p>`:''}`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
 function optBtn(o,k){const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.key=k+1; b.setAttribute('aria-pressed','false'); b.innerHTML=`<span class="key" aria-hidden="true">${'ABCDEFGH'[k]}</span><span class="ot">${o.t}${o.sub?`<span class="sub">${o.sub}</span>`:''}</span>`; return b;}
 R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.className='opts'+(it.type==='dialogue'?' say':''); box.setAttribute('role','group'); box.setAttribute('aria-label','Options'); let sel=null;
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});
@@ -2497,14 +2504,14 @@ const L11=()=>[
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Kim's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Doors that open right away don't need the 15 seconds."},
  bridgeS(5,['Stairs, not elevators','Door stays shut? Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear'],
-  {alarm:1,time:'Thursday · 10:20 AM',title:'A different morning',text:"You're with two colleagues when the alarm sounds, and things don't go to plan. You'll make four decisions, from the first moment until it's safe to go back in."}),
+  {alarm:1,time:'Thursday · 10:20 AM',title:'A different morning',text:"You're with two colleagues when the alarm sounds, and things don't go to plan.",n:4}),
  MS('evac','escalator'),MS('evac','smokestair'),MS('evac','missing'),MS('evac','quiet'),
  {type:'order',img:'route3f',q:"New situation: you're in a 3rd-floor meeting room when the alarm sounds. Put your whole route in order, on your own.",items:EVAC,fb:"Same route from anywhere in ESQ. Smoke in your stairwell? Use another one or a crossover section."}];
 const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?'2':'3';
  const aedList=f=>[{t:FLOORS[f].aed,ok:1},...[...new Set(Object.values(FLOORS).map(x=>x.aed))].filter(a=>a!==FLOORS[f].aed).slice(0,2).map(t=>({t,ok:0}))];
  const steps=[
  {type:'explore',title:'Read the real plan',text:"This is the official emergency procedure plan posted on your floor. Tap each symbol to see where it is. Check another floor too."},
- {type:'bridge',nq:0,titles:['Red EXIT arrow: stairwell','Blue wheelchair: rescue location','Red heart: AED'],s:{time:'By the elevators',title:'The plan on your floor',text:"You stop at the emergency plan posted on your floor. The next questions use it."}},
+ {type:'bridge',nq:0,titles:['Red EXIT arrow: stairwell','Blue wheelchair: rescue location','Red heart: AED'],s:{time:'By the elevators',title:'The plan on your floor',text:"You stop at the emergency plan posted on your floor."}},
  MBY('plan').steps.find(s=>s.type==='pairs'),
  {type:'locate',floor:'mine',kind:'exit',q:"Plan for the {floor}. Tap any emergency stairwell.",list:[{t:"A red EXIT sign with an arrow, along the outside walls",ok:1},{t:"An orange striped bar beside a door",ok:0},{t:"The blue wheelchair sign in the middle of the floor",ok:0}],fb:"Red EXIT arrows mark the emergency stairwells, along the outside walls. Know the nearest ones to your desk."},
  {type:'locate',floor:'mine',kind:'wheel',q:"Tap the mobility rescue location on the {floor}.",list:[{t:"The elevator lobby, near the centre of the floor (blue wheelchair sign)",ok:1},{t:"Inside the nearest stairwell",ok:0},{t:"Beside the main floor exit",ok:0}]}];
@@ -2537,7 +2544,7 @@ const L13=()=>[
  {type:'fade',img:'firebin',q:"Your turn, with help. Finish Jae's response.",items:FIRE,given:[0],fb:"Leave and warn, close the door, pull the alarm, call 911, evacuate."},
  teachS('fire',0,1,2),teachS('fire',2,2,2),
  bridgeS(4,['Found it? Alarm and 911','Heard it? Get out','Extinguisher only if trained and safe'],
-  {time:'By the copy room',title:'A small fire',text:"You find a small fire in a recycling bin. The first question starts there. The others are separate situations."}),
+  {time:'By the copy room',title:'A small fire',text:"You find a small fire in a recycling bin.",n:1}),
  MS('fire','extinguisher'),MS('fire','gear'),MS('fire','helpstation'),
  {type:'order',img:'kitchfire',q:"New situation, on your own: you smell smoke and see flames in the kitchenette. Put your response in order.",items:FIRE,fb:"Same five moves wherever you find a fire in ESQ."}];
 const L14=()=>[
@@ -2547,7 +2554,7 @@ const L14=()=>[
    {img:'mob3',act:"The alarm sounds. Her two helpers go to her, and together they go to the elevator lobby on her floor.",cue:"The elevator lobby, marked with the blue wheelchair sign, is the designated area on every floor. Elevators aren't used to evacuate."},
    {img:'mob4',act:"They wait there until emergency responders arrive or Security gives the All Clear.",cue:"Responders come to the elevator lobby. Helpers never take her down the stairs."}]},
  bridgeS(4,['Tell your manager or Floor Warden','Two helpers','Elevator lobby, then wait'],
-  {time:'On your floor',title:'Priya is on crutches',text:"Your colleague Priya sprained an ankle and will be on crutches for six weeks. The first 3 questions are about her. The last one is about you, alone on a late evening."}),
+  {time:'On your floor',title:'Priya is on crutches',text:"Your colleague Priya sprained an ankle and will be on crutches for six weeks.",n:3}),
  Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[0],{img:'mobq1'}), Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[1],{img:'mobq2'}),
  Object.assign(BQ('mobility-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
  MS('mobility','alone')];
@@ -2666,8 +2673,8 @@ const CH=o=>Object.assign({type:'choice'},o,{opts:shuffle(o.opts)});
 const QF=(id,given,extra)=>{const q=QB[id]; if(!q||!q.order) return null; return Object.assign({type:'fade',q:escR(q.q).replace(/\s*One step doesn(?:'|&#39;|&#x27;|’)t belong\.?/,''),items:q.order.steps.map(escR),given,fb:escR(q.order.fb||'')},extra||{});};
 const UST=id=>{const st=ULES[id].story; return {type:'story',time:st.time,title:st.title,text:st.text};};
 /* every lesson has one "Your turn" card, with its situation, right before the first practice question (Laura, Dec 2026) */
-const YT=(time,title,text,titles)=>({type:'bridge',nq:0,titles:titles||[],s:{time,title,text}}); // titles = the "Keep in mind" chips
-const YTS=(st,titles)=>st?YT(st.time,st.title,st.text,titles):null; // an opening story becomes the situation on the card
+const YT=(time,title,text,titles,n)=>({type:'bridge',nq:0,titles:titles||[],s:{time,title,text,n}}); // titles = the "Keep in mind" chips
+const YTS=(st,titles,n)=>st?YT(st.time,st.title,st.text,titles,n):null; // an opening story becomes the situation on the card
 const MSN=(ids,text)=>({type:'mission',title:'Now check it for real',text:text||'A couple of minutes, from your desk.',ids});
 
 /* ---------- Unit 2 · At your desk ---------- */
@@ -2677,7 +2684,7 @@ const L21=()=>[ // Compare → Explain → Transfer
   b:{k:"You can't, or it isn't yours to touch",h:'Report it',pts:['A banner tied to sprinkler pipes: ClikFix','A space heater or a tripped breaker: ClikFix','An exit light that is out: ClikFix, 1-866-254-5349','Someone smoking inside: Security']},
   cue:"Are you able to fix it safely, right now? Then fix it. Too heavy, too high, or not yours to touch? Report it before you leave, with the room number. Reporting counts just as much as fixing."},
  teachS('room',1,1,2),teachS('room',2,2,2),
- YTS(MI('room',0),["Safe to fix? Fix it","Can't fix it? Call ClikFix","Keep exits and hallways clear","18 inches clear of sprinklers"]),
+ YTS(MI('room',0),["Safe to fix? Fix it","Can't fix it? Call ClikFix","Keep exits and hallways clear","18 inches clear of sprinklers"],4),
  MI('room',1),
  MI('room',2),MI('room',3),MI('room',4),MI('room',5),
  {type:'story',noimg:1,time:'New situation',title:'Your morning walk',text:"Same habits, different spot. You walk past the stairwell on your floor on the way to your desk."},
@@ -2692,7 +2699,7 @@ const L22=()=>[ // Problem → Model → Solve
    {img:'l22demo3',act:'If the printer can\'t be moved right away, put up a bright "Watch your step" sign.',cue:"Administrative. It changes how people act, and the cord is still there."},
    {img:'l22demo4b',act:'Check the two levels nobody suggested.',cue:"Substitution: a different cord would still be a cord to trip on. PPE: no protective gear stops a trip."},
    {img:'l22demo4',act:'Pick the highest one you can, then reassess.',cue:"Cover the cord today and arrange the move. Once the printer is moved, walk the route again. Is the walkway clear? Then the risk is acceptable."}]},
- ...workedSteps('u-control').flatMap((s,i)=>i===0?[Object.assign(s,{simg:QIMG.boxhall}),YT('In the hallway','The box is still there',"The box of printer paper is still on the floor of the narrow hallway to the kitchen. The first question starts there.",["Remove the hazard if you can","PPE is the last level","Then reassess"])]:[Object.assign(s,{img:'boxhall'})]),
+ ...workedSteps('u-control').flatMap((s,i)=>i===0?[Object.assign(s,{simg:QIMG.boxhall}),YT('In the hallway','The box is still there',"The box of printer paper is still on the floor of the narrow hallway to the kitchen.",["Remove the hazard if you can","PPE is the last level","Then reassess"])]:[Object.assign(s,{img:'boxhall'})]),
  {type:'story',simg:['img/hazmgmt-f01-top-shelf.webp','A colleague looks down at a dented box lying on the floor in front of a tall open storage cabinet. The cabinet\'s shelves hold more boxes, with a gap on the top shelf where one is missing.'],time:'New situation',title:'The top shelf',text:"A box slid off the top shelf of a tall storage cabinet and landed where a colleague had been standing a second earlier. Nobody was hurt."},
  BQ('hazmgmt-f01'),
  {type:'story',time:'New situations',title:'Around your workspace',text:"The next 2 questions are separate situations."},
@@ -2704,7 +2711,7 @@ const L23=()=>[ // Compare → Explain → Transfer
   a:{k:'A hazard you can see',h:'A cord across the walkway',pts:['Identify: someone could trip','Assess: likely, and a fall could hurt','Control: reroute it, then check it worked']},
   b:{k:"A hazard you can't see",h:'Three late nights, then heavy tables at 7 AM',pts:['Identify: fatigue is a psychological hazard','Assess: heavy lifting on very little sleep','Control: tell your supervisor so plans can change']},
   cue:"Fatigue, shift work, working alone and bullying affect mental health and well-being. Run them through the same cycle: identify, assess, control."},
- YT('Team meeting','Listing hazards',"Your team is listing the hazards in your work area. The first question starts there. The others are separate situations.",["Some hazards can't be seen","Identify, assess, control","Very little sleep? Tell your supervisor"]),
+ YT('Team meeting','Listing hazards',"Your team is listing the hazards in your work area.",["Some hazards can't be seen","Identify, assess, control","Very little sleep? Tell your supervisor"],1),
  BQ('psych-01'),BQ('hazmgmt-34'),BQ('psych-44'),
  teachS('hidden',1,2,2),
  {type:'compare',title:'Contractors: hazards travel both ways',
@@ -2811,7 +2818,7 @@ const L36=()=>{const S6=QB['incidents-f02']?QB['incidents-f02'].order.steps:[]; 
  {type:'model',kicker:'Demonstrate',title:'A cut during setup, start to finish',text:"Tuesday, 8:40 AM. Setting up a workshop, a colleague trips over a stack of boxes and cuts her forearm on a table edge. Here's the full timeline.",
   steps:S6.map((t,k)=>({img:'l36demo'+(k+1),act:escR(t),cue:cues[k]||''}))},
  teachS('u-report',2,1,2),teachS('u-report',3,2,2),
- YT('Workshop setup','A cut arm',"You're setting up a workshop when a colleague trips over a stack of boxes and cuts her arm. The first 2 questions are about her. The others are separate events.",["Respond to the injury first","Protect the scene","Tell your supervisor, then report"]),
+ YT('Workshop setup','A cut arm',"You're setting up a workshop when a colleague trips over a stack of boxes and cuts her arm.",["Respond to the injury first","Protect the scene","Tell your supervisor, then report"],2),
  QF('incidents-f02',[0,1],{img:'cutarm'}),
  BQ('incidents-31'),BQ('incidents-32'),
  {type:'story',time:'New situation',title:'At a North Campus meeting',text:"You're in a North Campus building, not ESQ, when a colleague collapses."},
@@ -2847,7 +2854,7 @@ const L42=()=>[ // Observe → Interpret → Respond
   a:{k:'Asks them to fit in',bad:1,h:'"Just get a soda"',pts:['Treats the difference as their problem','They have to hide part of who they are','They may not feel accepted or respected']},
   b:{k:'Changes the arrangement',h:'"Let\'s mix it up"',pts:['Thanks them for saying so','Adjusts the plan so everyone can come','Everyone is respected for who they are']},
   cue:"Everyone should feel accepted and respected for who they are."},
- YT('This month','On your team',"Small plans and comments can leave someone out. Each question is a separate moment with your team.",["Respected for who they are","Change the arrangement, not the person"]),
+ YT('This month','On your team',"Small plans and comments can leave someone out. Each question is a separate moment with your team.",["Respected for who they are","Change the arrangement, not the person"],0),
  BQ('care-22'),BQ('care-23'),BQ('care-21'),
  CH({type:'dialogue',tag:'Repair it',img:'pubtable',q:'Your team has a Friday social after work. Last month, when someone suggested trying a new place, you said, "Let\'s just keep it at the pub, everyone likes it." Since then, two teammates haven\'t come once. What do you say at the next team meeting?',
   opts:[{t:'"I think our Friday spot leaves some people out. Could we rotate where we go?"',ok:1,fb:'Employees are diverse in faith and culture.'},
@@ -2862,7 +2869,7 @@ const L43=()=>[ // case comparison
   a:{k:'An acting lead is named',h:'A colleague is covering today',pts:['That colleague directs your work today','So they are your supervisor for safety','Raise the swaying shelf with them now']},
   b:{k:"No one said who's covering",h:"You're not sure who to ask",pts:['Ask: "Who\'s in charge today?"',"Don't wait for your manager to come back","Unsafe in the meantime? Don't start the task"]},
   cue:"Your supervisor is whoever directs your work today, whatever their title."},
- ...workedSteps('u-rights').flatMap((s,i)=>i===0?[Object.assign(s,{text:"Your manager is away and a colleague is acting lead. They ask you to move a heavy filing cabinet on your own. You've never done it, and there's no dolly.",steps:s.steps.map(x=>[x[0],x[1].replace('Priya.','The acting lead.')])}),YT('Your manager is away','The heavy cabinet',"The acting lead is waiting for you to move the filing cabinet. The first question is about that. The others are separate situations.",["Who's in charge today?","New task? Work with a competent worker","Refusing is a last resort"])]:[Object.assign(s,{opts:s.opts.map(o=>Object.assign({},o,{t:o.t.replace('Tell Priya what','Tell the acting lead what'),fb:o.fb.replace('Priya is in charge today','The acting lead is in charge today')}))})]),
+ ...workedSteps('u-rights').flatMap((s,i)=>i===0?[Object.assign(s,{text:"Your manager is away and a colleague is acting lead. They ask you to move a heavy filing cabinet on your own. You've never done it, and there's no dolly.",steps:s.steps.map(x=>[x[0],x[1].replace('Priya.','The acting lead.')])}),YT('Your manager is away','The heavy cabinet',"The acting lead is waiting for you to move the filing cabinet.",["Who's in charge today?","New task? Work with a competent worker","Refusing is a last resort"],1)]:[Object.assign(s,{opts:s.opts.map(o=>Object.assign({},o,{t:o.t.replace('Tell Priya what','Tell the acting lead what'),fb:o.fb.replace('Priya is in charge today','The acting lead is in charge today')}))})]),
  BQ('rights-01'),BQ('rights-12'),
  {type:'story',time:'New situation',title:'Now you direct the work',text:"Your manager asks you to lead a small project team for six months."},
  BQ('rights-30'),BQ('rights-11')];
@@ -2914,7 +2921,7 @@ const L46=()=>[ // compare vague vs specific, then revise
    {who:'Lead',say:'"A draft by the 15th is perfect. We\'ll polish it together."'},
    {who:'You',me:1,say:'"Great. And how does it fit the team\'s goals this term?"',note:'Connects the task to the bigger picture.'}],
   cue:"Too much work and unclear expectations are workplace stressors. Ask early, and be specific."},
- YT('After the kickoff','A new module',"A project kickoff just ended, and you have part of a new onboarding module to do. The first question starts there. The others are separate situations.",["Name the tasks and the time","Agree on priorities","Unsure? Ask"]),
+ YT('After the kickoff','A new module',"A project kickoff just ended, and you have part of a new onboarding module to do.",["Name the tasks and the time","Agree on priorities","Unsure? Ask"],1),
  BQ('psych-24'),BQ('psych-36'),
  CH({type:'dialogue',tag:'Revise it',img:'draftmsg',q:'You drafted this message to your lead: "I can\'t keep up with everything." Which version would you send instead?',
   opts:[{t:'"I have three deadlines this week and time for two. Could the usage report move to next week?"',ok:1,fb:'Agree on priorities, and check that the tasks fit the time available.'},
@@ -2928,7 +2935,7 @@ const L47=()=>[ // contrasting interpersonal cases
   a:{k:'Specific',h:'"Sorting the shared drive saved me an hour today."',pts:['Names what they did','Says why it mattered','Comes soon after']},
   b:{k:'Generic',bad:1,h:'"Thanks for everything!"',pts:['Doesn\'t name what they did',"Doesn't say what helped",'Not tied to a specific effort']},
   cue:"Recognize effort specifically and promptly, even on work that gets shelved."},
- YT('This morning','The shared drive',"You found what you needed in seconds, because Aisha sorted the shared drive. The first question starts there. The others are separate situations.",["Thank people for specific efforts","Listen, then point to support","Keep personal information private"]),
+ YT('This morning','The shared drive',"You found what you needed in seconds, because Aisha sorted the shared drive.",["Thank people for specific efforts","Listen, then point to support","Keep personal information private"],1),
  BQ('psych-31'),BQ('psych-11'),
  {type:'compare',title:'Different needs, different doors',
   a:{k:'A colleague is struggling',h:'"I\'ve been having a hard few weeks."',pts:['Listen, and thank them for telling you','Point them to EFAP Immediate Resources','Respect their privacy']},
@@ -2962,7 +2969,7 @@ const L52=()=>[ // Compare → Explain → Transfer
   b:{k:'Sidewalks, roads and the LRT',h:'City jurisdiction',pts:['Emergency: 911','Not urgent: start with ESQ Security, unless there\'s a direct line','Someone intoxicated: 211, press 3','On the LRT: ETS Transit Watch, 780-442-4900']},
   cue:"Is someone in danger right now? Call 911, wherever you are. If not, start with ESQ Security, unless there's a direct line. Outside the doors, police or ETS may take over."},
  teachS('downtown',1,2,2),
- YTS(MI('downtown',0),["Emergency: 911","Intoxicated, not in danger: 211, press 3","LRT: Transit Watch","Aggressive panhandling: police non-emergency"]),
+ YTS(MI('downtown',0),["Emergency: 911","Intoxicated, not in danger: 211, press 3","LRT: Transit Watch","Aggressive panhandling: police non-emergency"],0),
  Object.assign(MI('downtown',1)||{},{img:'l52overdose'}),Object.assign(MI('downtown',2)||{},{img:'l52intox'}),Object.assign(MI('downtown',3)||{},{img:'l52panhandle'}),Object.assign(MI('downtown',4)||{},{img:'l52tailgate'}),Object.assign(MI('downtown',5)||{},{img:'l52bikes'}),Object.assign(MI('alerts',5)||{},{img:'l52lrt'}),Object.assign(MI('downtown',6)||{},{img:'l52police'}), // Laura's pictures for the questions written into Lesson 5.2 (Dec 2026)
  BQ('downtown-f01'),BQ('downtown-05'),
  MSN(['safewalk'])];
