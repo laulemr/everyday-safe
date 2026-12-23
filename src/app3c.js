@@ -428,7 +428,7 @@ const L47=()=>[ // contrasting interpersonal cases
  BQ('psych-31'),BQ('psych-11'),
  {type:'compare',title:'Different needs, different doors',
   a:{k:'A colleague is struggling',h:'"I\'ve been having a hard few weeks."',pts:['Listen, and thank them for telling you','Point them to EFAP Immediate Resources','Respect their privacy']},
-  b:{k:'A colleague is being harassed',h:'"He keeps making remarks about my religion."',pts:['Take it seriously; don\'t brush it off','Office of Safe Disclosure and Human Rights, or the HR Partner','Report it to your supervisor']},
+  b:{k:'A colleague is being harassed',h:'"He keeps making remarks about my religion."',pts:['Take it seriously; don\'t brush it off','Office of Safe Disclosure and Human Rights, or the HR Partner','Report it to your supervisor','It counts at work events and online too']},
   cue:"Support for wellbeing goes to EFAP. Bullying or harassment goes to Safe Disclosure or your HR Partner."},
  BQ('psych-20'),BQ('psych-13'),BQ('psych-41'),BQ('psych-46')];
 
