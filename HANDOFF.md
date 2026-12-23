@@ -820,4 +820,4 @@ She is going through the rows that are partly stated, apply a general rule, disa
 - Feedback says only what the source documents say. No 'What happens' lines on questions; the label is 'What the guidance says'. Do not add reasons or likely results that are not in the documents.
 - Removed: the 20-second safety habit question (2.1), `psych-39` (late message) and `psych-34` (survey). Their pictures stay in `img/` but are not used.
 - Reworded: 1.2 'Which exits should you know?' and `security-01` ('Which number reaches ESQ Security, day or night?').
-- Kept by Laura's decision though outside the documents: CPR/speaker, faint guidance, 9-8-8, noting dates (CCOHS), 'Go by what someone does, not how they look', 'tell others to come with you as you go'.
+- Kept by Laura's decision though outside the documents: CPR/speaker, faint guidance, 9-8-8, noting dates (CCOHS), 'tell others to come with you as you go'.
