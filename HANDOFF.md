@@ -805,3 +805,7 @@ She is going through the rows that are partly stated, apply a general rule, disa
 - CCOHS check on violence, harassment and psychological safety (2026-12-23): added one line each to `psych-42`, `psych-41` and the Lesson 4.7 "Different needs, different doors" comparison. HR to confirm. Laura decided not to include family violence.
 - Lesson 1.1: only the "Your turn, with help" prompt says Kim. The demonstration before it still follows Monica (Laura's choice, 2026-12-23).
 12. **Remaining flagged questions** (about 40, mostly general rules applied to everyday moments): wording stays. `psych-20` now says to call or text 9-8-8 together, or 911 if in immediate danger. `hazmgmt-13`, `hazmgmt-f01` and `psych-42` were checked against CCOHS. For others to confirm: `plan-09` and `plan-04` (ESQ Security), `psych-13` and `psych-20` (HR).
+
+## Building lights and saving (2026-12-23)
+- **Building lights.** `bldPic()` in `src/app4.js` lays an evening tint and one light layer per unit (`img/bld-lit-1..5.webp`) over `img/enterprise-square-illustration.webp`, which is unchanged. Zones: 1 end windows, 2 office windows, 3 main floor, 4 glass tower, 5 street lamp and LRT. Partly lit shows at 55%. The fade-in is off when the device asks for reduced motion. If the picture is replaced, the five layers must be remade to match.
+- **Save and sync removed.** The course runs as a SCORM package, so the LMS keeps progress. The More page now only has a short "Your data" note. The unused sync and user-name code is still in `src/app5.js`, switched off.

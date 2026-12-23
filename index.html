@@ -550,7 +550,7 @@ h1,h2,h3,.qh,.hero h2,.unit h2{font-family:var(--serif);font-weight:600;letter-s
 .tile2 .v{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.15}
 .tile2 .s{font-size:14px;color:var(--muted)}
 .tile2 .ring{position:absolute;right:12px;bottom:12px;width:46px;height:46px}
-.tile2.bt img{position:absolute;right:0;bottom:0;width:78%;height:56%;object-fit:cover;object-position:60% 30%;border-top-left-radius:8px}
+.tile2.bt .bpic{position:absolute;right:0;bottom:0;width:78%;height:56%;object-fit:cover;object-position:60% 30%;border-top-left-radius:8px}
 .sec2{font-size:21px;margin:4px 2px 4px}
 .list2{display:grid}
 .li2{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer;color:var(--ink);min-height:64px}
@@ -725,7 +725,7 @@ h1,h2,h3,.qh,.hero h2,.unit h2{font-family:var(--serif);font-weight:600;letter-s
 .hj .ring{position:absolute;right:12px;top:12px;width:34px;height:34px}
 .hj .hn{border-top:1px solid #E0E0E0;padding-top:8px;justify-content:space-between;width:100%;line-height:1.3}
 .tile2.wide{width:100%;min-height:120px;padding-right:48%}
-.tile2.wide img{width:46%;height:100%;border-top-left-radius:0;border-bottom-left-radius:8px}
+.tile2.wide .bpic{width:46%;height:100%;border-top-left-radius:0;border-bottom-left-radius:8px}
 .krp .kri{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#F5F5F5;color:#595959;flex:none}
 .krp .go.sec{background:#fff;color:#275D38;border:2px solid #275D38;box-shadow:none;min-height:44px}
 .hero2 .g{bottom:0}
@@ -880,8 +880,8 @@ h1,h2,h3,.qh{letter-spacing:-.015em}
  .scard.u2 .tog{width:36px;height:36px;margin-left:0}
  .scard.u2 .art .ch{height:88%}}
 .tile2.wide{min-height:136px;padding-right:50%;overflow:hidden}
-.tile2.wide img{top:8px;right:8px;bottom:8px;width:calc(48% - 8px);height:calc(100% - 16px);object-fit:contain;object-position:center;background:#EEEFE7;border-radius:8px}
-@media (min-width:700px){.tile2.wide img{object-position:55% 8%}}
+.tile2.wide .bpic{top:8px;right:8px;bottom:8px;width:calc(48% - 8px);height:calc(100% - 16px);object-fit:contain;object-position:center;background:#EEEFE7;border-radius:8px}
+@media (min-width:700px){.tile2.wide .bpic{object-position:55% 8%}}
 .hint2 img{width:56px;height:auto;align-self:flex-end}
 
 /* ===== Standard lesson image frame: 2:1, 8px corners, never cropped ===== */
@@ -1013,6 +1013,15 @@ figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;m
 }
 /* Unit cards take the cream of their pictures (2026-12-22) */
 .scard.u2{background:#FDF3DD}
+/* Building lights: evening tint + one light layer per unit */
+.bpic{position:relative;display:block;overflow:hidden}
+.bpic.bhero{aspect-ratio:1672/941}
+.bpic>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.bpic .dusk{position:absolute;inset:0;background:rgb(107,133,168);mix-blend-mode:multiply}
+.bpic .lt{animation:lton .9s ease-out both;animation-delay:calc(var(--k)*.18s + .2s)}
+.bpic .lt.half{--o:.55}
+@keyframes lton{from{opacity:0}to{opacity:var(--o,1)}}
+@media (prefers-reduced-motion:reduce){.bpic .lt{animation:none;opacity:var(--o,1)}}
 </style>
 
 <a class="skip" href="#mainContent">Skip to main content</a>
@@ -3110,6 +3119,11 @@ function levelProg(){const L_=level(); if(L_===0) return {a:ESSENTIALS.filter(id
 function ringSVG(f){const R_=26,C=2*Math.PI*R_; return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${R_}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="32" cy="32" r="${R_}" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg>`;}
 function unitLight(n){const u=UNITS[n-1], s=unitStats(n), ld=unitL(n).filter(l=>S.done[l.id]).length/unitL(n).length, r=s.all?s.retained/s.all:0, v=.4*ld+.6*r; return v>=.75?'lit':v>=.25?'half':'glass';}
 const lit5=()=>`<span class="lit5" aria-hidden="true">${UNITS.map(u=>{const v=BANK?unitLight(u.n):'glass'; return `<i class="${v==='lit'?'on':v==='half'?'half':''}"></i>`;}).join('')}</span>`;
+/* The picture stays as it is. An evening tint and one light layer per unit sit on top of it. */
+const LITSRC=['img/bld-lit-1.webp','img/bld-lit-2.webp','img/bld-lit-3.webp','img/bld-lit-4.webp','img/bld-lit-5.webp'];
+const LITWHERE=['End windows','Office windows','Main floor','Glass tower','Street and LRT'];
+const litSay=()=>UNITS.map((u,k)=>`${LITWHERE[k]}: ${({lit:'lit',half:'partly lit',glass:'not lit yet'})[unitLight(u.n)]}`).join('. ')+'.';
+const bldPic=(cls,alt)=>`<span class="bpic ${cls}"><img src="img/enterprise-square-illustration.webp" alt="${alt}"><i class="dusk" aria-hidden="true"></i>${UNITS.map((u,k)=>{const v=BANK?unitLight(u.n):'glass'; return v==='glass'?'':`<img class="lt ${v}" style="--k:${k}" src="${LITSRC[k]}" alt="">`;}).join('')}</span>`;
 const litN=()=>BANK?UNITS.filter(u=>unitLight(u.n)==='lit').length:0;
 function krCardHTML(big){if(!anyDone()){const first=ESSENTIALS.map(LBY).find(l=>!S.done[l.id])||LBY('1-1');
     return `<div class="hcard"><div class="row2"><span class="watch">${ic('watch',52,2)}</span><div class="t"><b>Start with the essentials</b><span class="muted">5 short lessons · about 4 minutes a day</span></div></div><button type="button" class="btn wide" data-start="${first.id}">Start: ${first.title}${ARROW}</button><p class="muted small">Keep Ready, your weekly 3-minute episode, starts after your first lesson.</p></div>`;}
@@ -3139,7 +3153,7 @@ function heroCTA(nx,L_,lp){const started=anyDone()||Object.keys(S.prog||{}).leng
 function drawHome(){const el=$('#homeBody'); const now=new Date(), hr=now.getHours(), nx=nextLesson(), L_=level(), lp=levelProg(); const h=[];
   const bg=hr<11?1:hr<16?2:5;
   h.push(`<div class="hero3"><div class="htx"><p class="d">${now.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="homeH">${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}${S.name?', '+esc(S.name):''}</h1></div><img class="hg" src="img/team2.webp" alt="" width="1000" height="827"><div class="hcard3">${heroCTA(nx,L_,lp)}</div></div>`);
-  h.push(`<button type="button" class="tile2 bt wide" data-go="building"><span class="k">Your building</span><span class="v">${litN()} of 5 lit</span><span class="s">Each unit lights up part of ESQ</span><img src="img/enterprise-square-illustration.webp" alt=""></button>`);
+  h.push(`<button type="button" class="tile2 bt wide" data-go="building"><span class="k">Your building</span><span class="v">${litN()} of 5 lit</span><span class="s">Each unit lights up part of ESQ</span>${bldPic('','')}</button>`);
   const up=[];
   if(false) up.push(`<button type="button" class="li2" data-start="${nx.id}" ${unlocked(nx)?'':'disabled'}><span class="ic2" style="background:color-mix(in srgb,${uc(nx.u)} 16%,#fff);color:${uc(nx.u)}">${ic(nx.icon,22)}</span><span class="t"><b>${nx.title}</b><span>${S.prog[nx.id]?'Continue · ':''}${UNITS[nx.u-1]?UNITS[nx.u-1].short+' · ':''}lesson ${nx.id.replace('-','.')}</span></span>${CHEV()}</button>`);
   const mis=MISSIONS.find(m=>!S.missions[m.id]&&LESSONS.some(l=>l.mis===m.id&&S.done[l.id]));
@@ -3161,10 +3175,10 @@ function drawKR(){const el=$('#krBody'); const h=[krCardHTML(true)];
 
 function drawBuilding(){const el=$('#bBody'); if(!BANK){el.innerHTML='<p class="muted">Loading…</p>'; return;}
   const ust=UNITS.map(u=>{const s=unitStats(u.n), v=unitLight(u.n), pct=x=>s.all?x/s.all*100:0;
-    return `<li><div class="l1"><b>${u.short}: ${u.title} <span class="pill ${v==='lit'?'ok':v==='half'?'due':''}">${v==='lit'?'Lit':v==='half'?'Partly lit':'Not lit yet'}</span></b><span class="muted small">${s.retained} retained · ${s.due+s.practice} due · ${s.all-s.unseen} seen of ${s.all}</span></div><span class="bar" role="img" aria-label="${u.short}: ${s.retained} retained, ${s.due+s.practice} due, ${s.learning} learning, ${s.unseen} unseen, of ${s.all}"><i style="width:${pct(s.retained)}%"></i><i class="due" style="width:${pct(s.due+s.practice)}%"></i><i class="seen" style="width:${pct(s.learning)}%"></i></span></li>`;}).join('');
-  el.innerHTML=`<img class="bhero" src="img/enterprise-square-illustration.webp" alt="Illustration of Enterprise Square on Jasper Avenue: the historic stone building with a glass tower behind it, an LRT entrance and people on the street.">
+    return `<li><div class="l1"><b>${u.short}: ${u.title} <span class="pill ${v==='lit'?'ok':v==='half'?'due':''}">${v==='lit'?'Lit':v==='half'?'Partly lit':'Not lit yet'}</span></b><span class="muted small">${LITWHERE[u.n-1]} · ${s.retained} retained · ${s.due+s.practice} due · ${s.all-s.unseen} seen of ${s.all}</span></div><span class="bar" role="img" aria-label="${u.short}: ${s.retained} retained, ${s.due+s.practice} due, ${s.learning} learning, ${s.unseen} unseen, of ${s.all}"><i style="width:${pct(s.retained)}%"></i><i class="due" style="width:${pct(s.due+s.practice)}%"></i><i class="seen" style="width:${pct(s.learning)}%"></i></span></li>`;}).join('');
+  el.innerHTML=`${bldPic('bhero','Illustration of Enterprise Square on Jasper Avenue: the historic stone building with a glass tower behind it, an LRT entrance and people on the street. '+litSay())}
    <div class="hcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="font-size:20px">${litN()} of 5 areas lit</h2>${lit5()}</div>
-    <p class="muted small">Each area stands for a unit: the stairwells for getting out, the offices for preventing hazards, the Security desk for getting help, the team room for speaking up, and the street and LRT for heading home.</p>
+    <p class="muted small">Each area stands for a unit: the end windows (stairwells) for getting out, the office windows for preventing hazards, the main floor (Security desk) for getting help, the glass tower for your team, and the street and LRT for heading home.</p>
     <ul class="ulist">${ust}</ul>
     <p class="legend"><span><i style="background:var(--green)"></i>Retained</span><span><i style="background:#FFB600"></i>Due or needs practice</span><span><i style="background:#6CC24A"></i>Learning</span><span><i style="background:var(--line)"></i>Unseen</span></p>
     <details class="more"><summary>What lights an area?</summary><ul><li>Finishing the unit's lessons lights it partly.</li><li>Retaining its questions in Keep Ready (right on two separate days) lights it fully.</li><li>Lights never switch off. Questions just come due again.</li></ul></details></div>`;}
@@ -3258,7 +3272,7 @@ function drawMe(){const el=$('#meBody'); const L_=level();
    <div class="card"><h2 id="floorH">Your floor</h2><p class="muted small">Used for your nearest AED, help station and floor plan.</p><div class="seg">${Object.entries(FLOORS).map(([k,f])=>`<button type="button" aria-pressed="${S.floor===k}" data-f="${k}">${f.name}</button>`).join('')}</div></div>
    <div class="card" id="syncCard"></div>
    <div class="card"><h2>For team leads and facilitators</h2><p class="muted small">A launch note, a 10-minute huddle script, team totals, and the quarterly team challenge.</p><div class="seg"><button type="button" id="leadsBtn">Open the leads guide</button><button type="button" id="teamBtn">Run a team challenge</button></div></div>
-   <div class="card"><h2>Start over</h2><p class="muted small">Clears your lessons, review schedule, missions and badges everywhere they're synced.</p><div><button type="button" class="btn warn sm" id="resetBtn">Restart from the beginning</button></div></div>`;
+   <div class="card"><h2>Start over</h2><p class="muted small">Clears your lessons, review schedule, missions and badges.</p><div><button type="button" class="btn warn sm" id="resetBtn">Restart from the beginning</button></div></div>`;
   $$('[data-m]',el).forEach(b=>b.onclick=()=>{const id=b.dataset.m;
     if(id==='save') copyText('780-428-1541'); if(id==='alertus') S.alertusNote=b.dataset.a; if(id==='warden'){const v=$('#wIn').value.trim(); if(!v){toast('Type a name first'); $('#wIn').focus(); return;} S.warden=v.slice(0,60);}
     S.missions[id]=DAY(); const n=Object.keys(S.missions).length; const bd=earn('field')||(n>=5?earn('field5'):null); save(); kpiPush(); toast(bd?`${ic('pin',18)} Badge earned: ${bd.n}`:`${ic('check',18)} Mission done`); drawMe(); const h=$('#misH'); h.tabIndex=-1; h.focus({preventScroll:true});});
@@ -3334,15 +3348,9 @@ function syncLine(){return ({lms:`${ic('check',16,3)} Saved to your course recor
 const B64={enc:s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),dec:s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))};
 function progressCode(){const o=stripS(S); ['kw','pulse','_t'].forEach(k=>delete o[k]); return 'ESQ2.'+B64.enc(JSON.stringify(o));}
 function readCode(txt){const m=String(txt||'').trim().replace(/\s+/g,''); if(!/^ESQ[12]\./.test(m)) return null; try{const o=JSON.parse(B64.dec(m.slice(5))); return o&&typeof o==='object'&&o.done&&typeof o.done==='object'?o:null;}catch(e){return null;}}
+/* The course runs as a SCORM package and the LMS keeps progress, so there are no save, sync or progress-code controls (Laura, 2026-12-23). This card only says what is saved. */
 function drawSync(){const el=$('#syncCard'); if(!el) return;
-  el.innerHTML=`<h2>Save and sync</h2>${userCardHtml()}<p class="muted small" id="syncSt" role="status" ${USER&&userOn()?'hidden':''}>${syncLine()}</p>
-   <details class="pcode"><summary>Your data</summary><p class="muted small">${LMS?"Saved: lessons done, first-try scores, your review schedule, missions, readiness ratings and next-step choices. Where: your course record in the learning system, and this browser. Course administrators can see whether you have completed the course, your final-challenge score and your progress. Your Floor Warden's name and anything you type in reflections stay on this device.":"Saved: lessons done, first-try scores, your review schedule, missions, readiness ratings and next-step choices. Where: this browser"+(CAP.uid?" and your claude.ai storage (Anthropic)":"")+(userOn()?". If you create a user name, the same progress is also kept in a U of A Google Sheet under a code made from that name":"")+". Your Floor Warden's name and anything you type in reflections stay on this device."}</p>${CAP.uid?'<button type="button" class="btn sec sm" id="delSync">Delete my synced data</button>':''}</details>
-   <details class="pcode" ${LMS?'hidden':''}><summary>Move to another device with a progress code</summary><p class="muted small">Copy your code here, then paste it on the other device.</p><button type="button" class="btn sec sm" id="pcCopy">${ic('copy',18)} Copy my progress code</button><label for="pcIn" class="lbl">Paste a code to restore</label><textarea id="pcIn" rows="3" spellcheck="false" autocomplete="off"></textarea><div><button type="button" class="btn blue sm" id="pcGo">Restore progress</button></div></details>`;
-  userCardWire();
-  const ds=$('#delSync'); if(ds) ds.onclick=()=>dialog('Delete your synced data?',"This removes your progress from your claude.ai storage and this week's team tally. Progress in this browser stays.",'Delete synced data','Cancel',async()=>{try{await CAP.db.doc('data/users/'+CAP.uid+'/progress').delete(); if(S.kw) await CAP.db.doc('kpi/'+S.kw.id).delete(); CAP.uid=null; setSync('local'); toast('Synced data deleted. Sync is off until you reload.');}catch(e){toast("Couldn't delete right now. Try again.");}});
-  $('#pcCopy').onclick=()=>{const c=progressCode(); copyText(c); const t=$('#pcIn'); if(t&&!t.value){t.value=c; t.select();}};
-  $('#pcGo').onclick=()=>{const o=readCode($('#pcIn').value); if(!o){toast("That doesn't look like an Everyday Safe progress code."); $('#pcIn').focus(); return;}
-    dialog('Replace your progress?','Your progress on this device will be replaced with the progress in the code.','Replace progress','Cancel',()=>{const w=S.warden, nm=S.name; delete o.kw; S=coerceS(o.v===2?Object.assign(fresh(),o):o); S.warden=w; S.name=nm; S.epoch=Date.now(); save(); flushSync(); render(); toast(ic('check',18)+' Progress restored');});};}
+  el.innerHTML=`<h2>Your data</h2><p class="muted small">${LMS?"Your progress saves by itself to your course record in the learning system. That covers lessons done, scores, your review schedule, missions, readiness ratings and next-step choices. Course administrators can see whether you've finished, your final-challenge score and your progress.":"Your progress saves by itself in this browser: lessons done, scores, your review schedule, missions, readiness ratings and next-step choices."} Your Floor Warden's name and anything you type in reflections stay on this device.</p>`;}
 async function initCaps(){if(LMS) return; let tries=0; while(!(window.claude&&typeof window.claude.use==='function')&&tries<20){await new Promise(r=>setTimeout(r,150)); tries++;}
   if(!(window.claude&&typeof window.claude.use==='function')) return;
   try{const [db,user,com]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('comments')].map(p=>p.catch(()=>null)));
