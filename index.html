@@ -1438,8 +1438,8 @@ const M=[
   {t:"So the incident gets logged",fb:"Reporting comes later. This call is about speed."}]},
  {build:'aed'},
  {type:'choice',img:'spill',q:"A cleaning chemical spills and people nearby feel dizzy.",opts:[
-  {t:"Call 911, keep people away, then call Security",ok:1,fb:"Same pattern as a medical emergency: 911 first."},
-  {t:"Open the windows and mop it up",fb:"Fresh air sounds helpful, but cleaning it up keeps you in the fumes. Keep people at a distance and call 911."}, {t:"Report the spill to ClikFix and put up a wet floor sign",fb:"That fits a water spill. People feeling dizzy makes this an emergency, so call 911 first.",c:"The people who feel dizzy wait for help while the request goes to building repairs."}]}
+  {t:"Call 911, keep people away, then call Security",ok:1,fb:"For any hazardous or unknown spill, call 911 first, even if nobody feels ill yet."},
+  {t:"Open the windows and mop it up",fb:"Fresh air sounds helpful, but cleaning it up keeps you in the fumes. Keep people at a distance and call 911."}, {t:"Report the spill to ClikFix and put up a wet floor sign",fb:"That fits a water spill. A hazardous chemical is an emergency, so call 911 first.",c:"The people who feel dizzy wait for help while the request goes to building repairs."}]}
  ],recap:()=>["911 first, and stay on the line.","Then call ESQ Security: 780-428-1541.",`Your nearest AED: ${F().aed}.`]},
 {id:'late',icon:'moon',title:'Working late',blurb:"Check in, get out, get home safely.",steps:[
  {type:'story',time:'Thursday · 5:40 PM',title:'Deadline tomorrow',text:"Your facilitation guide is due in the morning. You'll be at your desk until about 9 PM."},
@@ -1594,7 +1594,7 @@ const LEARN={
   {i:'x',t:'Possible gunfire',p:["<b>Get out</b> if you can. Warn others, but <b>don't wait</b>.","Can't? <b>Hide</b>: lock, block, lights off, silent.","<b>Fight</b> only as a last resort."],x:["Leave your things.","Leaving belongings is different from a fire alarm, when you grab your keys and coat.","Once you're safe, call 911."]}],
  medical:[
   {i:'phone',t:'Call 911 first',p:["Ask for an <b>ambulance</b>.","Give <b>10230 Jasper Ave</b> (between 102 and 103 St), your <b>name, phone</b> and exact location.","Stay on until the <b>dispatcher hangs up</b>."],x:["Also give your unit.","Put the phone on speaker and follow the dispatcher's instructions, including CPR if they tell you to.","Someone nearby? Ask them to call ESQ Security now for the AED."]},
-  {i:'heart',t:'Then call Security',p:()=>["Call <b>780-428-1541</b>. They bring <b>first aid and an AED</b>.",`Your nearest AED: <b>${F().aed}</b>.`,"Spill making people ill? <b>911</b>, keep people away, then Security."],x:()=>["Security also holds an elevator and meets paramedics at the street.",`First aid kits near you: ${F().aid}.`]}],
+  {i:'heart',t:'Then call Security',p:()=>["Call <b>780-428-1541</b>. They bring <b>first aid and an AED</b>.",`Your nearest AED: <b>${F().aed}</b>.`,"Hazardous or unknown spill, or people feel ill? <b>911</b>, keep people away, then Security."],x:()=>["Security also holds an elevator and meets paramedics at the street.",`First aid kits near you: ${F().aid}.`]}],
  late:[
   {i:'moon',t:'Check in after hours',p:["Tell Security: <b>780-428-1541</b>, the logbook, or email.","Give <b>name, location, phone</b> and when you'll leave.","Working alone? <b>Tell your supervisor</b> too."],x:["Plans change? Call Security to update them.","Plan ahead: work with a colleague or carry a cell phone, and close and lock doors after hours."]},
   {i:'pin',t:'Check out, walk safe',p:["After an alarm, <b>tell Security you're out</b>.","<b>Safe Walk</b>: free escort within two blocks."],x:["Otherwise responders may search the building for you.","Book Safe Walk through Security, about an hour ahead if you can."]},
@@ -2790,7 +2790,7 @@ const L22=()=>[ // Problem → Model → Solve
  {type:'model',kicker:'Watch an expert weigh the options',title:'Three fixes for the printer cord',text:"Your team suggests three fixes. An expert checks each one against the five levels you just saw, then asks about the levels nobody mentioned.",
   steps:[{img:'l22demo1',act:'Move the printer next to the outlet, so no cord crosses the walkway.',cue:"Elimination. The hazard is gone, so no one has to remember anything. The printer is heavy, so the move takes some arranging, but this is the strongest fix."},
    {img:'l22demo2',act:"If the printer can't be moved right away, cover the cord with a rubber cord protector strip.",cue:"Engineering. It separates feet from the cord, but the cord is still there. Use it to keep people safe until the printer is moved."},
-   {img:'l22demo3',act:'Put up a bright "Watch your step" sign.',cue:"Administrative. It relies on people noticing and remembering. Two people have already tripped, so a sign alone isn't enough."},
+   {img:'l22demo3',act:'If the printer can\'t be moved right away, put up a bright "Watch your step" sign.',cue:"Administrative. It relies on people noticing and remembering. Two people have already tripped, so a sign alone isn't enough."},
    {act:'Check the two levels nobody suggested.',cue:"Substitution: a different cord would still be a cord to trip on. PPE: no protective gear stops a trip. Not every level fits every hazard, but it's worth checking all five."},
    {img:'l22demo4',act:'Pick the highest one you can, then reassess.',cue:"Cover the cord today and arrange the move. Once the printer is moved, walk the route again. Is the walkway clear? Then the risk is acceptable."}]},
  ...workedSteps('u-control').map((s,i)=>i===0?Object.assign(s,{simg:QIMG.boxhall}):Object.assign(s,{img:'boxhall'})),
