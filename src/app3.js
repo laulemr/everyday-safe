@@ -36,15 +36,15 @@ const epiOf=()=>EPIS[WEEK()%EPIS.length];
 function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
   if(Array.isArray(q.img)&&q.img[0]){QIMG['bank-'+q.id]=q.img; b.img='bank-'+q.id;} // optional question image from bank.json: "img":["img/file.webp","alt text"]
   const f=q.format;
-  if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
+  if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
   const d=q[f];
-  if(f==='dialogue') return Object.assign(b,{type:'dialogue',opts:shuffle(d.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')}))});
-  if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),fb:escR(c.fb||'')}))});
+  if(f==='dialogue') return Object.assign(b,{type:'dialogue',opts:shuffle(d.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')}))});
+  if(f==='sort') return Object.assign(b,{type:'sort',title:escR(q.title||''),buckets:d.buckets.map(escR),cards:d.cards.map(c=>({t:escR(c.t),bucket:escR(c.bucket),also:c.also?escR(c.also):'',fb:escR(c.fb||'')}))});
   if(f==='order') return Object.assign(b,{type:'order',items:d.steps.map(escR),extra:d.distractor?[escR(d.distractor)]:[],fb:escR(d.fb||'')});
   if(f==='rank') return Object.assign(b,{type:'rank',items:d.items.map(i=>({t:escR(i.t),reason:escR(i.reason||'')}))});
   if(f==='hotspot'){const img=q.id==='plan-09'?['plan',(S.floor||'2')]:q.id==='alerts-f01'&&!b.img?['qv','redx']:null;
-    const opts=shuffle(d.list_alternative).map(o=>({t:escR(o.t),ok:o.ok?1:0,fb:escR(o.fb||'')}));
-    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',img2:img,opts,fb:escR(d.miss_fb||'')});}
+    const opts=shuffle(d.list_alternative).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')}));
+    return Object.assign(b,{type:opts.filter(o=>o.ok).length>1?'multi':'choice',img2:img,opts,hunt:1,fb:escR(d.miss_fb||'')});}
   if(f==='branching') return Object.assign(b,{type:'branch',title:escR(q.title||''),setup:escR(d.setup||''),nodes:d.nodes.map(n=>({id:n.id,prompt:escR(n.prompt),choices:shuffle(n.choices).map(c=>({t:escR(c.t),consequence:escR(c.consequence||''),next:c.next,good:!!c.good}))})),resolution:escR(d.resolution||'')});
   return null;}
 
@@ -57,8 +57,15 @@ function workedSteps(id){const w=WORKED[id]; if(!w) return [];
 function lessonPool(l){return BANK?BANK.questions.filter(q=>lessonOfQ(q)===l.id):[];}
 const isExtraQ=id=>!!(QB[id]&&/^x\./.test(QB[id].lesson));
 EXTRAS.forEach(l=>{l.flow=()=>lessonPool(l).slice().sort((a,b)=>a.id<b.id?-1:1).map(toItem).filter(Boolean);});
+/* "Your turn" is two cards: the practice (count, Keep in mind), then its first situation, which says how many questions belong to it.
+   s.n = questions about the situation; left out, it is every question up to the next "New situation" card. s.n===0: only sets the scene. */
+function splitTurn(body){const isQ=x=>!NONQ.includes(x.type), i=body.findIndex(s=>s.type==='bridge'&&s.s); if(i<0) return;
+  const b=body[i], after=body.slice(i+1), j=after.findIndex(x=>x.type==='story'), run=(j<0?after:after.slice(0,j)).filter(isQ).length, all=after.filter(isQ).length;
+  const n=b.s.n==null?run:b.s.n, rest=run-n; b.nq=all; b.many=n<all;
+  const about=!n?'':n===all?`All ${n} questions are about this.`:(n===1?'The next question is about this.':`The next ${n} questions are about this.`)+(rest>1?' The ones after that are separate.':rest===1?' The one after that is separate.':'');
+  body.splice(i+1,0,{type:'story',first:1,label:!n?'Setting the scene':n===all?'Your situation':'First situation',time:b.s.time,title:b.s.title,text:b.s.text,alarm:b.s.alarm,about});}
 function buildLesson(l,pickIds){
-  if(l.flow){const body=l.flow().map(s=>s&&s.build?BUILD[s.build]():s).filter(Boolean); const LT=['teach','model','compare','explore'];
+  if(l.flow){const body=l.flow().map(s=>s&&s.build?BUILD[s.build]():s).filter(Boolean); const LT=['teach','model','compare','explore']; splitTurn(body);
     return {steps:[{type:'intro',nl:body.filter(s=>LT.includes(s.type)).length,nq:body.filter(s=>!NONQ.includes(s.type)).length}].concat(body),picks:[]};}
   const cards=l.m?(LEARN[l.m]||[]).map((c,k)=>({c,vkey:l.m+'-'+k})):(l.cards||[]).map(([s,k])=>({c:LEARN[s][k],vkey:s+'-'+k}));
   let prac=[], picks=pickIds||[];
@@ -81,7 +88,7 @@ function startLesson(id,restart,resume){const l=LBY(id); if(!l) return; if(!unlo
   if(!BANK){toast('Loading questions…'); loadBank().then(()=>startLesson(id,restart,true)).catch(()=>toast("Couldn't load the questions. Check your connection and try again.")); return;}
   const sv=!restart&&S.prog[id]; const {steps,picks}=buildLesson(l,sv&&Array.isArray(sv.pick)?sv.pick:null);
   openPlayer({kind:l.final?'final':'lesson',l,steps,picks,pos:sv&&sv.pos<steps.length?sv.pos:0,resumed:!!(sv&&sv.pos)});}
-function openPlayer(o){
+function openPlayer(o){ drawTopBadges();
   PL=Object.assign({q:o.steps.map(s=>Object.assign({},s)),view:0,res:{},cache:{},right:0,of:0,first:0,inter:0,used:new Set(o.picks||[]),t0:Date.now(),done:false},o);
   PL.total=PL.q.length; PL.view=PL.pos||0;
   for(let k=0;k<PL.view;k++) if(!NONQ.includes(PL.q[k].type)) PL.res[k]={ok:true,skip:true};
@@ -136,7 +143,7 @@ function resolve(r){const it=PL.q[PL.view]; if(PL.res[PL.view]) return;
     PL.q.push(nx||Object.assign({},it,{_retry:true,_n:(it._n||0)+1,opts:it.opts?shuffle(it.opts):it.opts}));}
   PL.total=PL.q.length; setBar();
   const box=PL.cur.el; const old=$('.fb',box); if(old) old.remove();
-  const title=r.title||(ok?'Good call':'What would happen');
+  const title=r.title||(ok?'Good call':"There's a stronger move");
   box.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'no'}" role="status" tabindex="-1"><div class="fbh"><span class="fbi">${ok?ic('check',22,3):'<b aria-hidden="true" style="font:700 22px var(--serif)">!</b>'}</span><div><p class="fbt">${title}</p>${r.sub?`<p class="fbs">${r.sub}</p>`:''}</div></div><div class="fbb">${r.body||''}${!ok&&PL.kind==='lesson'&&(it._n||0)<2?'<p class="muted small">You\'ll get another situation like this before the lesson ends.</p>':''}</div></div>`);
   addReport(box,it); const fb=$('.fb',box); fb.focus({preventScroll:true}); fb.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
   pMain.hidden=false; pMain.disabled=false; pMain.textContent=PL.view>=PL.q.length-1?'Finish':'Next question →'; pPrev.hidden=true; refreshMeta(); saveProg();}
@@ -162,27 +169,26 @@ R.intro=(it,el)=>{const l=PL.l, u=UNITS[l.u-1];
    ${img}
    <p class="muted">${l.extra?'These are extra questions on detail you can always look up. They don\'t count toward a unit, a badge or the final challenge.':l.final?'Match the numbers, sort who to call, then work through one situation. 80% right on the first try earns the Everyday Safe badge.':'Read the cards, see how an expert would handle it, then practise. Missed something? You\'ll get another situation like it.'}</p>`;};
 R.teach=(it,el)=>{const pts=typeof it.c.p==='function'?it.c.p():it.c.p, ttl=typeof it.c.t==='function'?it.c.t():it.c.t, fl=S.floor||'2', vk=it.vkey;
-  const vis=LIMG[vk]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${LIMG[vk][0]}" alt="${esc(LIMG[vk][1])}"></figure>`:vk==='plan-1'?`<figure class="vis plan-img"><img loading="lazy" decoding="async" src="${VPLAN[fl]}" alt="ESQ emergency plan for the ${F().name}, showing emergency stairwells, exit doors, the mobility rescue location${fl==='4'?'':' and AED locations'}."></figure>`:VIS[vk]?`<figure class="vis" style="--c:${uc(PL.l.u)}"><svg viewBox="0 0 320 180" role="img" aria-label="${esc(VIS[vk][0])}">${VIS[vk][1]}</svg></figure>`:'';
+  const vis=LIMG[vk]?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${LIMG[vk][0]}" alt="${esc(LIMG[vk][1])}"></figure>`:vk==='plan-1'?`<figure class="vis plan-img"><img loading="lazy" decoding="async" src="${VPLAN[fl]}" alt="ESQ emergency plan for the ${F().name}, showing emergency stairwells, exit doors, the mobility rescue location${fl==='4'?'':' and AED locations'}."></figure>`:VIS[vk]?`<figure class="vis" style="--c:${uc(PL.l.u)}"><svg viewBox="0 0 320 ${VIS[vk][2]||180}" role="img" aria-label="${esc(VIS[vk][0])}">${VIS[vk][1]}</svg></figure>`:'';
   const xs=typeof it.c.x==='function'?it.c.x():it.c.x;
   el.innerHTML=`<p class="tag">${ic('book',16,3)} Learn · ${it.n} of ${it.of}</p><h2 class="qh">${ttl}</h2>${vis}
    <ul class="tpts">${pts.map(x=>`<li><span class="dot">${ic('check',14,3.2)}</span><span>${x}</span></li>`).join('')}</ul>
    ${xs&&xs.length?`<details class="more"><summary>More detail</summary><ul>${xs.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}`;};
 R.worked=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Worked example · how an expert thinks it through</p><h2 class="qh">${it.title}</h2><p class="txt">${it.text}</p>${it.simg?`<figure class="intro-img"><img loading="lazy" decoding="async" src="${it.simg[0]}" alt="${esc(it.simg[1])}"></figure>`:''}
   <ol class="wsteps">${it.steps.map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join('')}<li><b>Your turn.</b> Choose the next step on the next screen.</li></ol>`;};
-R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic('check',16,3)} Learn · done</p><h2 class="qh">Your turn: ${it.nq} practice item${it.nq>1?'s':''}</h2><p class="muted">Keep in mind:</p><ul class="chips">${it.titles.map(t=>`<li>${t}</li>`).join('')}</ul>`;};
-R.story=(it,el)=>{const m=PL.l&&PL.l.m;
-  el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
+R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic('check',16,3)} Learn · done</p><h2 class="qh">Your turn: ${it.nq} practice item${it.nq>1?'s':''}</h2>${it.many?`<p class="txt">You'll see more than one situation.</p>`:''}${it.titles.length?`<p class="muted">Keep in mind:</p><ul class="chips">${it.titles.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}`;};
+R.story=(it,el)=>{const m=PL.l&&PL.l.m, nw=/^New situation/.test(it.time);
+  el.innerHTML=`<p class="tag">${ic('pin',16,3)} ${nw?it.time:it.label||'Setting the scene'}</p><div class="scene2 ${it.alarm?'alarm':nw?'newsit':''}">${ic(it.alarm?'bell':'pin',28)}<div>${nw?'':`<p class="when">${it.time}</p>`}<h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>${it.about?`<p class="muted">${it.about}</p>`:''}`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
 function optBtn(o,k){const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.key=k+1; b.setAttribute('aria-pressed','false'); b.innerHTML=`<span class="key" aria-hidden="true">${'ABCDEFGH'[k]}</span><span class="ot">${o.t}${o.sub?`<span class="sub">${o.sub}</span>`:''}</span>`; return b;}
 R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.className='opts'+(it.type==='dialogue'?' say':''); box.setAttribute('role','group'); box.setAttribute('aria-label','Options'); let sel=null;
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});
   el.appendChild(box);
   PL.cur.eval=()=>{const o=it.opts[sel], right=it.opts.find(x=>x.ok); $$('.opt',box).forEach((x,k)=>{x.disabled=true; x.setAttribute('aria-pressed','false'); const tx=$('.ot',x);
-      if(it.opts[k].ok){x.classList.add('ok'); tx.insertAdjacentHTML('beforeend',markL(k===sel?'✓ Your choice · best move':'✓ Best move','ok'));} else if(k===sel){x.classList.add('no'); tx.insertAdjacentHTML('beforeend',markL('Your choice','you'));}});
-    const cq=x=>x.c||CONSEQ[x.t.replace(/<[^>]+>/g,'')]||'';
-    const youC=cq(o), bestC=cq(right);
-    if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">What happens</p><p>${youC||o.fb||it.fb||''}</p></div>${youC&&(o.fb||it.fb)?`<p class="why"><b>Why it works:</b> ${o.fb||it.fb}</p>`:''}`};
-    return {ok:false,title:'What would happen',body:`<div class="cq"><p class="lab">You chose: ${o.t}</p><p>${youC||o.fb||''}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
-      <div class="cq good"><p class="lab">A stronger move: ${right.t}</p><p>${bestC||right.fb||''}</p></div>`};};
+      if(it.opts[k].ok){x.classList.add('ok'); tx.insertAdjacentHTML('beforeend',markL(k===sel?'✓ Your choice · best move':'✓ Best move','ok'));} else if(k===sel){x.classList.add(o.mid?'ok':'no'); tx.insertAdjacentHTML('beforeend',o.mid?markL('Your choice · works too','ok'):markL('Your choice','you'));}});
+    const G='What the guidance says', gd=f=>f?`<b>${G}:</b> ${f}`:'';
+    if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">${G}</p><p>${o.fb||it.fb||''}</p></div>`};
+    return {ok:!!o.mid,title:o.mid?'That works':"There's a stronger move",body:`<div class="cq${o.mid?' good':''}"><p class="lab">You chose: ${o.t}</p>${o.fb&&o.fb!==right.fb?`<p>${gd(o.fb)}</p>`:''}</div>
+      <div class="cq good"><p class="lab">${o.mid?'An even stronger move':'A stronger move'}: ${right.t}</p><p>${gd(right.fb)}</p></div>`};};
   const ev=PL.cur.eval;};
 R.dialogue=R.choice;
 R.multi=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend','<p class="hint">Select all that apply.</p>'); const box=document.createElement('div'); box.className='opts';
@@ -192,7 +198,7 @@ R.multi=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend','<p class="hint
     $$('.opt',box).forEach((x,k)=>{const on=x.getAttribute('aria-pressed')==='true', o=it.opts[k]; x.disabled=true; x.setAttribute('aria-pressed','false'); const tx=$('.ot',x);
       if(o.ok){x.classList.add('ok'); if(on) nR++; else exact=false; tx.insertAdjacentHTML('beforeend',markL(on?'✓ You chose this · counts':'✓ Also counts','ok'));} else if(on){x.classList.add('no'); exact=false; tx.insertAdjacentHTML('beforeend',markL("You chose this · doesn't count",'you'));} else nR++;
       if(o.fb&&(on||o.ok)) fbs.push(`<li><b>${o.t}</b>: ${o.fb}</li>`);});
-    return {ok:exact,right:nR,of:it.opts.length,title:exact?"That's right":'Almost',body:`${it.fb?`<p>${it.fb}</p>`:''}${fbs.length?`<ul>${fbs.join('')}</ul>`:''}`};};};
+    return {ok:exact,right:nR,of:it.opts.length,title:exact?"That's right":'Almost',body:`${it.hunt&&exact?'<p>You found them all.</p>':it.fb?`<p>${it.fb}</p>`:''}${fbs.length?`<ul>${fbs.join('')}</ul>`:''}`};};};
 R.order=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend',`<p class="hint">Tap the steps in order.${it.extra&&it.extra.length?` ${it.extra.length===1?'One step doesn\'t':'Some steps don\'t'} belong.`:''} Tap a placed step to send it back.</p>`);
   const n=it.items.length; const tiles=shuffle(it.items.map((t,k)=>({t,k})).concat((it.extra||[]).map((t,k)=>({t,k:n+k})))); let seq=[];
   const ans=document.createElement('div'); ans.className='answer'; ans.dataset.empty='Your order appears here'; ans.setAttribute('role','group'); ans.setAttribute('aria-label','Your order');
@@ -211,17 +217,17 @@ R.rank=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend','<p class="hint"
       ol.appendChild(li); if(focusK===k){const b=dir==='up'?(p===0?dn:up):(p===ord.length-1?up:dn); b.focus();}});}
   draw();
   PL.cur.eval=()=>{let nR=0; ord.forEach((k,p)=>{if(k===p) nR++;}); const ok=nR===ord.length; $$('li',ol).forEach((li,p)=>{li.classList.add(ord[p]===p?'ok':'no'); $$('button',li).forEach(b=>b.disabled=true);});
-    return {ok,right:nR,of:ord.length,title:ok?'Right ranking':`${nR} of ${ord.length} in the right place`,body:`<p class="ans">Strongest to weakest:</p><ol>${it.items.map(x=>`<li><b>${x.t}</b> ${x.reason}</li>`).join('')}</ol>`};};};
+    return {ok,right:nR,of:ord.length,title:ok?'Right ranking':`${nR} of ${ord.length} in the right place`,body:`<p class="ans">${ok?'Strongest to weakest:':'The right order, strongest to weakest:'}</p><ol>${it.items.map((x,k)=>`<li><b>${x.t}</b> ${x.reason}${ord[k]===k?'':` <b>(You put this ${['1st','2nd','3rd'][ord.indexOf(k)]||ord.indexOf(k)+1+'th'}.)</b>`}</li>`).join('')}</ol>`};};};
 function live(t){const lv=$('#live'); lv.textContent=''; requestAnimationFrame(()=>lv.textContent=t);}
 R.sort=(it,el)=>{head(it,el); it.auto=1; const cards=shuffle(it.cards); let k=0, nR=0; const log=[];
   el.insertAdjacentHTML('beforeend',`<p class="hint">Choose where each situation goes. Every card shows the reason.</p>`);
   const box=document.createElement('div'); box.className='sortc'; el.appendChild(box);
   const lg=document.createElement('ul'); lg.className='sortlog'; lg.setAttribute('aria-label','Sorted so far'); el.appendChild(lg);
   function show(){const c=cards[k]; box.innerHTML=`<p class="cnt">Card ${k+1} of ${cards.length}</p><p class="card-t">${c.t}</p><div class="buckets" role="group" aria-label="Where does it go?">${it.buckets.map((b,j)=>`<button type="button" class="bucket" data-key="${j+1}" data-b="${j}">${b}</button>`).join('')}</div><div class="cfb" aria-live="polite"></div>`;
-    $$('.bucket',box).forEach(btn=>btn.onclick=()=>{if($('.bucket[disabled]',box)) return; const b=it.buckets[+btn.dataset.b], ok=b===c.bucket; if(ok) nR++;
-      $$('.bucket',box).forEach(x=>{x.disabled=true; const bb=it.buckets[+x.dataset.b]; if(bb===c.bucket) x.classList.add('ok'); else if(x===btn) x.classList.add('no');});
-      btn.insertAdjacentHTML('beforeend',markL(ok?'✓ Your choice · right':'Your choice','ok'.replace('ok',ok?'ok':'you')));
-      log.push({c,b,ok}); $('.cfb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}"><p class="fbt">${ic(ok?'check':'help',18,3)} ${ok?'Right':`Goes to: ${c.bucket}`}</p><p>${c.fb}</p><button type="button" class="btn sm" id="sNext">${k<cards.length-1?'Next card':'See results'}</button></div>`;
+    $$('.bucket',box).forEach(btn=>btn.onclick=()=>{if($('.bucket[disabled]',box)) return; const b=it.buckets[+btn.dataset.b], alt=!!c.also&&b===c.also, ok=b===c.bucket||alt; if(ok) nR++;
+      $$('.bucket',box).forEach(x=>{x.disabled=true; const bb=it.buckets[+x.dataset.b]; if(bb===c.bucket) x.classList.add('ok'); else if(x===btn) x.classList.add(alt?'ok':'no');});
+      btn.insertAdjacentHTML('beforeend',markL(alt?'✓ Your choice · works too':ok?'✓ Your choice · right':'Your choice','ok'.replace('ok',ok?'ok':'you')));
+      log.push({c,b,ok}); $('.cfb',box).innerHTML=`<div class="fb ${ok?'ok':'no'}"><p class="fbt">${ic(ok?'check':'help',18,3)} ${alt?`That works. Even stronger: ${c.bucket}`:ok?'Right':`Goes to: ${c.bucket}`}</p><p>${c.fb}</p><button type="button" class="btn sm" id="sNext">${k<cards.length-1?'Next card':'See results'}</button></div>`;
       lg.insertAdjacentHTML('beforeend',`<li>${ok?ic('check',16,3):ic('help',16,3)}<span>${c.t.replace(/<[^>]+>/g,'').slice(0,90)} → <b>${c.bucket}</b></span></li>`);
       const nb=$('#sNext',box); nb.focus(); nb.onclick=()=>{k++; if(k<cards.length){show(); const f=$('.bucket',box); f&&f.focus();} else {box.remove(); resolve({ok:nR>=cards.length-1,right:nR,of:cards.length,title:`${nR} of ${cards.length} sorted right`,body:nR<cards.length?`<p>Missed ones are listed above with the right answer. ${nR>=cards.length-1?'One slip is fine here.':''}</p>`:'<p>Every situation in the right place.</p>'});}};});}
   show(); PL.cur.ready=false;};
@@ -249,10 +255,10 @@ R.pairs=(it,el)=>{head(it,el); it.auto=1; el.insertAdjacentHTML('beforeend',`<p 
     if(A.obj.k===B.obj.k){[A.btn,B.btn].forEach(x=>{x.classList.add('matched'); x.disabled=true; x.setAttribute('aria-pressed','false');}); left--; live('Matched'); if(!left) setTimeout(()=>resolve({ok:true,right:it.pairs.length-missed.size,of:it.pairs.length,title:mist?'All matched':'All matched on the first try',body:`<p>${mist?`${mist} mismatch${mist>1?'es':''} along the way.`:''} Every number is on your Safety Card.</p>`}),200);}
     else {mist++; missed.add(A.obj.k); [A.btn,B.btn].forEach(x=>{x.classList.add('bad'); x.setAttribute('aria-pressed','false'); setTimeout(()=>x.classList.remove('bad'),500);}); live('Not a match. Try again.');}}};
 R.hazards=(it,el)=>{const NH=HZ.filter(h=>h.haz).length; it.btn='Check my answers';
-  el.insertAdjacentHTML('beforeend',`<h2 class="qh">Spot the hazards</h2><p class="txt" style="font-size:17px">Tap the hazards you see in this meeting room. Some things are fine.</p>`);
+  el.insertAdjacentHTML('beforeend',`<h2 class="qh">Spot the hazards</h2><p class="txt" style="font-size:17px">Tap the hazards you see in this meeting room, or the + beside them. Some things are fine.</p>`);
   const flagged=new Set(); const tools=document.createElement('div'); tools.className='hztools'; tools.innerHTML=`<button type="button" class="link hzzoom" aria-pressed="false">Zoom in</button><span class="hzcount" aria-live="polite">0 flagged</span>`;
-  const scroll=document.createElement('div'); scroll.className='hzscroll'; const plan=document.createElement('div'); plan.className='planimg hzplan plus';
-  plan.innerHTML=`<img decoding="async" src="${HZIMG}" alt="Top-down drawing of a meeting room set up for a workshop.">`+HZ.map(h=>`<button type="button" class="hzmk" data-id="${h.id}" style="left:${h.px}%;top:${h.py}%" aria-pressed="false" aria-label="${h.n}: ${h.d}"></button>`).join('');
+  const scroll=document.createElement('div'); scroll.className='hzscroll'; const plan=document.createElement('div'); plan.className='planimg hzplan area';
+  plan.innerHTML=`<img decoding="async" src="${HZIMG}" alt="Top-down drawing of a meeting room set up for a workshop.">`+HZ.map(h=>`<button type="button" class="hzmk" data-id="${h.id}" style="left:${h.bx[0]}%;top:${h.bx[1]}%;width:${h.bx[2]}%;height:${h.bx[3]}%;--qx:${h.bx[4]}%;--qy:${h.bx[5]}%" aria-pressed="false" aria-label="${h.n}: ${h.d}"></button>`).join('');
   scroll.appendChild(plan); el.append(tools,scroll);
   el.insertAdjacentHTML('beforeend',`<div class="hint2"><img src="img/guide2.webp" alt=""><p><b>Look around carefully.</b> Some hazards are easy to miss. There are ${NH} to find.</p></div>`);
   const det=document.createElement('details'); det.className='hzlist'; det.innerHTML='<summary>Prefer a list? Flag items by name</summary>'; const list=document.createElement('div'); list.className='hz'; det.appendChild(list); el.appendChild(det);
@@ -277,4 +283,4 @@ R.episode=(it,el)=>{const e=it.e, w=weekTheme();
   el.innerHTML=`<p class="tag">${ic('target',16,3)} Keep Ready · Week ${krWeekN()}${it.mode==='catchup'?' · catch-up':''}</p><h2 class="qh">${it.mode==='catchup'?'Welcome back':w?esc(w.title):'This week at ESQ'}</h2>
    <div class="scene2">${ic('pin',26)}<div><p class="when">${e.time} · ${e.where}</p><p class="txt">${e.text}</p></div></div>
    <ul class="chips"><li>${ic('target',16)} ${it.nq} question${it.nq>1?'s':''}</li><li>About 3 min</li>${it.mix.map(m=>`<li>${m}</li>`).join('')}</ul>
-   <p class="muted">${it.mode==='catchup'?'It\'s been a while, so this one starts with the most important things to keep fresh.':'A mix of questions you\'ve seen and some you haven\'t. Each answer explains the reason.'}</p>`;};
+   <p class="muted">${it.mode==='catchup'?'It\'s been a while, so this one starts with the most important things to keep fresh. Each question is its own situation.':'Each question is its own situation. Some you\'ve seen, some are new. Each answer tells you what the guidance says.'}</p>`;};

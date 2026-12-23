@@ -3,7 +3,7 @@ Object.assign(VIS,UVIS());
 Object.keys(ULES).forEach(id=>{LEARN[id]=ULES[id].cards.map(c=>({i:ULES[id].icon,t:c.t,p:c.p,x:c.x}));});
 LEARN.hidden=[
  {i:'help',t:"Hazards you can't see",p:["<b>Fatigue</b>, <b>working alone</b>, shift work and <b>bullying</b> are hazards too.","Treat them like physical ones: <b>identify, assess, control</b>.","Running on very little sleep? <b>Tell your supervisor</b> so plans can change."],x:["Psychological hazards are workplace stressors that affect mental health and well-being, such as fatigue, shift work, bullying, violence and working alone."]},
- {i:'shield',t:'Contractors on your floor',p:["Something near their work looks unsafe? <b>Tell your supervisor</b>.","<b>Share hazards both ways</b>, like a workshop next to their work area.","Respect their space. Attend their <b>site orientation</b> if asked."],x:["Hiring a contractor yourself? Verify prequalification first and share hazards. Questions: hse.info@ualberta.ca."]}];
+ {i:'shield',t:'Contractors on your floor',p:["Something near their work looks unsafe? <b>Tell your supervisor</b>.","<b>Share hazards both ways</b>, like a big meeting next to their work area.","Respect their space. Attend their <b>site orientation</b> if asked."],x:["Hiring a contractor yourself? Verify prequalification first and share hazards. Questions: hse.info@ualberta.ca."]}];
 
 const UNITS=[
  {n:1,short:'Morning',time:'8:50 AM',title:'Know your way out',goal:'Get from your desk to safety, and help others do the same.',c:'--u1',icon:'stairs'},
@@ -20,7 +20,7 @@ const LESSONS=[
  {id:'1-3',u:1,title:'Spot a fire',goal:'Act in the right order if you find a fire.',icon:'flame',m:'fire'},
  {id:'1-4',u:1,title:'Help a teammate out',goal:"Support a colleague who can't use the stairs.",icon:'help',m:'mobility',bank:['mobility-f01']},
  {id:'2-1',u:2,title:'Spot the hazards',goal:'Find and fix, or report, hazards in a room.',icon:'flip',m:'room',mis:'cords'},
- {id:'2-2',u:2,title:'Pick the strongest fix',goal:'Choose the highest practical control, then check it.',icon:'flip',cards:[['u-control',0],['u-control',1],['u-control',2]],worked:'u-control',story:'u-control',bank:['hazmgmt-13','hazmgmt-f01'],n:2},
+ {id:'2-2',u:2,title:'Pick the strongest fix',goal:'Pick the strongest fix, then check that it worked.',icon:'flip',cards:[['u-control',0],['u-control',1],['u-control',2]],worked:'u-control',story:'u-control',bank:['hazmgmt-13','hazmgmt-f01'],n:2},
  {id:'2-3',u:2,title:'Hidden hazards',goal:'Raise fatigue, stress and contractor work as hazards.',icon:'shield',cards:[['hidden',0],['hidden',1]],n:4},
  {id:'2-4',u:2,title:'Power, storms and floods',goal:"Know what to do when something's wrong but it isn't a fire.",icon:'storm',m:'notfire',bank:['notfire-f01']},
  {id:'3-1',u:3,title:'First on scene',goal:'Call 911, then Security, with the right details.',icon:'heart',m:'medical',mis:'aed'},
@@ -79,10 +79,15 @@ const BADGES=[
  {id:'kr4',img:'img/badge-kr4.webp',n:'Keeping ready',d:'Finish four Keep Ready episodes',i:'target'},
  {id:'ret25',img:'img/badge-ret25.webp',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
  {id:'field',img:'img/badge-field.webp',n:'Out in the building',d:'Complete a field mission',i:'pin'},
- {id:'field5',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
+ {id:'field5',img:'img/badge-field5.webp',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
 const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
 const bimg=(b,cls)=>b.img?`<img class="${cls}" src="${b.img}" alt="" width="72" height="72" decoding="async">`:'';
+/* earned badges, newest first, for the lesson header and the home card */
+const gotB=()=>BADGES.filter(b=>S.badges[b.id]).sort((a,b)=>S.badges[b.id]-S.badges[a.id]||BADGES.indexOf(b)-BADGES.indexOf(a));
+const badgeSay=()=>{const g=gotB(); return g.length?`${g.length} badge${g.length>1?'s':''} earned: ${g.map(b=>b.n).join(', ')}`:'';};
+const badgeRow=(max,fresh_)=>{const g=gotB(), k=(fresh_||[]).map(b=>b.id); return g.slice(0,max).map(b=>`<img src="${b.img}" alt="" title="${b.n}" width="30" height="30" class="${k.includes(b.id)?'new':''}">`).join('')+(g.length>max?`<b>+${g.length-max}</b>`:'');};
+function drawTopBadges(fresh_){const el=$('#pBdg'); if(!el) return; const s=badgeSay(); el.innerHTML=s?badgeRow(innerWidth<600?2:4,fresh_):''; if(s){el.setAttribute('role','img'); el.setAttribute('aria-label',s);} else {el.removeAttribute('role'); el.removeAttribute('aria-label');}}
 function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return BADGES.find(b=>b.id===id);}
 
 /* weekly episodes: a recurring cast, an ordinary ESQ moment, aligned with the bank's weekly themes */

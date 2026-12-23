@@ -37,6 +37,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--canvas);color:var(--ink);font:400 17.5px/1.55 var(--f)}
 h1,h2,h3{margin:0;line-height:1.2;font-weight:700;text-wrap:balance}
+/* Questions and screen titles fill the line: a word moves down only when it does not fit (Laura, 2026-12-23) */
+h1.qh,h2.qh,h3.qh,.qh,.tq{text-wrap:wrap}
 h1{font-size:26px} h2{font-size:21px} h3{font-size:18px}
 p{margin:0}
 ul,ol{margin:0}
@@ -428,7 +430,7 @@ details.more summary,details.pcode summary{cursor:pointer;font-weight:600;color:
 .top .logo .rd{color:#F2CD00}
 .topacts{display:flex;gap:8px;align-items:center}
 .hbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600;cursor:pointer;font-size:15px}
-.avatar{width:40px;height:40px;border-radius:50%;border:2px solid #F2CD00;background:#FFF8D1 url(img/guide2.webp) center 8%/120% no-repeat;cursor:pointer;padding:0}
+.avatar{width:40px;height:40px;border-radius:50%;border:2px solid #F2CD00;background:#FFF8D1 url(img/guide2.webp) center 4%/112% no-repeat;cursor:pointer;padding:0}
 @media (min-width:900px){.top .logo{visibility:hidden}}
 .hello{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;min-height:150px}
 .hello h1{font-size:24px}
@@ -546,7 +548,7 @@ h1,h2,h3,.qh,.hero h2,.unit h2{font-family:var(--serif);font-weight:600;letter-s
 .tile2 .v{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.15}
 .tile2 .s{font-size:14px;color:var(--muted)}
 .tile2 .ring{position:absolute;right:12px;bottom:12px;width:46px;height:46px}
-.tile2.bt img{position:absolute;right:0;bottom:0;width:78%;height:56%;object-fit:cover;object-position:60% 30%;border-top-left-radius:8px}
+.tile2.bt .bpic{position:absolute;right:0;bottom:0;width:78%;height:56%;object-fit:cover;object-position:60% 30%;border-top-left-radius:8px}
 .sec2{font-size:21px;margin:4px 2px 4px}
 .list2{display:grid}
 .li2{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer;color:var(--ink);min-height:64px}
@@ -672,6 +674,7 @@ h1,h2,h3,.qh,.hero h2,.unit h2{font-family:var(--serif);font-weight:600;letter-s
 .fb .fbh .fbt{color:#fff!important;font-family:var(--serif);font-weight:600;font-size:21px;margin:0}
 .fb .fbs{font-size:15.5px;opacity:.95}
 .fb .fbb{padding:14px 16px;display:grid;gap:10px;background:#fff}
+.fb>.rep-row{margin:0;padding:0 16px 14px;background:#fff}
 .lab2{font-weight:700;font-size:16px}
 /* hazard hunt (prototype 4) */
 .hzplan.plus .hzmk{width:38px!important;height:38px!important;min-width:0;border-radius:50%;background:rgba(255,255,255,.92);border:2.5px solid #275D38;box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -720,7 +723,7 @@ h1,h2,h3,.qh,.hero h2,.unit h2{font-family:var(--serif);font-weight:600;letter-s
 .hj .ring{position:absolute;right:12px;top:12px;width:34px;height:34px}
 .hj .hn{border-top:1px solid #E0E0E0;padding-top:8px;justify-content:space-between;width:100%;line-height:1.3}
 .tile2.wide{width:100%;min-height:120px;padding-right:48%}
-.tile2.wide img{width:46%;height:100%;border-top-left-radius:0;border-bottom-left-radius:8px}
+.tile2.wide .bpic{width:46%;height:100%;border-top-left-radius:0;border-bottom-left-radius:8px}
 .krp .kri{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#F5F5F5;color:#595959;flex:none}
 .krp .go.sec{background:#fff;color:#275D38;border:2px solid #275D38;box-shadow:none;min-height:44px}
 .hero2 .g{bottom:0}
@@ -875,8 +878,8 @@ h1,h2,h3,.qh{letter-spacing:-.015em}
  .scard.u2 .tog{width:36px;height:36px;margin-left:0}
  .scard.u2 .art .ch{height:88%}}
 .tile2.wide{min-height:136px;padding-right:50%;overflow:hidden}
-.tile2.wide img{top:8px;right:8px;bottom:8px;width:calc(48% - 8px);height:calc(100% - 16px);object-fit:contain;object-position:center;background:#EEEFE7;border-radius:8px}
-@media (min-width:700px){.tile2.wide img{object-position:55% 8%}}
+.tile2.wide .bpic{top:8px;right:8px;bottom:8px;width:calc(48% - 8px);height:calc(100% - 16px);object-fit:contain;object-position:center;background:#EEEFE7;border-radius:8px}
+@media (min-width:700px){.tile2.wide .bpic{object-position:55% 8%}}
 .hint2 img{width:56px;height:auto;align-self:flex-end}
 
 /* ===== Standard lesson image frame: 2:1, 8px corners, never cropped ===== */
@@ -1006,4 +1009,46 @@ figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;m
 @media (min-width:1024px) and (min-height:561px){
 #player .obody.isq .oin:has(.qcard figure){max-width:1040px}
 }
+/* Unit cards take the cream of their pictures (2026-12-22) */
+.scard.u2{background:#FDF3DD}
+/* Building lights: evening tint + traced windows on top of the picture */
+.bpic{position:relative;display:block;overflow:hidden}
+.bpic.bhero{aspect-ratio:1672/941}
+.bpic>img,.bpic>svg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.bpic .dusk{position:absolute;inset:0;background:rgb(107,133,168);mix-blend-mode:multiply}
+.bpic .on{fill:#FFCD5C;filter:drop-shadow(0 0 6px rgba(255,205,92,.45))}
+.bpic .glow{fill:#FFD66B;filter:drop-shadow(0 0 9px rgba(255,205,92,.95)) drop-shadow(0 0 24px rgba(255,205,92,.8))}
+.bpic path{animation:lton .35s ease-out both;animation-delay:calc(var(--k)*55ms + .25s)}
+@keyframes lton{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bpic path{animation:none}}
+/* 'New situation' cards: gold, so a change of story is easy to spot (Laura, 2026-12-23) */
+.scene2.newsit{background:#FFF6D6;border:1px solid #E6C200;border-left:6px solid #F2CD00}
+/* spot the hazards: the object itself is the button, and its small + marker sits in the empty space beside it, so nothing is covered (Laura, 2026-12-23) */
+.hzplan.area .hzmk{transform:none;min-width:0;border:0;border-radius:8px;background:transparent}
+.hzplan.area .hzmk::before{content:"+";position:absolute;left:var(--qx);top:var(--qy);width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #275D38;color:#275D38;font:700 17px/1 var(--f)}
+.hzplan.area .hzmk::after{content:none!important}
+@media (hover:hover){.hzplan.area .hzmk:not(:disabled):hover{box-shadow:0 0 0 2px rgba(39,93,56,.55)}}
+.hzplan.area .hzmk.on{box-shadow:0 0 0 3px #275D38,0 0 0 5px #F2CD00}
+.hzplan.area .hzmk.on::before,.hzplan.area .hzmk.r-ok::before{content:"✓";background:#275D38;color:#fff;font-size:15px}
+.hzplan.area .hzmk.r-ok{box-shadow:0 0 0 3px #275D38}
+.hzplan.area .hzmk.r-miss{box-shadow:0 0 0 3px #F2CD00}
+.hzplan.area .hzmk.r-miss::before{content:"!";background:#F2CD00;color:#2B292A}
+.hzplan.area .hzmk.r-wrong{box-shadow:0 0 0 2px #7A857F}
+.hzplan.area .hzmk.r-wrong::before{content:"✕";border-color:#7A857F;color:#595959;font-size:14px}
+.hzplan.area .hzmk.r-fine::before{opacity:.35}
+@media (max-width:600px){.hzplan.area:not(.zoom) .hzmk::before{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:14px;border-width:1.5px}}
+/* earned badges beside the progress bar */
+.tbdg{display:inline-flex;align-items:center;flex:none}
+.tbdg:empty{display:none}
+.tbdg img{width:30px;height:30px;border-radius:50%;background:#fff;padding:1px;box-shadow:0 0 0 1.5px rgba(39,93,56,.35);margin-left:-4px}
+.tbdg img:first-child{margin-left:0}
+.tbdg b{font-size:13px;margin-left:6px;color:inherit}
+#pBdg{color:#fff}
+.tbdg.hb{margin-top:6px}
+.tbdg img.new{animation:bdgpop .7s cubic-bezier(.2,1.6,.4,1) .3s both;box-shadow:0 0 0 2.5px #F2CD00}
+@keyframes bdgpop{from{transform:scale(0) rotate(-25deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.tbdg img.new{animation:none}}
+#player .otop-in .tbdg{grid-column:3;grid-row:1;justify-self:end}
+#player .otop-in .pcount{justify-self:start}
+.lit5 i{overflow:hidden}.lit5 i b{display:block;height:100%;background:#F2CD00}
 </style>

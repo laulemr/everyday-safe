@@ -509,3 +509,322 @@ Learners can create a user name so progress follows them between devices. `SYNC_
 Laura asked for the lesson screens to be organised the way Brilliant's practice screens are. Measured on Brilliant's desktop page: a slim top row (close left, progress centred, counters right), then one framed stage (32px margins, 24px corners, 2px border) filling the window, content in a centred column about 580px wide, and the buttons centred at the bottom of the stage. Brilliant's phone and tablet layouts could not be viewed (the browser window would not resize), so the phone layout here is unchanged.
 
 The block "Stage layout for tablet and desktop" at the end of `src/head.html` applies this to the lesson player (`#player`) and the welcome screens (`#onb`) from 768px wide and 561px tall: header as a three-column grid, `.obody` and `.ofoot` drawn as one framed card, `.oin` centred at 640px and vertically centred when short, buttons centred with the main one 284px wide. Inside the stage the green band is gone, so lesson headings are dark. From 1024px a question with a picture keeps the two-column arrangement (picture and question left, answers right) inside the stage so it fits without scrolling. Checked at 768, 820, 1024 and 1280: no sideways scroll on any lesson screen; walk-through and user-name tests pass.
+
+## Restyled pictures placed (2026-12-22)
+
+Laura sent `EverydaySafe-restyled.zip`: all 160 pictures from the restyle pack (`claude/image-prompts-full-style-pass.md`, Jobs 2 and 3), redrawn in ChatGPT in the target style at 1774 x 887. 159 were placed under their existing names at 1400 x 700 WebP. A text scan found no legible words or numbers in any of them. Alt text was rewritten for the 23 pictures whose lettering was removed.
+
+- **Not placed:** `alerts-red-x`. The new version shows a blank monitor with no bell and no red X, which is the point of the picture. The old one stays until it is regenerated.
+- **Placed, but worth regenerating:** `threats-04-two-calls` (the two labels are blank bars, so nothing tells the phones apart); `incidents-30-priya-bleeding`, `incidents-31-bandaged-resting`, `incidents-f02-cut-arm` (still set in a tool workshop with a pegboard and drill press).
+- **Still to make:** the 57 new scenes in Job 1 (47 clearly different pictures, the five unit pictures, the building, three questions with no picture, one badge) and the 36 demonstration pictures.
+
+## Unit pictures and building picture replaced (2026-12-22)
+
+Batch 1 of `claude/image-prompts-remaining.md`: `u1-scene` to `u5-scene` (Learn tab unit cards) and `enterprise-square-illustration` (Home tile and Building tab) replaced with Laura's new versions in the target style, same names and sizes. 93 pictures remain: Batches 2 to 16 and the four small fixes.
+
+## SCORM package, user names off, no anonymity promise (2026-12-22)
+
+Laura decided the course will be delivered as a SCORM package, so progress is kept by the LMS.
+
+- **Build.** `python3 build.py` then `python3 build_scorm.py` writes `dist/everyday-safe-scorm12.zip` and `dist/everyday-safe-scorm2004.zip` (not committed). Each holds `imsmanifest.xml`, the single-file app as `index.html`, and `img/`.
+- **In the app** ("LMS" section of `src/app5.js`). `lmsInit()` runs before the first render. It finds the SCORM API (2004 first, then 1.2), reads `cmi.suspend_data` and makes that the learner's progress. This browser's saved copy is merged in only if it belongs to the same learner id, so a second person on a shared computer starts clean. `lmsPush()` runs 1.5 seconds after each save and on page hide, then the session is closed.
+- **What is reported.** Status is incomplete until the final challenge is passed (80% or more, first try), then completed and passed. Score is the best final-challenge score. SCORM 2004 also gets a progress measure (lessons done out of 24). Stored in suspend_data: progress only, without the first name, the Floor Warden's name or the weekly "since last week" answers. SCORM 1.2 allows 4,096 characters, so the review schedule is trimmed to the most recently seen questions when it would not fit; lessons, scores and badges are always kept.
+- **User names are switched off** (`SYNC_URL` is empty; the code and `apps-script/Code.gs` are kept). They are also disabled whenever the app runs in an LMS.
+- **Wording.** Laura asked that the app not promise anonymity. Removed: "No one else sees it", "The app owner can't see it", "Saved without your name", "anonymous/unnamed" totals, "Scores stay private". In an LMS the welcome screen and the Me tab say that progress is saved to the course record, where course administrators can see completion, score and progress.
+- **Tested** with `/home/claude/preview/scorm_test.py` (not in the repo): both packages against a stand-in LMS, 29 checks passing. **Not yet tested in the real LMS.**
+
+## Fire-lesson pictures replaced (2026-12-22)
+
+Batch 2 of `claude/image-prompts-remaining.md`: `faint`, `fire-intro`, `fire-door`, `fire-pull`, `fire-call`, `fire-stairs`, `desk-find`, `extinguisher-q` and `kitchenette-fire` replaced with new versions in the target style (Lessons 1.2 and 1.3), with new alt text. The first try was sent back because Jae was smiling at the fire, `fire-door` had a second flame at the door handle, and `faint` showed a tool workshop. 84 pictures remain.
+
+## Lesson 1.4 pictures replaced (2026-12-22)
+
+Batch 3 of `claude/image-prompts-remaining.md`: `mob1` to `mob4`, `mobq1`, `mobq2` replaced with new versions in the target style, with new alt text. The Floor Warden is now in a red cap and vest and the rescue location has a blue wheelchair sign, matching the app's text. Flagged to Laura for a possible redo: `mob3` (everyone smiling during an alarm; the second helper is a different person from `mob2`) and `mobq1` (the calendar has no shaded six-week block). 78 pictures remain.
+
+## Lesson 2.1 and 4.1 teaching pictures replaced (2026-12-22)
+
+Batch 4 of `claude/image-prompts-remaining.md`: `2b1a620c7c`, `83805de4f0`, `fadb6b1bc1`, `cart-scene`, `breaker-scene`, `smoking-scene` (Lesson 2.1) and `care-three-circles` (Lesson 4.1) replaced with new versions in the target style, with new alt text.
+
+- `care-three-circles` no longer carries the words Physical, Psychological and Cultural, so the sentence that names them moved from "More detail" to the visible points on that card (L4.1-02; sheet row updated, wording unchanged).
+- Flagged to Laura for a redo: `cart-scene` shows the stairwell door standing open, which this lesson teaches people to close.
+
+71 pictures remain: Batches 5 to 16 and the small fixes.
+
+## Lesson 2.1 question pictures replaced (2026-12-22)
+
+Batch 5 of `claude/image-prompts-remaining.md`: `care-27-slush-slip`, `hazards-01-wedged-door`, `hazards-02-sprinkler-shelf`, `hazards-03-streamers`, `hazards-07-chairs-exit-light` and `hazards-f02-stairwell-walk` replaced with new versions in the target style, with new alt text where the content changed. The extinguisher in `hazards-07` came back yellow and was recoloured red here.
+
+Not placed: `care-26-adaptor`. The new version shows British wall sockets and the keyboard's cable plugged into the adaptor; the old picture stays until it is redrawn. 65 pictures remain, including `care-26-adaptor`; `cart-scene` is also flagged for a redo.
+
+`fire-06-hallway` and `fire-07-vents` (More practice) also had yellow extinguishers, cabinets and alarm light after the restyle; recoloured red to match their descriptions and the other pictures.
+
+## Batch 6 pictures (2026-12-22)
+
+Placed with new alt text: `notfire-lights-out` and `notfire-01-power-fails` (Lesson 2.4), `care-pub-table` (Lesson 4.2). The clock in `notfire-01` read about 8:22, so its minute hand was redrawn to 8:00 to match the question. Flagged for a redo: `notfire-01` shows the stairwell door standing open, which hints at evacuating (the wrong answer).
+
+Not placed: `psych-02-bullying-shadow`. The only darker-skinned person in the new version is the aggressor; the old picture stays until it is redrawn.
+
+62 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 7 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`.
+
+## Lesson 3.1 pictures replaced (2026-12-22)
+
+Batch 7: `lunchroom` to `lunchroom4`, `report5`, `kitchenette`, `ambulance2`, `aed2` and `spill2` replaced with new versions in the target style, with new alt text. Flagged for a redo: `lunchroom3` (Sam smiles during the 911 call; the helper smiles in all four lunchroom pictures) and `report5` (the person who was unresponsive stands beside the desk, well again).
+
+53 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 8 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`.
+
+## Lesson 3.2 pictures replaced (2026-12-22)
+
+Batch 8: `coffee-call`, `coffee-say`, `coffee-detail`, `coffee-lock` and `security-07-lock-office` replaced with new versions in the target style, with new alt text. The visitor in the four coffee pictures is drawn as a blank outline figure; Laura has been asked whether that is intended, because other Lesson 3.2 pictures show the visitor as a man in a yellow shirt. Flagged for a redo: `coffee-call` (wedge-shaped mouth on the outline figure) and `coffee-lock` (colleague smiles during the 911 call; finer, more detailed style than the rest).
+
+48 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 9 to 16 and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`.
+
+## Batch 9 pictures (2026-12-22)
+
+Three questions that had only a built-in line drawing or nothing now have pictures: `l13-help-station` (Lesson 1.3 help station, `QIMG.helpstation`), `l34-north-campus` (Lesson 3.4 North Campus alert, `QIMG.campus`) and `rights-01-broken-chair` (Lesson 4.3, `img` field added to rights-01 in the bank). `incidents-30`, `incidents-31` and `incidents-f02` (Lesson 3.6) replaced: they are now set in a meeting room, not a tool workshop. New alt text for all six.
+
+The real look of an ESQ help station is not confirmed. The source documents give locations but no colour or description; the earlier built-in drawing was blue. Check against a real one when photos are taken.
+
+42 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 10 to 16 (the 36 demonstration pictures) and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`.
+
+## Demonstration pictures: Lesson 1.1 (2026-12-22)
+
+Batch 10: "Priya gets out: desk to All Clear" now has one picture per step, `l11-demo-1` to `l11-demo-6`. Each is registered in `src/app3c.js` as `QIMG.l11demoN` and attached in `src/app3b.js` with `img:'l11demoN'` on the step. The other demonstrations use the same pattern.
+
+Flagged for a redo: Priya takes a pale green coat in picture 1, has no coat in 2 to 5, and wears a gold coat in 6.
+
+36 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, Batches 11 to 16 (30) and the four small fixes. Redos of placed pictures: `cart-scene`, `notfire-01-power-fails`, `lunchroom3`, `report5`, `coffee-call`, `coffee-lock`, and Priya's coat in the `l11-demo` set.
+
+## Lesson 2.2 demonstration pictures: sent back (2026-12-22)
+
+Batch 11 (`L22-demo-1` to `L22-demo-4`) was not placed. In 3 and 4 the cord runs from the outlet to the caution sign instead of the printer, and in 2 the printer already stands beside its outlet, so the cord protector covers nothing. A corrected prompt with a fixed layout (printer on the left wall, outlet on the right wall, walkway between) was given to Laura in chat and replaces Batch 11 in `claude/image-prompts-remaining.md`. The screen still has no pictures; place all four together.
+
+## Demonstration pictures: Lesson 2.4 (2026-12-22)
+
+Batch 12: "It's not a fire. What now?" now has one picture per step, `l24-demo-1` to `l24-demo-5`, wired as `QIMG.l24demoN`. Optional redo: in `l24-demo-2` the three colleagues look stern (frowns, crossed arms); calm and attentive would suit the step better.
+
+31 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 25 demonstration pictures (Lesson 2.2 redo, Batches 13 to 16) and the four small fixes.
+
+## Demonstration pictures: Lesson 3.4, and the red X (2026-12-22)
+
+Batch 13: "Where alerts reach you" now has one picture per step, `l34-demo-1` to `l34-demo-5`, wired as `QIMG.l34demoN`.
+
+`alerts-red-x` was made from `l34-demo-4` by swapping the green check for a red X, so the two states of the icon match. It no longer has the word "Alertus" in it, and its alt text was updated. To confirm with IST or Security: the real Alertus icon may not be a bell.
+
+25 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 20 demonstration pictures (Lesson 2.2 redo, Batches 14 to 16) and three small fixes (`threats-04-two-calls`, `medical-05-lobby-collapse`, `badge-field5`).
+
+## Demonstration pictures: Lesson 3.6 (2026-12-22)
+
+Batch 14: "A cut during setup, start to finish" now has one picture per step, `l36-demo-1` to `l36-demo-5`. The steps come from `incidents-f02` in the bank, so the pictures are attached by position (`'l36demo'+(k+1)`): if those steps are reordered, reorder the pictures too.
+
+Redo wanted: `l36-demo-1` (Priya holds the cloth on her left forearm; the bandage in 3 to 5 is on her right) and `l36-demo-2` (one of the two colleagues being kept back looks exactly like Priya, with no injury).
+
+20 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 15 demonstration pictures (Lesson 2.2 redo, Batches 15 and 16) and three small fixes.
+
+## Demonstration pictures: Lesson 4.4 (2026-12-22)
+
+Batch 15: "The swaying shelf: refusing, step by step" now has one picture per step, `l44-demo-1` to `l44-demo-6`. As in Lesson 3.6, the steps come from the bank (`rights-f01`) and the pictures are attached by position.
+
+Edited before placing: in 1 and 2 the speech bubble had a second tail pointing at the supervisor, which made her look like the one refusing (removed); in 5 the motion lines were removed, because the step is about the danger having been dealt with. The files Laura has from ChatGPT do not include these edits.
+
+Redo wanted: `l44-demo-4` (the supervisor crouches right under the leaning, loaded shelf, with the cone on the far side). Optional: `l44-demo-2` (she smiles and seems to wave).
+
+14 pictures remain: `care-26-adaptor`, `psych-02-bullying-shadow`, 9 demonstration pictures (Lesson 2.2 redo, Batch 16) and three small fixes.
+
+## Demonstration pictures: Lesson 5.1, and the final fixes list (2026-12-21)
+
+Batch 16: "Plan the evening before it starts" now has one picture per step, `l51-demo-1` to `l51-demo-5`, wired as `QIMG.l51demoN`. Every demonstration screen now has pictures except "Three fixes for the printer cord" in Lesson 2.2.
+
+Redo wanted: `l51-demo-2` (Marco is still on the phone while his supervisor talks to him, and she has glasses here only) and the purple and navy skies in 1 to 3 (night windows elsewhere are green).
+
+All outstanding pictures are in one list, `claude/image-prompts-final-fixes.md` in the project: 28 pictures, 9 still to finish and 19 corrections. The coffee visitor in Lesson 3.2 is assumed to stay a plain outline figure.
+
+## Full picture check (2026-12-21)
+
+All 316 pictures shown in the lessons were looked at, plus the badges, the guide, the hazard room and the two drawings in Lesson 1.3. 122 go back to ChatGPT, in 16 batches. The list, the reasons and the prompts are in the project doc `claude/image-prompts-final-fixes.md`, which replaces every earlier list.
+
+Laura's rules from this round:
+- A person who is yelling or threatening is always drawn as a plain outline.
+- People show a real variety of races, skin colours, faiths and body types.
+
+When placing them: check that alt text still fits (several scenes change place or people), keep `478125b615` (the hazard room) lined up with its tap targets, and rebuild the SCORM packages at the end.
+
+## Final fixes, batch 1: yelling people (2026-12-21)
+
+All nine pictures placed. Every person who yells or threatens is now a plain outline (Lessons 2.3, 3.2 and 5.2), and the alt text says so. `psych-02-bullying-shadow` no longer shows the old peach shadow picture; the file name was kept. Optional redo: in `security-04-hallway-threat` the coworker looks angry; worried would fit better.
+
+113 pictures remain, batches 2 to 16.
+
+## Final fixes, batch 2: printer cord (2026-12-21)
+
+"Three fixes for the printer cord" (Lesson 2.2) now has one picture per step, `l22-demo-1` to `l22-demo-4`. All 11 "Watch it done" screens now have pictures. Laura decided these screens stay as scrolling pages; do not turn them into one step at a time.
+
+109 pictures remain, batches 3 to 16.
+
+Pull request 2 was merged on 2026-12-21 at 5:54 PM Edmonton time, so the live site has the framed layout but none of the pictures added after that.
+
+## Final fixes, batch 3: old-style pictures (2026-12-22)
+
+All seven placed: `entrance`, `entrance911`, `478125b615` (hazard room; all 11 tap targets checked against the new drawing), `guide2`, `building-systems`, `safety-gear-scene`, `psych-31-sorting-drive`. Edited before placing: side bars trimmed off the two entrance pictures; the AED cabinet removed from `entrance`, because the answer to `medical-05` is to call Security for one; haze removed from the guide's edges, and the avatar crop adjusted. Do not use the ChatGPT originals of `entrance`, `entrance911` or `guide2`.
+
+Redo wanted: `entrance911` (the woman at the doors smiles). 102 pictures remain, batches 4 to 16.
+
+## Final fixes, batch 4: people drawn too realistically (2026-12-22)
+
+All six placed: `care-20`, `care-21`, `care-22` (the word "Fri" is gone), `care-23`, `care-24` and `care-28`.
+
+Redo wanted: `care-20-venue-stairs` and `care-24-basic-question`, where everyone has the same bright yellow skin. 96 pictures remain, batches 5 to 16.
+
+## Final fixes, batch 5: Priya getting out (2026-12-22)
+
+`alarm3` and `l11-demo-1` to `-6` now show the same Priya with the same pale green coat. The `L11-demo-4` that came back was a copy of picture 2 (opening the stairwell door), so it was not used. `l11-demo-4` is the earlier exit scene with Priya's skin and jacket recoloured to match; the coat is shorter there than in 5 and 6.
+
+89 pictures remain, batches 6 to 16.
+
+## Final fixes, batch 6: Priya on crutches (2026-12-22)
+
+`mob1` to `mob4`, `mobq1` and `mobq2` placed (Lesson 1.4). Priya matches Lesson 1.1, the two helpers are the same people in `mob2`, `mob3` and `mob4`, and the stairwell door in `mobq1` is closed. Optional redo: in `mob4` all three smile while they wait during an alarm.
+
+83 pictures remain, batches 7 to 16.
+
+## Final fixes, batch 7: a cut during setup (2026-12-22)
+
+`l36-demo-1` to `-5`, `incidents-30`, `incidents-31` and `incidents-f02` placed (Lesson 3.6). Edited before placing: a second, unhurt Priya was removed from `l36-demo-2`, and `incidents-31` was mirrored so the bandage is on her right arm, as in the others. Do not use the ChatGPT originals of those two.
+
+75 pictures remain, batches 8 to 16.
+
+## Final fixes, batch 8: Marco and the Supervisor (2026-12-22)
+
+`l44-demo-1` to `-6` (Lesson 4.4) and `l51-demo-1` to `-5` (Lesson 5.1) placed; alt text updated. Edited before placing: the second speech bubble tail removed from `l44-demo-1`, and the swaying lines removed from `l44-demo-5`. Do not use the ChatGPT originals of those two.
+
+Redo wanted: `l44-demo-2` (the supervisor looks angry at someone refusing unsafe work). Optional: she is thinner in `l44-demo-1`, `-2` and `-4` than in Lessons 1.4 and 3.6.
+
+67 pictures remain, batches 9 to 16.
+
+## Final fixes, batch 9: Sam in the lunchroom (2026-12-22)
+
+`lunchroom`, `lunchroom2` to `4` and `report5` placed (Lesson 3.1). The eyebrows of Sam and the helper were redrawn in all five, from angry to concerned. The same edit was made to `l44-demo-2` (also: lines beside her head removed) and `security-04-hallway-threat`, so those two no longer need a redo for expression. Do not use the ChatGPT originals of these seven.
+
+62 pictures remain, batches 10 to 16.
+
+## Final fixes, batch 10: people doing something that looked wrong (2026-12-22)
+
+New pictures placed: `allclear`, `escalator-faster`, `mobility-05-lobby-wait`, `rights-08-still-swaying`, `threats-03-coworkers-ask`. Alt text updated.
+
+Not used, because the new scene no longer fitted the question: `incidents-34` (no injuries), `mobility-04` (walking to the elevator, which gives the answer away), `mobility-06` (not alone, no crutches) and `mobility-07` (would not match 06). The earlier versions were edited instead: smiles removed; in `mobility-04` the stairwell door is now closed and the alarm looks like an alarm; in `incidents-34` the spine drawings are gone.
+
+Redo wanted: `missing3` (new version is indoors, not at the muster point; the old one, still in the app, shows everyone smiling).
+
+53 pictures remain: `missing3` and batches 11 to 16.
+
+## Final fixes, batches 11 to 16 and `missing3`: edited in code (2026-12-22)
+
+ChatGPT was drifting from the style, so the remaining 53 pictures were edited directly instead of being redrawn. The original drawings are kept and only the faulty part is changed.
+
+- Stairwell doors are closed (fire separations stay shut).
+- Places and objects: ESQ, muster point, cords, cracked window, ceiling drip, alert icons, North American outlet, broken caster and others corrected.
+- People: a wider range of skin colours, hair and faiths (including a hijab, a kippah, and a turban with a full beard and covered hair). About a dozen pictures include an East Asian colleague. Smiles removed where people face danger.
+- New badge `badge-field5` for "Building-ready".
+- Alt text updated where the picture changed.
+
+Limit: body types cannot be changed by editing. That needs new drawings.
+To confirm: the real Alertus icon (drawn as a bell).
+
+No pictures remain on the fix list.
+
+## Laura's review: Lesson 1.1 demonstration and home picture (2026-12-22)
+
+- `l11-demo-1` to `-5`: door in step 2 redrawn (it was inside out), cardigan now buttons at the front and reaches the hip in steps 2 to 4, coat is knee length in step 4, yellow top under the coat in step 5, softer eyebrows in steps 1 to 3.
+- `team2` (home screen): the second and fourth people are now clearly men (beards, no earrings) with warmer smiles. The other three are unchanged at Laura's request.
+
+## Full picture check (2026-12-22)
+
+All 373 pictures reviewed. Fixed: the five Lesson 1.3 fire pictures (angry eyebrows, green patch on the head, skin tone now the same in all five); smiles removed in `entrance911`, `mob4` and `medical-05-lobby-collapse`; blank edge strip in `alerts-red-x` and `l34-demo-4`; `threats-01-bomb-call` now matches `threats-02`.
+
+The 29 old grey pictures still named in the code were replaced with their current-style equivalents and the old files removed. They were not shown on any of the 408 review screens. The files can be recovered from git history (commit 1b5d694).
+
+- `intro-evac2` → `l11-demo-2`
+- `intro-mobility` → `mobility-05-lobby-wait`
+- `intro-mobility2` → `mobility-05-lobby-wait`
+- `s-mobility` → `mob1`
+- `unwell` → `faint`
+- `stair4` → `l11-demo-2`
+- `push2` → `l11-demo-3`
+- `q-crutches` → `mobq1`
+- `outside2` → `l11-demo-5`
+- `plan2` → `plan-find-three` (new: stairwell, AED and mobility rescue sign in one hallway)
+- `missing2` → `missing3`
+- `levels2` → `evac-04-mainfloor`
+- `l-mobility1` → `mobility-05-lobby-wait`
+- `l-mobility0` → `mob3`
+- `grab` → `l11-demo-1`
+- `escalator3` → `escalator-faster`
+- `escalator-story` → `escalator-faster`
+- `bf923fc8ed` → `care-31-cord-aisle`
+- `d457568d9c` → `room-workshop`
+- `d60cbaae9f` → `hazards-08-storage-room`
+- `callsec` → `mobility-06-sam-call`
+- `coffee-visitor-shouting` → `coffee-agitated-visitor`
+- `mobq4` → `mobility-06-sam-call`
+- `room-story` → `care-31-cord-aisle`
+- `room-hazards` → `hazards-f01-copy-storage-room`
+- `fire-story` → `fire-intro`
+- `thinking` → `emergprep-09-hazard-question`
+- `smoke-stair` → `smoke-stair2`
+- `control-cord-walkway` → `hazmgmt-13-cord-fixes`
+
+## Corrections to questions and feedback (2026-12-22)
+
+Source list: project doc `claude/revision-preguntas-feedback.md` (59 items). Applied: everything Laura can decide plus form fixes. Not applied: items that change a procedure and need ESQ Security, HSE, HR, IST or building management (1, 3-14, 17-21, 24, 36, 37, 39, 42, 45, 57), and 59 (skip-ahead), which is a new feature.
+
+- **New option flag `mid`** (bank options and built-in options): the option works, but another is stronger. It shows "That works" and "An even stronger move", counts as right, and is not repeated. Used in `care-24`, `psych-15`, `psych-27`, `psych-39`, lesson 2.1 (Floor Warden) and 5.1 (phone a friend).
+- **`hunt`** (set by `toItem` for `hotspot`): "You found them all." replaces `miss_fb` when every answer is right.
+- Feedback no longer starts with "Right.", "Correct.", "Yes." or a redundant "No.". Keep it that way: the screen already says it.
+- `CONSEQ` and `CQM` are keyed by exact option text. Change an option, change its key.
+- Dialogues: the right answer is no longer the longest one. Two-option questions in the lessons have a third, believable option.
+- `hazmgmt-13` left the 2.2 flow (still in the bank). `alerts-07` moved to 3.5; `late-04` and `late-05` moved to 5.1.
+- The review view appends the whole bank pool after each lesson. Learners do not see those questions in the lesson, so repetition there is not real.
+- The Google review sheet (both tabs and both baselines) matches the app as of this change.
+
+- Lesson 1.1 (2026-12-22): the woman in the demonstration and in "Finish the route" is now **Monica**, not Priya. Priya is only the colleague on crutches in 1.4. Her hand on the stairwell door in `l11-demo-2` was redrawn.
+
+## Question-by-question decisions with Laura (started 2026-12-22)
+
+She is going through the rows that are partly stated, apply a general rule, disagree with a source, or are critical (62 rows plus the collapse group). New text that is not in the policy texts is highlighted yellow in both Google Sheets, with who must confirm.
+
+1. **A colleague collapses** (`medical-01`, `medical-09`, `medical-f01`, `case-collapse`, Lesson 3.1 demonstration): added speaker, dispatcher-led CPR, and asking someone nearby to call Security for the AED. 911 still comes first and nobody hangs up early. HSE and ESQ Security to confirm.
+2. **Someone you don't know** (`late-06`, `late-07`, `downtown-f01` card 9, Lesson 5.1 screen 9, Lesson 5.2 screen 9): option A, let behaviour decide. Warning signs (loitering, trying doors, avoiding the question) mean keep your distance and call Security. Asking "can I help you find someone?" now also works for someone who slips in behind you, if you feel safe. `late-07` no longer uses a polite man as the reason for concern. ESQ Security to confirm.
+3. **Someone intoxicated outside** (`downtown-04`, `downtown-f01` card 3, Lesson 5.2 screens 2, 3 and 7, final challenge): option A, 211 is the stronger answer and ESQ Security also counts as right. Sort cards can now carry `also:"<group>"` for a second accepted group. Teaching text: start with ESQ Security, unless there's a direct line. ESQ Security to confirm.
+4. **After getting away from gunfire** (Lesson 3.2 screen 8, "Possible gunfire" card, comparison screen): 911 only, as in the 2025 booklet. The second call to Protective Services (2024 orientation) is removed. ESQ Security to confirm whether they want a second call.
+5. **Feeling faint and 911** (Lesson 1.2 screen 10): teach the judgment. Help them lie or sit down, stay, and call 911 if they get worse; calling 911 right away also counts as right. First aid wording is general guidance (Mayo Clinic, NHS, MyHealth Alberta), so HSE to confirm. Picture unchanged: Laura rejected a redraw and doesn't want Claude to change pictures itself.
+6. **"Tell Security you're out"** (`late-04`, Lesson 5.1 screen 6): `late-04` now says you checked in at 5:00; the lesson answer is "Go to the muster point and tell Security you're out". The Raj stories already say you checked in. Lesson 5.1 screen 6 and `mobility-07` now say it too. All 302 questions were checked for this. ESQ Security to confirm the rule applies to everyone who signed in.
+7. **Suspicious package** (Lesson 3.3 screen 6): the box now has no address and a strange smell, and the feedback lists other signs. Signs come from ualberta.ca/emergency/procedures-suspicious-package-or-letter.html. That page says to call 911 and/or Protective Services; the app keeps ESQ Security from the 2025 booklet. ESQ Security to confirm.
+8. **Missing colleague at the muster point** (Lesson 1.1, now screen 8): Laura decided to leave the wording as it is. On 2026-12-23 it moved before the All Clear question, so the story runs in order.
+9. **Boxes in the doorway after an injury** (`incidents-31`): feedback now adds "Ask your supervisor before you move the boxes." HSE to confirm.
+10. **WCB and a missed shift** (`incidents-34`): Omar now misses the next two days of work, which meets both the course and WCB-Alberta's narrower wording. No confirmation needed.
+11. **What to report to your supervisor** (`psych-42`): the visitor's threat, which should go to Security, is replaced by a teammate repeatedly left out of emails she needs. Matches Working Safely slide 27. No confirmation needed.
+- CCOHS check on violence, harassment and psychological safety (2026-12-23): added one line each to `psych-42`, `psych-41` and the Lesson 4.7 "Different needs, different doors" comparison. HR to confirm. Laura decided not to include family violence.
+- Lesson 1.1: only the "Your turn, with help" prompt says Kim. The demonstration before it still follows Monica (Laura's choice, 2026-12-23).
+12. **Remaining flagged questions** (about 40, mostly general rules applied to everyday moments): wording stays. `psych-20` now says to call or text 9-8-8 together, or 911 if in immediate danger. `hazmgmt-13`, `hazmgmt-f01` and `psych-42` were checked against CCOHS. For others to confirm: `plan-09` and `plan-04` (ESQ Security), `psych-13` and `psych-20` (HR).
+
+## Building lights and saving (2026-12-23)
+- **Building lights.** `bldPic()` in `src/app4.js` lays an evening tint and traced window shapes (`LITW`) over `img/enterprise-square-illustration.webp`, which is unchanged. The stone building has five sections, left to right, one per unit. Lessons done switch on that unit's windows from the ground floor up; retained questions add a glow; the final challenge lights the street lamp. The glass tower and LRT stay dark (Laura). If the picture is replaced, trace the windows again.
+- **Badges beside the progress bar.** `badgeRow()` and `drawTopBadges()` in `src/app2.js` show earned badges, newest first, in the lesson header and on the home card. No points (Laura agreed badges are enough).
+- **Save and sync removed.** The course runs as a SCORM package, so the LMS keeps progress. The More page now only has a short "Your data" note. The unused sync and user-name code is still in `src/app5.js`, switched off.
+- **Spot the hazards (Lesson 2.1).** Each `HZ` item in `src/content-base.html` has `bx`: the object's box (left, top, width, height in %) and where its small + marker sits, in the empty space beside it. The object itself is the button, so nothing is covered.
+
+## Dec 23, 2026: "New situation" cards
+- Story screens whose `time` starts with "New situation" are drawn as a gold card (`R.story` in `src/app3.js`, `.scene2.newsit` in `src/head.html`). Ten were added in 2.2, 2.4, 3.1, 3.2, 3.3, 3.5, 4.1, 4.3, 4.5 and 5.1. Several say how many questions follow ("The next 5 questions..."): update the number if a question is added to or removed from that part of the flow.
+- `src/content-base.html` is cut up by line number in `build.py`: never add or remove lines in it without updating the ranges.
+
+## Documents-only pass (December 23, 2026)
+- Feedback says only what the source documents say. No 'What happens' lines on questions; the label is 'What the guidance says'. Do not add reasons or likely results that are not in the documents.
+- Removed: the 20-second safety habit question (2.1), `psych-39` (late message) and `psych-34` (survey). Their pictures stay in `img/` but are not used.
+- Reworded: 1.2 'Which exits should you know?' and `security-01` ('Which number reaches ESQ Security, day or night?').
+- Kept by Laura's decision though outside the documents: CPR/speaker, faint guidance, 9-8-8, noting dates (CCOHS), 'tell others to come with you as you go'.
+
+## "Your turn" cards (December 23, 2026)
+- Every lesson (1.1 to 5.2) has two cards right before independent practice. Card 1, "Your turn": the number of practice items and "Keep in mind". Card 2: the "First situation" ("Your situation" if every question shares it, "Setting the scene" if none does), with a line saying how many questions belong to it. Laura asked for the split because one card made the count look like it all belonged to the situation.
+- `splitTurn()` in app3.js builds both cards from one `type:'bridge'` step and works out the counts. `n` = questions about the situation; leave it out when it is every question up to the next "New situation" card.
+- 4.3 also keeps an opening story (the swaying shelf, used by the teaching cards), labelled "Setting the scene".
+- Every card also has a short "Keep in mind" list, taken only from what the lesson has already taught by that point.
+- Lesson flows use `YT(...)` / `YTS(story)` in app3c.js and `bridgeS(n,titles,s)` in app3b.js.

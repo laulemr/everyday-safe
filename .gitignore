@@ -5,3 +5,5 @@ build/
 tests/test.html
 # test screenshots
 tests/*.png
+# SCORM packages, made by build_scorm.py
+dist/
