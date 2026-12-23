@@ -83,6 +83,11 @@ const BADGES=[
 const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
 const bimg=(b,cls)=>b.img?`<img class="${cls}" src="${b.img}" alt="" width="72" height="72" decoding="async">`:'';
+/* earned badges, newest first, for the lesson header and the home card */
+const gotB=()=>BADGES.filter(b=>S.badges[b.id]).sort((a,b)=>S.badges[b.id]-S.badges[a.id]||BADGES.indexOf(b)-BADGES.indexOf(a));
+const badgeSay=()=>{const g=gotB(); return g.length?`${g.length} badge${g.length>1?'s':''} earned: ${g.map(b=>b.n).join(', ')}`:'';};
+const badgeRow=(max,fresh_)=>{const g=gotB(), k=(fresh_||[]).map(b=>b.id); return g.slice(0,max).map(b=>`<img src="${b.img}" alt="" title="${b.n}" width="30" height="30" class="${k.includes(b.id)?'new':''}">`).join('')+(g.length>max?`<b>+${g.length-max}</b>`:'');};
+function drawTopBadges(fresh_){const el=$('#pBdg'); if(!el) return; const s=badgeSay(); el.innerHTML=s?badgeRow(innerWidth<600?2:4,fresh_):''; if(s){el.setAttribute('role','img'); el.setAttribute('aria-label',s);} else {el.removeAttribute('role'); el.removeAttribute('aria-label');}}
 function earn(id){if(S.badges[id]) return null; S.badges[id]=Date.now(); return BADGES.find(b=>b.id===id);}
 
 /* weekly episodes: a recurring cast, an ordinary ESQ moment, aligned with the bank's weekly themes */

@@ -81,7 +81,7 @@ function startLesson(id,restart,resume){const l=LBY(id); if(!l) return; if(!unlo
   if(!BANK){toast('Loading questions…'); loadBank().then(()=>startLesson(id,restart,true)).catch(()=>toast("Couldn't load the questions. Check your connection and try again.")); return;}
   const sv=!restart&&S.prog[id]; const {steps,picks}=buildLesson(l,sv&&Array.isArray(sv.pick)?sv.pick:null);
   openPlayer({kind:l.final?'final':'lesson',l,steps,picks,pos:sv&&sv.pos<steps.length?sv.pos:0,resumed:!!(sv&&sv.pos)});}
-function openPlayer(o){
+function openPlayer(o){ drawTopBadges();
   PL=Object.assign({q:o.steps.map(s=>Object.assign({},s)),view:0,res:{},cache:{},right:0,of:0,first:0,inter:0,used:new Set(o.picks||[]),t0:Date.now(),done:false},o);
   PL.total=PL.q.length; PL.view=PL.pos||0;
   for(let k=0;k<PL.view;k++) if(!NONQ.includes(PL.q[k].type)) PL.res[k]={ok:true,skip:true};

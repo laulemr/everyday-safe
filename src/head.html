@@ -1009,13 +1009,28 @@ figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;m
 }
 /* Unit cards take the cream of their pictures (2026-12-22) */
 .scard.u2{background:#FDF3DD}
-/* Building lights: evening tint + one light layer per unit */
+/* Building lights: evening tint + traced windows on top of the picture */
 .bpic{position:relative;display:block;overflow:hidden}
 .bpic.bhero{aspect-ratio:1672/941}
-.bpic>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.bpic>img,.bpic>svg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .bpic .dusk{position:absolute;inset:0;background:rgb(107,133,168);mix-blend-mode:multiply}
-.bpic .lt{animation:lton .9s ease-out both;animation-delay:calc(var(--k)*.18s + .2s)}
-.bpic .lt.half{--o:.55}
-@keyframes lton{from{opacity:0}to{opacity:var(--o,1)}}
-@media (prefers-reduced-motion:reduce){.bpic .lt{animation:none;opacity:var(--o,1)}}
+.bpic .on{fill:#FFCD5C;filter:drop-shadow(0 0 6px rgba(255,205,92,.45))}
+.bpic .glow{fill:#FFD66B;filter:drop-shadow(0 0 9px rgba(255,205,92,.95)) drop-shadow(0 0 24px rgba(255,205,92,.8))}
+.bpic path{animation:lton .35s ease-out both;animation-delay:calc(var(--k)*55ms + .25s)}
+@keyframes lton{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bpic path{animation:none}}
+/* earned badges beside the progress bar */
+.tbdg{display:inline-flex;align-items:center;flex:none}
+.tbdg:empty{display:none}
+.tbdg img{width:30px;height:30px;border-radius:50%;background:#fff;padding:1px;box-shadow:0 0 0 1.5px rgba(39,93,56,.35);margin-left:-4px}
+.tbdg img:first-child{margin-left:0}
+.tbdg b{font-size:13px;margin-left:6px;color:inherit}
+#pBdg{color:#fff}
+.tbdg.hb{margin-top:6px}
+.tbdg img.new{animation:bdgpop .7s cubic-bezier(.2,1.6,.4,1) .3s both;box-shadow:0 0 0 2.5px #F2CD00}
+@keyframes bdgpop{from{transform:scale(0) rotate(-25deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.tbdg img.new{animation:none}}
+#player .otop-in .tbdg{grid-column:3;grid-row:1;justify-self:end}
+#player .otop-in .pcount{justify-self:start}
+.lit5 i{overflow:hidden}.lit5 i b{display:block;height:100%;background:#F2CD00}
 </style>
