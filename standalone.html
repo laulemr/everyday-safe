@@ -2300,7 +2300,7 @@ R.rank=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend','<p class="hint"
       ol.appendChild(li); if(focusK===k){const b=dir==='up'?(p===0?dn:up):(p===ord.length-1?up:dn); b.focus();}});}
   draw();
   PL.cur.eval=()=>{let nR=0; ord.forEach((k,p)=>{if(k===p) nR++;}); const ok=nR===ord.length; $$('li',ol).forEach((li,p)=>{li.classList.add(ord[p]===p?'ok':'no'); $$('button',li).forEach(b=>b.disabled=true);});
-    return {ok,right:nR,of:ord.length,title:ok?'Right ranking':`${nR} of ${ord.length} in the right place`,body:`<p class="ans">Strongest to weakest:</p><ol>${it.items.map(x=>`<li><b>${x.t}</b> ${x.reason}</li>`).join('')}</ol>`};};};
+    return {ok,right:nR,of:ord.length,title:ok?'Right ranking':`${nR} of ${ord.length} in the right place`,body:`<p class="ans">${ok?'Strongest to weakest:':'The right order, strongest to weakest:'}</p><ol>${it.items.map((x,k)=>`<li><b>${x.t}</b> ${x.reason}${ord[k]===k?'':` <b>(You put this ${['1st','2nd','3rd'][ord.indexOf(k)]||ord.indexOf(k)+1+'th'}.)</b>`}</li>`).join('')}</ol>`};};};
 function live(t){const lv=$('#live'); lv.textContent=''; requestAnimationFrame(()=>lv.textContent=t);}
 R.sort=(it,el)=>{head(it,el); it.auto=1; const cards=shuffle(it.cards); let k=0, nR=0; const log=[];
   el.insertAdjacentHTML('beforeend',`<p class="hint">Choose where each situation goes. Every card shows the reason.</p>`);
