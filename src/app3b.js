@@ -18,7 +18,7 @@ const planImg=f=>`<img src="${VPLAN[f]}" alt="Official ESQ emergency procedure p
 
 /* Demonstrate: an approved model, step by step, with the decision cue for each step */
 R.model=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Watch it done · ${it.kicker||'the approved steps'}</p><h2 class="qh">${it.title}</h2>${it.text?`<p class="txt">${it.text}</p>`:''}
-  <ol class="model">${it.steps.map((s,k)=>`<li><div class="mb">${s.img?figure(s.img,'intro-img mimg'):''}<div class="mrow"><span class="mn">${k+1}</span><p class="ma">${s.act}</p></div><p class="mc"><b>Why:</b> ${s.cue}</p></div></li>`).join('')}</ol>
+  <ol class="model">${it.steps.map((s,k)=>`<li><div class="mb">${s.img?figure(s.img,'intro-img mimg'):''}<div class="mrow"><span class="mn">${k+1}</span><p class="ma">${s.act}</p></div><p class="mc"><b>Guidance:</b> ${s.cue}</p></div></li>`).join('')}</ol>
   ${it.note?`<p class="phrase">${it.note}</p>`:''}${it.more&&it.more.length?`<details class="more"><summary>More detail</summary><ul>${it.more.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}`;};
 
 /* Explain: two situations side by side, with the cue that tells them apart */
@@ -117,11 +117,11 @@ const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","If the d
 const FIRE=["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"];
 const L11=()=>[
  {type:'model',kicker:'Demonstrate',title:'Monica gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Monica is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
-  steps:[{img:'l11demo1',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
-   {img:'l11demo2',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. A closed door keeps smoke out of the stairwell."},
+  steps:[{img:'l11demo1',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so treat every alarm as real. She may be outside a while in Edmonton weather."},
+   {img:'l11demo2',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
    {img:'l11demo3',act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
    {img:'l11demo4',act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
-   {img:'l11demo5',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
+   {img:'l11demo5',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Exit doors have to stay clear. She uses the 103 Street entrance to the station."},
    {img:'l11demo6',act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Kim's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Doors that open right away don't need the 15 seconds."},
@@ -141,16 +141,16 @@ const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?
  steps.push(MS('plan','deskrow'));
  steps.push({type:'story',simg:['img/faint.webp','In a meeting room with chairs in a half circle, a participant sits bent forward with a hand to their forehead. The person beside them offers a glass of water.'],time:'Wednesday · 1:00 PM',title:'Another floor',text:`You're at a workshop on the ${FLOORS[other].name}, a floor you don't know well. The person beside you feels unwell.`},
   {type:'locate',floor:other,kind:'aed',q:"Tap the AED on the {floor} plan.",list:aedList(other),fb:`The red heart with a lightning bolt marks the AED. On the ${FLOORS[other].name}: ${FLOORS[other].aed}. Call 911 first, then ESQ Security, who will bring an AED.`},
-  {type:'choice',img:'faint',q:"You're halfway through the workshop. The person beside you leans forward, holds their forehead and says, “I feel faint.” They're awake, breathing normally and talking clearly. What do you do?",opts:shuffle([{t:"Help them lie or sit down, stay with them, and call 911 if they get worse",ok:1,fb:"Feeling faint often passes once someone lies down. Call 911, then ESQ Security, if they pass out, have chest pain or trouble breathing, or don't improve.",c:"They're not alone, and you'd notice right away if they needed an ambulance."},{t:"Call 911 right away, then ESQ Security",mid:1,fb:"If you're worried or unsure, calling is always fine. If they pass out, have chest pain or can't breathe well, it's the first thing to do.",c:"The dispatcher asks how they're doing and tells you what to do next."},{t:"Give them some space and carry on with the workshop",ok:0,fb:"It feels polite, but they could pass out. Someone should stay with them.",c:"Nobody is watching when they start to feel worse."}])},
+  {type:'choice',img:'faint',q:"You're halfway through the workshop. The person beside you leans forward, holds their forehead and says, “I feel faint.” They're awake, breathing normally and talking clearly. What do you do?",opts:shuffle([{t:"Help them lie or sit down, stay with them, and call 911 if they get worse",ok:1,fb:"Feeling faint often passes once someone lies down. Call 911, then ESQ Security, if they pass out, have chest pain or trouble breathing, or don't improve."},{t:"Call 911 right away, then ESQ Security",mid:1,fb:"If you're worried or unsure, calling is always fine. If they pass out, have chest pain or can't breathe well, it's the first thing to do."},{t:"Give them some space and carry on with the workshop",ok:0,fb:"It feels polite, but they could pass out. Someone should stay with them."}])},
   {type:'mission',title:'Now find them for real',text:"The walk makes the plan easier to remember. These take a couple of minutes from your desk.",ids:['stairs','aed']});
  return steps.filter((s,i,a)=>s&&a.indexOf(s)===i);};
 const L13=()=>[
  {type:'model',kicker:'Demonstrate',title:'Jae finds a fire',text:"Monday, 3:05 PM. Walking past the copy room, Jae sees smoke and a small flame coming from a recycling bin. Here's the approved response.",
   steps:[{img:'firebin',act:"Leaves the area and warns people nearby.",cue:"Never risk your life for a fire. If in doubt, get out."},
    {img:'firedoor',act:"Closes the door behind her.",cue:"A closed door holds back fire and smoke."},
-   {img:'firepull',act:"Pulls the nearest fire alarm.",cue:"The alarm gets everyone moving. It also calls the fire department automatically, 24/7."},
-   {img:'firecall',act:"Calls 911 with the address, 10230 Jasper Avenue, and where the fire is.",cue:"911 gets the fire department to the right spot."},
-   {img:'firestairs',act:"Evacuates by the stairs.",cue:"Elevators stop during an alarm. Take the stairs to the main floor exit, then go to the upper LRT platform."}],
+   {img:'firepull',act:"Pulls the nearest fire alarm.",cue:"It also calls the fire department automatically, 24/7."},
+   {img:'firecall',act:"Calls 911 with the address, 10230 Jasper Avenue, and where the fire is.",cue:"Give the address and where the fire is."},
+   {img:'firestairs',act:"Evacuates by the stairs.",cue:"Same route as any alarm: stairs, main floor exit, upper LRT platform."}],
   note:"An extinguisher? Only if the fire is small, you're trained, it's safe, and you have a clear way out."},
  {type:'compare',title:'Finding a fire is not the same as hearing the alarm',
   a:{k:'You discover a fire',h:'You may be the only one who knows',pts:['Leave and warn people nearby','Close the door','Pull the alarm and call 911','Evacuate by the stairs']},
@@ -169,7 +169,7 @@ const L13=()=>[
  {type:'order',img:'kitchfire',q:"New situation, on your own: you smell smoke and see flames in the kitchenette. Put your response in order.",items:FIRE,fb:"Same five moves wherever you find a fire in ESQ."}];
 const L14=()=>[
  {type:'model',kicker:'Watch how it works',title:"Priya's plan, before and during an alarm",text:"Priya sprained an ankle and will be on crutches for six weeks. Here's what happens, and who does what.",
-  steps:[{img:'mob1',act:"Priya tells her manager, privately, that she'll need help on the stairs for a while.",cue:"Telling her manager early means a plan is ready before an alarm. It's up to her to speak up, and no one asks in a group."},
+  steps:[{img:'mob1',act:"Priya tells her manager, privately, that she'll need help on the stairs for a while.",cue:"Anyone who needs help on stairs counts, permanent or temporary. It's up to her to speak up. No one asks in a group."},
    {img:'mob2',act:"The Floor Warden assigns her two helpers, and Security is told.",cue:"Security can then brief the fire department when it arrives."},
    {img:'mob3',act:"The alarm sounds. Her two helpers go to her, and together they go to the elevator lobby on her floor.",cue:"The elevator lobby, marked with the blue wheelchair sign, is the designated area on every floor. Elevators aren't used to evacuate."},
    {img:'mob4',act:"They wait there until emergency responders arrive or Security gives the All Clear.",cue:"Responders come to the elevator lobby. Helpers never take her down the stairs."}]},
@@ -180,38 +180,4 @@ const L14=()=>[
 LBY('1-1').flow=L11; LBY('1-2').flow=L12; LBY('1-3').flow=L13; LBY('1-4').flow=L14;
 LBY('1-4').bank=[];
 
-/* What happens next: the consequence of each choice (shown before the reason). Keyed by option text. */
-const CONSEQ={
- "Take the escalators together":"Escalators aren't an evacuation route. You'd head away from the protected stairwells and lose time turning back.",
- "Take the nearest emergency stairwell, and take your colleague with you":"Within seconds you're both in a stairwell built for this, and you close the door behind you.",
- "Wait for an elevator":"It never comes. During an alarm the elevators return to the main floor and stop, so you lose minutes waiting.",
- "Use another stairwell or a crossover section, and close the door behind you":"You reach clear air in another stairwell, and the closed door keeps the smoke from following you.",
- "Cover your mouth and keep going down, since it's the shortest way":"The smoke gets thicker as you go. You'd have to turn back with less time.",
- "Take the elevator instead":"It won't come. During an alarm the elevators return to the main floor and stop.",
- "Go back in once it's quiet":"You'd be back inside before staff have checked and reset the building. If the danger isn't over, you're now inside it.",
- "Wait for the All Clear signs outside and the public address (PA) announcement":"You go back in only once Security or a Floor Warden confirms it's safe.",
- "Go back when the fire trucks leave":"Trucks leaving doesn't mean the building is reset. You could walk back in before the All Clear.",
- "Tell your Floor Warden or Security right away":"Responders now know someone may be inside and where to look, and they go in with the right equipment.",
- "Go back in to find them":"You'd be heading back into danger without protection, and responders could end up searching for two people instead of one.",
- "Only if you're trained, it's safe, and you have a clear way out":"Either you put out a small fire safely, or you leave, close the door and pull the alarm. Either way, you're safe.",
- "Yes, always try to put it out first":"If the fire is bigger than it looks, or you're not trained, it can grow while you fight it and cut off your way out.",
- "No, only Security may use extinguishers":"A small fire you're trained to handle keeps growing while you wait for someone else.",
- "Connects you straight to ESQ Security":"You reach the Security desk directly, even without a phone.",
- "Sounds the fire alarm":"You'd be looking for the wrong thing in a hurry. The red pull station sounds the alarm; the help station reaches Security.",
- "Calls 911 automatically":"You'd wait for help that hasn't been called. The help station connects you to Security, who can call for help.",
- "At least two stairwells, in case one is blocked":"If smoke blocks your usual stairwell, you already know where to go instead.",
- "Just the closest one":"If that stairwell is blocked, you'd be working out another way out in the moment, with no plan.",
- "No. Anyone who needs help getting down the stairs counts, even for a short time":"Priya tells her manager, gets two helpers, and has a plan in place before any alarm.",
- "Yes. The plan is only for permanent disabilities":"Priya has no helpers. When the alarm sounds, she's left to manage the stairs on crutches, or wait with no one knowing she's there.",
- "Only if she uses a wheelchair":"Priya skips the plan, and when the alarm sounds no one knows she needs help.",
- "Her manager or the Floor Warden":"The Floor Warden assigns two helpers, and Security can brief the fire department when it arrives.",
- "No one. Security checks every floor during an alarm":"Nobody plans for her. In an alarm, responders don't know someone on your floor is waiting for help.",
- "Her teammates, so someone can help her on the day":"On the day, the teammate who offered is at an appointment. Nobody else knows Priya needs help.",
- "Go to the elevator lobby, call 911 with your floor and location, and wait":"Responders know exactly where you are, and that's where they come.",
- "Wait at your desk":"Responders look in the elevator lobby, so it takes them longer to find you.",
- "Try the stairs slowly, holding the rail":"On an injured knee, in a stairwell, you risk a fall with no one around to help.",
- "Tell them firmly to calm down":"Confronting an agitated person can make them angrier, and they're still between you and the door.",
- "Call Security at 780-428-1541 and use the safety phrase":"It sounds like an everyday request, so the visitor stays calm, and an officer is on the way right away.",
- "Message your team chat for help":"Your message may sit unread for minutes, and no one has called Security yet.",
- "Stand your ground and reason with them":"Staying close keeps you within reach of someone who is escalating.",
- "Get to a safe place, warn others, lock the door behind you, then call 911 and Security":"You put distance and a locked door between you, others are warned, and help is on its way."};
+

@@ -136,7 +136,7 @@ function resolve(r){const it=PL.q[PL.view]; if(PL.res[PL.view]) return;
     PL.q.push(nx||Object.assign({},it,{_retry:true,_n:(it._n||0)+1,opts:it.opts?shuffle(it.opts):it.opts}));}
   PL.total=PL.q.length; setBar();
   const box=PL.cur.el; const old=$('.fb',box); if(old) old.remove();
-  const title=r.title||(ok?'Good call':'What would happen');
+  const title=r.title||(ok?'Good call':"There's a stronger move");
   box.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'no'}" role="status" tabindex="-1"><div class="fbh"><span class="fbi">${ok?ic('check',22,3):'<b aria-hidden="true" style="font:700 22px var(--serif)">!</b>'}</span><div><p class="fbt">${title}</p>${r.sub?`<p class="fbs">${r.sub}</p>`:''}</div></div><div class="fbb">${r.body||''}${!ok&&PL.kind==='lesson'&&(it._n||0)<2?'<p class="muted small">You\'ll get another situation like this before the lesson ends.</p>':''}</div></div>`);
   addReport(box,it); const fb=$('.fb',box); fb.focus({preventScroll:true}); fb.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
   pMain.hidden=false; pMain.disabled=false; pMain.textContent=PL.view>=PL.q.length-1?'Finish':'Next question →'; pPrev.hidden=true; refreshMeta(); saveProg();}
@@ -173,20 +173,15 @@ R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic(
 R.story=(it,el)=>{const m=PL.l&&PL.l.m, nw=/^New situation/.test(it.time);
   el.innerHTML=`<p class="tag">${ic('pin',16,3)} ${nw?it.time:'Your situation'}</p><div class="scene2 ${it.alarm?'alarm':nw?'newsit':''}">${ic(it.alarm?'bell':'pin',28)}<div>${nw?'':`<p class="when">${it.time}</p>`}<h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
 function optBtn(o,k){const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.key=k+1; b.setAttribute('aria-pressed','false'); b.innerHTML=`<span class="key" aria-hidden="true">${'ABCDEFGH'[k]}</span><span class="ot">${o.t}${o.sub?`<span class="sub">${o.sub}</span>`:''}</span>`; return b;}
-function cqText(x){return x.c||CONSEQ[x.t.replace(/<[^>]+>/g,'')]||'';}
 R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.className='opts'+(it.type==='dialogue'?' say':''); box.setAttribute('role','group'); box.setAttribute('aria-label','Options'); let sel=null;
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});
   el.appendChild(box);
   PL.cur.eval=()=>{const o=it.opts[sel], right=it.opts.find(x=>x.ok); $$('.opt',box).forEach((x,k)=>{x.disabled=true; x.setAttribute('aria-pressed','false'); const tx=$('.ot',x);
       if(it.opts[k].ok){x.classList.add('ok'); tx.insertAdjacentHTML('beforeend',markL(k===sel?'✓ Your choice · best move':'✓ Best move','ok'));} else if(k===sel){x.classList.add(o.mid?'ok':'no'); tx.insertAdjacentHTML('beforeend',o.mid?markL('Your choice · works too','ok'):markL('Your choice','you'));}});
-    const cq=cqText;
-    const youC=cq(o), bestC=cq(right);
-    if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">${youC?'What happens':'Why it works'}</p><p>${youC||o.fb||it.fb||''}</p></div>${youC&&(o.fb||it.fb)?`<p class="why"><b>Why it works:</b> ${o.fb||it.fb}</p>`:''}`};
-    const one=(c,f,w)=>c||(f?`<b>${w}:</b> ${f}`:'');
-    if(o.mid) return {ok:true,title:'That works',body:`<div class="cq good"><p class="lab">You chose: ${o.t}</p><p>${one(youC,o.fb,'Why')}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
-      <div class="cq good"><p class="lab">An even stronger move: ${right.t}</p><p>${one(bestC,right.fb,'Why it works')}</p></div>`};
-    return {ok:false,title:youC?'What would happen':"There's a stronger move",body:`<div class="cq"><p class="lab">You chose: ${o.t}</p><p>${one(youC,o.fb,'Why')}</p>${youC&&o.fb?`<p class="why"><b>Why:</b> ${o.fb}</p>`:''}</div>
-      <div class="cq good"><p class="lab">A stronger move: ${right.t}</p><p>${one(bestC,right.fb,'Why it works')}</p></div>`};};
+    const G='What the guidance says', gd=f=>f?`<b>${G}:</b> ${f}`:'';
+    if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">${G}</p><p>${o.fb||it.fb||''}</p></div>`};
+    return {ok:!!o.mid,title:o.mid?'That works':"There's a stronger move",body:`<div class="cq${o.mid?' good':''}"><p class="lab">You chose: ${o.t}</p>${o.fb&&o.fb!==right.fb?`<p>${gd(o.fb)}</p>`:''}</div>
+      <div class="cq good"><p class="lab">${o.mid?'An even stronger move':'A stronger move'}: ${right.t}</p><p>${gd(right.fb)}</p></div>`};};
   const ev=PL.cur.eval;};
 R.dialogue=R.choice;
 R.multi=(it,el)=>{head(it,el); el.insertAdjacentHTML('beforeend','<p class="hint">Select all that apply.</p>'); const box=document.createElement('div'); box.className='opts';
