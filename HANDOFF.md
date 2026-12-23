@@ -829,3 +829,6 @@ She is going through the rows that are partly stated, apply a general rule, disa
 - Every card also has a short "Keep in mind" list, taken only from what the lesson has already taught by that point.
 - Lesson flows use `YT(...)` / `YTS(story)` in app3c.js and `bridgeS(n,titles,s)` in app3b.js.
 - Dec 23, 2026: "Beginner" is now "Getting started", because learners who rate themselves 5 out of 5 felt mislabelled. The rating screen says the level comes from finished lessons, not from the rating.
+
+## Home layout (December 23, 2026)
+- From 700px wide: the greeting spans the full width, with Your building, Up next and This week in one row under it. The cards wrap when there is no room and stretch when there are only two. "Your next step" takes its own full row. Phones keep one column. Styles are in head.html, under "Home, tablet and desktop".
