@@ -118,7 +118,7 @@ const FIRE=["Leave the area and warn people nearby","Close the door behind you",
 const L11=()=>[
  {type:'model',kicker:'Demonstrate',title:'Monica gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Monica is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
   steps:[{img:'l11demo1',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so every alarm is real. She may be outside a while in Edmonton weather."},
-   {img:'l11demo2',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
+   {img:'l11demo2',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. A closed door keeps smoke out of the stairwell."},
    {img:'l11demo3',act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
    {img:'l11demo4',act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
    {img:'l11demo5',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Standing by the doors would block people leaving and responders arriving. She uses the 103 Street entrance to the station."},
@@ -150,7 +150,7 @@ const L13=()=>[
    {img:'firedoor',act:"Closes the door behind her.",cue:"A closed door holds back fire and smoke."},
    {img:'firepull',act:"Pulls the nearest fire alarm.",cue:"The alarm gets everyone moving. It also calls the fire department automatically, 24/7."},
    {img:'firecall',act:"Calls 911 with the address, 10230 Jasper Avenue, and where the fire is.",cue:"911 gets the fire department to the right spot."},
-   {img:'firestairs',act:"Evacuates by the stairs.",cue:"Same route as any alarm: stairs, main floor exit, upper LRT platform."}],
+   {img:'firestairs',act:"Evacuates by the stairs.",cue:"Elevators stop during an alarm. Take the stairs to the main floor exit, then go to the upper LRT platform."}],
   note:"An extinguisher? Only if the fire is small, you're trained, it's safe, and you have a clear way out."},
  {type:'compare',title:'Finding a fire is not the same as hearing the alarm',
   a:{k:'You discover a fire',h:'You may be the only one who knows',pts:['Leave and warn people nearby','Close the door','Pull the alarm and call 911','Evacuate by the stairs']},
@@ -169,7 +169,7 @@ const L13=()=>[
  {type:'order',img:'kitchfire',q:"New situation, on your own: you smell smoke and see flames in the kitchenette. Put your response in order.",items:FIRE,fb:"Same five moves wherever you find a fire in ESQ."}];
 const L14=()=>[
  {type:'model',kicker:'Watch how it works',title:"Priya's plan, before and during an alarm",text:"Priya sprained an ankle and will be on crutches for six weeks. Here's what happens, and who does what.",
-  steps:[{img:'mob1',act:"Priya tells her manager, privately, that she'll need help on the stairs for a while.",cue:"Anyone who needs help on stairs counts, permanent or temporary. It's up to her to speak up. No one asks in a group."},
+  steps:[{img:'mob1',act:"Priya tells her manager, privately, that she'll need help on the stairs for a while.",cue:"Telling her manager early means a plan is ready before an alarm. It's up to her to speak up, and no one asks in a group."},
    {img:'mob2',act:"The Floor Warden assigns her two helpers, and Security is told.",cue:"Security can then brief the fire department when it arrives."},
    {img:'mob3',act:"The alarm sounds. Her two helpers go to her, and together they go to the elevator lobby on her floor.",cue:"The elevator lobby, marked with the blue wheelchair sign, is the designated area on every floor. Elevators aren't used to evacuate."},
    {img:'mob4',act:"They wait there until emergency responders arrive or Security gives the All Clear.",cue:"Responders come to the elevator lobby. Helpers never take her down the stairs."}]},

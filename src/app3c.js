@@ -233,8 +233,8 @@ const L23=()=>[ // Compare → Explain → Transfer
 const L24=()=>[ // conditional decision modelling
  MI('notfire',0),
  {type:'model',kicker:'If this happens, do this',title:"It's not a fire. What now?",text:"Each event has its own first move. Watch for the cue that tells you which one you're in.",
-  steps:[{img:'l24demo1',act:'<b>Power cut:</b> turn off equipment, keep people where they are, and wait for building instructions.',cue:"Emergency and exit lights run on a generator for up to 24 hours. If you need to leave, the alarm will sound."},
-   {img:'l24demo2',act:'<b>Severe weather:</b> move away from windows. If glass may break, take cover in a stairwell or under sturdy furniture.',cue:"Report it to Security and follow building staff. Protect your head and neck."},
+  steps:[{img:'l24demo1',act:'<b>Power cut:</b> turn off equipment, keep people where they are, and wait for building instructions.',cue:"Emergency lights stay on, so there's no need to rush out. If you need to leave, the alarm will sound."},
+   {img:'l24demo2',act:'<b>Severe weather:</b> move away from windows. If glass may break, take cover in a stairwell or under sturdy furniture.',cue:"Breaking glass is the main danger. Protect your head and neck, and report it to Security."},
    {img:'l24demo3',act:'<b>Danger outside, like a chemical release nearby:</b> if you\'re told to shelter in place, stay inside, close doors and windows, and follow U of A updates.',cue:"Shelter in place means staying somewhere safe indoors. Going outside would take you into the danger. Keep calls short so phone lines stay free for responders."},
    {img:'l24demo4',act:'<b>Water leak:</b> call ClikFix (1-866-254-5349) with your name and location. If it\'s safe, power down nearby equipment.',cue:"Water and electricity together are the danger. Move belongings away and follow building staff."},
    {img:'l24demo5',act:'<b>Dangerous roads:</b> plan to stay put or arrange somewhere nearby.',cue:"Driving on dangerous roads is a bigger risk than waiting. Let family know, but keep calls short so phone lines stay free for emergencies."}]},
@@ -287,10 +287,10 @@ const L33=()=>[ // Compare → Explain → Transfer
 const L34=()=>[ // guided software walkthrough
  {type:'model',kicker:'Walk through it',title:'Where alerts reach you',text:"U of A Protective Services sends emergency alerts several ways. Here's which ones reach you, and where.",
   steps:[{img:'l34demo1',act:'At ESQ, on your U of A computer: a full-screen Alertus message.',cue:"Alertus and the PA system are used only for incidents that affect ESQ."},
-   {img:'l34demo2',act:"In the building: a spoken message on the public address (PA) system.",cue:"PA is the building's speaker system."},
+   {img:'l34demo2',act:"In the building: a spoken message on the public address (PA) system.",cue:"It reaches everyone in the building, even away from a screen."},
    {img:'l34demo3',act:'Anywhere: the MyUAlberta app, your U of A email, the U of A website and X.',cue:"These cover every campus. Install the app so alerts reach you away from ESQ."},
-   {img:'l34demo4',act:'Check the Alertus icon at the bottom right of your screen. A green check means it works.',cue:"A red X often means you're on Wi-Fi or the wrong VPN setting. Log an IST ticket."},
-   {img:'l34demo5',act:"When it's over, the update comes by email or on the U of A website.",cue:"No one calls each desk, and the icon colour has nothing to do with the emergency."}]},
+   {img:'l34demo4',act:'Check the Alertus icon at the bottom right of your screen. A green check means it works.',cue:"If it isn't working, alerts won't reach your screen. If you see a red X, log an IST ticket."},
+   {img:'l34demo5',act:"When it's over, the update comes by email or on the U of A website.",cue:"An official update is how you know it's really over. No one calls each desk."}]},
  BQ('alerts-f01'),
  MI('alerts',0),MI('alerts',1),MI('alerts',3),
  {type:'story',time:'New situation',title:'Working from home',text:"It's a home day, and you're on your personal laptop."},
@@ -311,7 +311,7 @@ const L35=()=>[ // contrasting cases
  {type:'story',time:'New situation',title:'At the front desk',text:"Not every incident is a box or a cord."},
  BQ('incidents-09')];
 
-const L36=()=>{const S6=QB['incidents-f02']?QB['incidents-f02'].order.steps:[]; const cues=["People first. Get first aid or medical help right away.","Keep others from getting hurt, and leave things as they are so you can see what happened.","As soon as it's safe to step away.","Serious means likely hospital care, an uncontrolled fire or flood, or a structure failure. Also call 780-492-5555.","Getting back to work safely is part of the process."];
+const L36=()=>{const S6=QB['incidents-f02']?QB['incidents-f02'].order.steps:[]; const cues=["People first. Get first aid or medical help right away.","Keep others from getting hurt, and leave things as they are so you can see what happened.","They need to know so they can help and stop it from happening again.","A report helps get the hazard fixed. Serious means likely hospital care, an uncontrolled fire or flood, or a structure failure.","Getting back to work safely is part of the process."];
  return [
  {type:'model',kicker:'Demonstrate',title:'A cut during setup, start to finish',text:"Tuesday, 8:40 AM. Setting up a workshop, a colleague trips over a stack of boxes and cuts her forearm on a table edge. Here's the full timeline.",
   steps:S6.map((t,k)=>({img:'l36demo'+(k+1),act:escR(t),cue:cues[k]||''}))},
@@ -438,10 +438,10 @@ const L47=()=>[ // contrasting interpersonal cases
 const L51=()=>[ // scenario planning + decision branch
  MI('late',0),
  {type:'model',kicker:'Watch the plan',title:'Plan the evening before it starts',text:"Before a late night alone, an experienced colleague does five things.",
-  steps:[{img:'l51demo1',act:'Tells Security their name, exact location, phone number and when they\'ll leave.',cue:"Call 780-428-1541, sign the After-Hours Logbook, or email ESQ Security."},
+  steps:[{img:'l51demo1',act:'Tells Security their name, exact location, phone number and when they\'ll leave.',cue:"So Security can find and reach you. Call 780-428-1541, sign the After-Hours Logbook, or email them."},
    {img:'l51demo2',act:"Tells their supervisor they're working alone tonight.",cue:"Working alone is a hazard, so your supervisor should know."},
    {img:'l51demo3',act:'If plans change, calls Security to update the time.',cue:"Security's plan is only as good as your last update."},
-   {img:'l51demo4',act:'Books a Safe Walk through Security for the walk to the car.',cue:"It's a free escort within two blocks. Book about an hour ahead if you can."},
+   {img:'l51demo4',act:'Books a Safe Walk through Security for the walk to the car.',cue:"It's safer than walking alone after dark. It's free within two blocks; book about an hour ahead if you can."},
    {img:'l51demo5',act:"If the alarm sounds, gets out, then tells Security they're out.",cue:"Otherwise responders may search the building for you."}]},
  MI('late',1),MI('late',2),MI('late',3),MI('late',4),
  {type:'compare',title:'Down the hall, or in your space?',
