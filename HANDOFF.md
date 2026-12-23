@@ -800,3 +800,4 @@ She is going through the rows that are partly stated, apply a general rule, disa
 7. **Suspicious package** (Lesson 3.3 screen 6): the box now has no address and a strange smell, and the feedback lists other signs. Signs come from ualberta.ca/emergency/procedures-suspicious-package-or-letter.html. That page says to call 911 and/or Protective Services; the app keeps ESQ Security from the 2025 booklet. ESQ Security to confirm.
 8. **Missing colleague at the muster point** (Lesson 1.1 screen 9): Laura decided to leave it as it is.
 9. **Boxes in the doorway after an injury** (`incidents-31`): feedback now adds "Ask your supervisor before you move the boxes." HSE to confirm.
+10. **WCB and a missed shift** (`incidents-34`): Omar now misses the next two days of work, which meets both the course and WCB-Alberta's narrower wording. No confirmation needed.
