@@ -3,7 +3,7 @@ Object.assign(VIS,UVIS());
 Object.keys(ULES).forEach(id=>{LEARN[id]=ULES[id].cards.map(c=>({i:ULES[id].icon,t:c.t,p:c.p,x:c.x}));});
 LEARN.hidden=[
  {i:'help',t:"Hazards you can't see",p:["<b>Fatigue</b>, <b>working alone</b>, shift work and <b>bullying</b> are hazards too.","Treat them like physical ones: <b>identify, assess, control</b>.","Running on very little sleep? <b>Tell your supervisor</b> so plans can change."],x:["Psychological hazards are workplace stressors that affect mental health and well-being, such as fatigue, shift work, bullying, violence and working alone."]},
- {i:'shield',t:'Contractors on your floor',p:["Something near their work looks unsafe? <b>Tell your supervisor</b>.","<b>Share hazards both ways</b>, like a workshop next to their work area.","Respect their space. Attend their <b>site orientation</b> if asked."],x:["Hiring a contractor yourself? Verify prequalification first and share hazards. Questions: hse.info@ualberta.ca."]}];
+ {i:'shield',t:'Contractors on your floor',p:["Something near their work looks unsafe? <b>Tell your supervisor</b>.","<b>Share hazards both ways</b>, like a big meeting next to their work area.","Respect their space. Attend their <b>site orientation</b> if asked."],x:["Hiring a contractor yourself? Verify prequalification first and share hazards. Questions: hse.info@ualberta.ca."]}];
 
 const UNITS=[
  {n:1,short:'Morning',time:'8:50 AM',title:'Know your way out',goal:'Get from your desk to safety, and help others do the same.',c:'--u1',icon:'stairs'},

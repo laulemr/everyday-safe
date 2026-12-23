@@ -8,21 +8,21 @@ NONQ.push('convo');
 const CQM={
  room:{2:{"Report both to ClikFix (1-866-254-5349) with the room number":"Facilities removes the banner and the heater before anyone arrives, and the sprinklers can do their job.",
    "Leave a note on the door for whoever booked the room tomorrow":"Whoever finds it tomorrow may not know who to call. The banner and heater are still there when 30 people walk in.",
-   "Tell the ESQ Security desk on your way out":"Security takes the message, but building repairs go through ClikFix, so it may not reach the right people before the session."},
+   "Tell the ESQ Security desk on your way out":"Security takes the message, but building repairs go through ClikFix, so it may not reach the right people before the meeting."},
   3:{"In the corridor beside the exit, out of everyone's way":"If the alarm sounds, the cart is in the route people need to get out.",
    "Inside the room, along a wall away from the door":"Coffee is ready, and the way out stays clear.",
    "On the stairwell landing":"The stairwell is an escape route. In an alarm, people would have to squeeze past it on the stairs."},
-  4:{"Reset it and stagger the two":"The cause hasn't been checked, so the problem comes back, maybe in the middle of your session.",
-   "Stop using the device that tripped it and call ClikFix":"Someone qualified finds out why it tripped, and the circuit is safe for your session.",
+  4:{"Reset it and stagger the two":"The cause hasn't been checked, so the problem comes back, maybe in the middle of the meeting.",
+   "Stop using the device that tripped it and call ClikFix":"Someone qualified finds out why it tripped, and the circuit is safe for the meeting.",
    "Call Security":"Security doesn't repair circuits. You lose time before the problem reaches ClikFix."},
   5:{"Point out the nearest emergency stairwells":"If the alarm sounds, 30 people already know which way to go.",
    "Leave it to the Floor Warden":"The Floor Warden may not be in your room. Visitors who don't know ESQ head for the elevators.",
    "Tell people to follow you if the alarm sounds":"The alarm sounds while you're down the hall. Thirty people wait for you instead of leaving."},
   6:{"Report it to Security":"Security deals with it. ESQ is non-smoking, and careless smoking is a major cause of fires.",
    "Ask them to finish it outside, and leave it at that":"It may happen again tomorrow, and no one who can act on it knows."}},
- notfire:{1:{"Evacuate everyone right away":"You lead 20 people into dim stairwells with no alarm and no reason to leave. If you need to go, the alarm will sound.",
+ notfire:{1:{"Evacuate everyone right away":"Twenty people head into dim stairwells with no alarm and no reason to leave. If you need to go, the alarm will sound.",
    "Turn off equipment, keep the group in place, and wait for building management":"The emergency lights hold, equipment is protected when power comes back, and you get clear instructions.",
-   "Carry on with the session by the emergency lights":"The projector and laptops are still switched on when the power comes back, and nobody is listening for building instructions."},
+   "Carry on with the meeting by the emergency lights":"The projector and laptops are still switched on when the power comes back, and nobody is listening for building instructions."},
   2:{"Send everyone home before it hits":"People end up outside or on the roads just as the storm arrives.",
    "Move away from the windows and take cover in a stairwell or under sturdy furniture if glass may break":"If the glass breaks, no one is near it, and heads and necks are protected.",
    "Stay put and watch the conditions":"Watching from the window puts you right where breaking glass would land."},
@@ -226,7 +226,7 @@ const L23=()=>[ // Compare → Explain → Transfer
  teachS('hidden',1,2,2),
  {type:'compare',title:'Contractors: hazards travel both ways',
   a:{k:'Their work affects you',h:"A contractor's ladder narrows your route",pts:['Looks unsafe? Tell your supervisor','Respect their work area','Attend their site orientation if asked']},
-  b:{k:'Your work affects them',h:'Your workshop runs beside their work area',pts:['Share your hazards with them too','Crowds, carts and timing all count','Hiring them yourself? Check prequalification first']},
+  b:{k:'Your work affects them',h:'Your meeting is beside their work area',pts:['Share your hazards with them too','Crowds, carts and timing all count','Hiring them yourself? Check prequalification first']},
   cue:"Whoever spots the overlap says so. Contractor hazards go through your supervisor, and you share yours with them."},
  BQ('hazmgmt-30'),BQ('hazmgmt-31'),BQ('hazmgmt-32')];
 
@@ -238,9 +238,9 @@ const L24=()=>[ // conditional decision modelling
    {img:'l24demo3',act:'<b>Danger outside, like a chemical release nearby:</b> if you\'re told to shelter in place, stay inside, close doors and windows, and follow U of A updates.',cue:"Shelter in place means staying somewhere safe indoors. Going outside would take you into the danger. Keep calls short so phone lines stay free for responders."},
    {img:'l24demo4',act:'<b>Water leak:</b> call ClikFix (1-866-254-5349) with your name and location. If it\'s safe, power down nearby equipment.',cue:"Water and electricity together are the danger. Move belongings away and follow building staff."},
    {img:'l24demo5',act:'<b>Dangerous roads:</b> plan to stay put or arrange somewhere nearby.',cue:"Driving on dangerous roads is a bigger risk than waiting. Let family know, but keep calls short so phone lines stay free for emergencies."}]},
- Object.assign(MI('notfire',1),{q:"You're facilitating a session when the power cuts out across the floor. The emergency lights come on and twenty people look at you. What do you do?"}),BQ('notfire-f01'),
+ Object.assign(MI('notfire',1),{q:"You're in a meeting with twenty people when the power cuts out across the floor. The emergency lights come on, and everyone looks around. What do you do?"}),BQ('notfire-f01'),
  MI('notfire',2),MI('notfire',3),MI('notfire',4),MI('notfire',5),
- {type:'story',time:'New situation',title:'A drip in the meeting room',text:"Halfway through a session, you notice water dripping from the ceiling."},
+ {type:'story',time:'New situation',title:'A drip in the meeting room',text:"Halfway through a meeting, you notice water dripping from the ceiling."},
  BQ('notfire-07'),BQ('notfire-04')];
 
 /* ---------- Unit 3 · When something happens ---------- */
