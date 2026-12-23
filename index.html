@@ -2760,9 +2760,9 @@ const MSN=(ids,text)=>({type:'mission',title:'Now check it for real',text:text||
 const L21=()=>[ // Compare → Explain → Transfer
  MI('room',0),
  {type:'compare',title:'Fix it now, or report it?',
-  a:{k:'You can fix it safely, right now',img:'room-0',h:'Fix it',pts:['Close a stairwell door that has been wedged open','Restack boxes well below a sprinkler','Move a cart off the stairwell landing','Clear the path to an extinguisher']},
+  a:{k:"You're able to fix it safely, right now",img:'room-0',h:'Fix it',pts:['Close a stairwell door that has been wedged open','Restack boxes well below a sprinkler','Move a cart off the stairwell landing','Clear the path to an extinguisher']},
   b:{k:"You can't, or it isn't yours to touch",img:'room-2',h:'Report it',pts:['A banner tied to sprinkler pipes: ClikFix','A space heater or a tripped breaker: ClikFix','An exit light that is out: ClikFix, 1-866-254-5349','Someone smoking inside: Security']},
-  cue:"Can you fix it safely, right now? Then fix it. If not, or it isn't yours to touch, report it before you leave, with the room number."},
+  cue:"Are you able to fix it safely, right now? Then fix it. Too heavy, too high, or not yours to touch? Report it before you leave, with the room number. Reporting counts just as much as fixing."},
  teachS('room',1,1,2),teachS('room',2,2,2),
  MI('room',1),
  MI('room',2),MI('room',3),MI('room',4),MI('room',5),MI('room',6),
