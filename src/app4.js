@@ -10,12 +10,12 @@ const saveContactsCard=()=>`<div class="card savec"><h2>Keep the numbers on your
 function finish(){PL.done=true; pMain.hidden=false; $('#pBar').style.width='100%'; $('#pCount').textContent=''; pPrev.hidden=true;
   const acc=PL.of?Math.round(PL.right/PL.of*100):100; S.lastVisit=DAY();
   if(PL.kind==='episode') return finishEpisode(acc);
-  const l=PL.l; delete S.prog[l.id]; const pass=!l.final||acc>=80;
+  const l=PL.l, w0=winOn(); delete S.prog[l.id]; const pass=!l.final||acc>=80;
   if(pass) S.done[l.id]=true; S.acc[l.id]=Math.max(S.acc[l.id]||0,acc); if(l.final) S.finalBest=Math.max(S.finalBest||0,acc);
   const got=[]; const add=b=>{if(b) got.push(b);};
   if(!l.extra) add(earn('first')); if(ESSENTIALS.every(id=>S.done[id])) add(earn('essentials'));
   UNITS.forEach(u=>{if(unitL(u.n).every(x=>S.done[x.id])) add(earn('u'+u.n));}); if(l.final&&pass) add(earn('ready')); if(retainedN()>=25) add(earn('ret25'));
-  save(); drawTopBadges(got);
+  save(); drawTopBadges(got); const nw=winOn()-w0;
   const mis=l.mis&&!S.missions[l.mis]?MISSIONS.find(m=>m.id===l.mis):null, Ld=l.story?ULES[l.story]:null, nx=nextLesson();
   const nAdd=lessonPool(l).length;
   pBody.innerHTML=`<div class="done-h"><p class="tag" style="color:${pass?'var(--green)':'var(--amber)'}">${ic(pass?'check':'help',16,3)} ${l.final?(pass?'Everyday Safe badge':'Challenge finished'):l.extra?'Practice set complete':'Lesson complete'}</p>
@@ -23,6 +23,7 @@ function finish(){PL.done=true; pMain.hidden=false; $('#pBar').style.width='100%
    <div class="card"><div class="row2"><span class="icb">${ic('target',22)}</span><div class="t"><b>Right first time: ${l.final?`${PL.right} of ${PL.of}`:`${PL.first} of ${PL.inter}`}</b><span class="muted small">${l.final?acc:Math.round(PL.first/Math.max(PL.inter,1)*100)}%${l.final?' · The Everyday Safe badge takes 80% or more':''}</span></div></div>
     <p class="muted small">${l.final?(pass?'Keep it that way with Keep Ready each week.':'Replay the challenge when you\'re ready. Your Safety Card has every number.'):`${l.extra?'That\'s this optional set done.':'Finishing a lesson is a start.'} ${nAdd?`Its ${nAdd} questions now come back in Keep Ready, `:'Questions come back in Keep Ready, '}and each one counts as <b>Retained</b> once you get it right on two separate days.`}</p></div>
    ${got.map(b=>`<div class="card"><div class="row2">${b.img?bimg(b,'bimg sm'):`<span class="icb">${ic(b.i,22)}</span>`}<div class="t"><span class="eyebrow">Badge earned</span><b>${b.n}</b><span class="muted small">${b.d}</span></div></div></div>`).join('')}
+   ${nw>0?`<div class="card"><p class="eyebrow">Your building</p><b>${nw===1?'1 new window':nw+' new windows'} lit: ${winOn()} of ${WINALL()} so far</b>${bldPic('bhero','Illustration of the Enterprise Square building. '+litSay())}</div>`:''}
    ${lessonRecap(l).length?`<div class="card recap"><h3>Remember</h3><ul>${lessonRecap(l).map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}
    ${l.id==='3-1'?saveContactsCard():''}
    ${mis?`<div class="card"><p class="eyebrow">${ic('pin',16)} Try it in the building</p><b>${mis.t}</b><p class="muted">${typeof mis.d==='function'?mis.d():mis.d}</p><div><button type="button" class="btn sec sm" data-gomis>Open field missions</button></div></div>`:''}

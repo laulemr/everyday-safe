@@ -20,7 +20,7 @@ const LESSONS=[
  {id:'1-3',u:1,title:'Spot a fire',goal:'Act in the right order if you find a fire.',icon:'flame',m:'fire'},
  {id:'1-4',u:1,title:'Help a teammate out',goal:"Support a colleague who can't use the stairs.",icon:'help',m:'mobility',bank:['mobility-f01']},
  {id:'2-1',u:2,title:'Spot the hazards',goal:'Find and fix, or report, hazards in a room.',icon:'flip',m:'room',mis:'cords'},
- {id:'2-2',u:2,title:'Pick the strongest fix',goal:'Choose the highest practical control, then check it.',icon:'flip',cards:[['u-control',0],['u-control',1],['u-control',2]],worked:'u-control',story:'u-control',bank:['hazmgmt-13','hazmgmt-f01'],n:2},
+ {id:'2-2',u:2,title:'Pick the strongest fix',goal:'Pick the strongest fix, then check that it worked.',icon:'flip',cards:[['u-control',0],['u-control',1],['u-control',2]],worked:'u-control',story:'u-control',bank:['hazmgmt-13','hazmgmt-f01'],n:2},
  {id:'2-3',u:2,title:'Hidden hazards',goal:'Raise fatigue, stress and contractor work as hazards.',icon:'shield',cards:[['hidden',0],['hidden',1]],n:4},
  {id:'2-4',u:2,title:'Power, storms and floods',goal:"Know what to do when something's wrong but it isn't a fire.",icon:'storm',m:'notfire',bank:['notfire-f01']},
  {id:'3-1',u:3,title:'First on scene',goal:'Call 911, then Security, with the right details.',icon:'heart',m:'medical',mis:'aed'},
