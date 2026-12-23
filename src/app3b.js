@@ -153,8 +153,8 @@ const L13=()=>[
    {img:'firestairs',act:"Evacuates by the stairs.",cue:"Same route as any alarm: stairs, main floor exit, upper LRT platform."}],
   note:"An extinguisher? Only if the fire is small, you're trained, it's safe, and you have a clear way out."},
  {type:'compare',title:'Finding a fire is not the same as hearing the alarm',
-  a:{k:'You discover a fire',img:'firebin',h:'You may be the only one who knows',pts:['Leave and warn people nearby','Close the door','Pull the alarm and call 911','Evacuate by the stairs']},
-  b:{k:'You hear the alarm',img:'alarm',h:'The building is already warning everyone',pts:['Grab keys, wallet and coat','Go to the nearest stairwell','Exit at the main floor','Wait at the muster point for the All Clear']},
+  a:{k:'You discover a fire',h:'You may be the only one who knows',pts:['Leave and warn people nearby','Close the door','Pull the alarm and call 911','Evacuate by the stairs']},
+  b:{k:'You hear the alarm',h:'The building is already warning everyone',pts:['Grab keys, wallet and coat','Go to the nearest stairwell','Exit at the main floor','Wait at the muster point for the All Clear']},
   cue:"Did you see the fire, or did the building tell you? If you found it, you raise the alarm. If the alarm is already sounding, you get out."},
  {type:'sort',q:"Found a fire, or heard the alarm? Sort each situation by your first move.",buckets:["I found a fire: alert, alarm, 911","The alarm is sounding: evacuate"],cards:[
    {t:"Smoke and a small flame are coming from a recycling bin in the copy room.",bucket:"I found a fire: alert, alarm, 911",fb:"You're the first to know. Leave, close the door, pull the alarm, call 911."},
