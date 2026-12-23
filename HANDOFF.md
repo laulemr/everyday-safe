@@ -802,4 +802,5 @@ She is going through the rows that are partly stated, apply a general rule, disa
 9. **Boxes in the doorway after an injury** (`incidents-31`): feedback now adds "Ask your supervisor before you move the boxes." HSE to confirm.
 10. **WCB and a missed shift** (`incidents-34`): Omar now misses the next two days of work, which meets both the course and WCB-Alberta's narrower wording. No confirmation needed.
 11. **What to report to your supervisor** (`psych-42`): the visitor's threat, which should go to Security, is replaced by a teammate repeatedly left out of emails she needs. Matches Working Safely slide 27. No confirmation needed.
+- Lesson 1.1: only the "Your turn, with help" prompt says Kim. The demonstration before it still follows Monica (Laura's choice, 2026-12-23).
 12. **Remaining flagged questions** (about 40, mostly general rules applied to everyday moments): wording stays. `psych-20` now says to call or text 9-8-8 together, or 911 if in immediate danger. `hazmgmt-13`, `hazmgmt-f01` and `psych-42` were checked against CCOHS. For others to confirm: `plan-09` and `plan-04` (ESQ Security), `psych-13` and `psych-20` (HR).
