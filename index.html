@@ -1023,6 +1023,20 @@ figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;m
 .bpic path{animation:lton .35s ease-out both;animation-delay:calc(var(--k)*55ms + .25s)}
 @keyframes lton{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.bpic path{animation:none}}
+/* spot the hazards: the object itself is the button, and its small + marker sits in the empty space beside it, so nothing is covered (Laura, 2026-12-23) */
+.hzplan.area .hzmk{transform:none;min-width:0;border:0;border-radius:8px;background:transparent}
+.hzplan.area .hzmk::before{content:"+";position:absolute;left:var(--qx);top:var(--qy);width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #275D38;color:#275D38;font:700 17px/1 var(--f)}
+.hzplan.area .hzmk::after{content:none!important}
+@media (hover:hover){.hzplan.area .hzmk:not(:disabled):hover{box-shadow:0 0 0 2px rgba(39,93,56,.55)}}
+.hzplan.area .hzmk.on{box-shadow:0 0 0 3px #275D38,0 0 0 5px #F2CD00}
+.hzplan.area .hzmk.on::before,.hzplan.area .hzmk.r-ok::before{content:"✓";background:#275D38;color:#fff;font-size:15px}
+.hzplan.area .hzmk.r-ok{box-shadow:0 0 0 3px #275D38}
+.hzplan.area .hzmk.r-miss{box-shadow:0 0 0 3px #F2CD00}
+.hzplan.area .hzmk.r-miss::before{content:"!";background:#F2CD00;color:#2B292A}
+.hzplan.area .hzmk.r-wrong{box-shadow:0 0 0 2px #7A857F}
+.hzplan.area .hzmk.r-wrong::before{content:"✕";border-color:#7A857F;color:#595959;font-size:14px}
+.hzplan.area .hzmk.r-fine::before{opacity:.35}
+@media (max-width:600px){.hzplan.area:not(.zoom) .hzmk::before{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:14px;border-width:1.5px}}
 /* earned badges beside the progress bar */
 .tbdg{display:inline-flex;align-items:center;flex:none}
 .tbdg:empty{display:none}
@@ -1610,17 +1624,17 @@ const LEARN={
 };
 const HZIMG='img/478125b615.webp';
 const HZ=[
- {id:'shelf',n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler head or pipe.",px:12.6,py:17.5,rx:5,ry:10},
- {id:'banner',n:'Welcome banner',d:"Tied to the sprinkler heads.",haz:1,why:"Nothing hangs from sprinklers or pipes. It can stop them spraying in a fire.",px:47.8,py:18,rx:14,ry:6},
- {id:'tv',n:'Screen on the wall',d:"Mounted on the wall.",haz:0,why:"Fine. It isn't blocking an exit or any safety equipment.",px:6.7,py:45,rx:2.4,ry:15},
- {id:'rug',n:'Projector on the rug',d:"Its cord is stretched across the rug to the wall outlet.",haz:1,why:"Cords must be protected from damage and never stretched across the floor where people walk. Route it along the wall.",px:16.5,py:51,rx:7.5,ry:14},
- {id:'table',n:'Meeting table and chairs',d:"Set up in the middle of the room.",haz:0,why:"Fine. The table and chairs leave the door and walkways clear.",px:47.8,py:43.5,rx:16,ry:18},
- {id:'heater',n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"ESQ's guidance is to avoid space heaters. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
- {id:'chair',n:'Spare chair',d:"Set against the wall.",haz:0,why:"Fine. It isn't blocking an exit, a corridor or safety equipment.",px:78,py:44.5,rx:3.5,ry:7},
- {id:'cart',n:'Catering cart',d:"Parked right beside the exit door.",haz:1,why:"Exits and the routes to them must stay clear.",px:66,py:70,rx:4.5,ry:9},
- {id:'door',n:'Exit door',d:"Propped open with a doorstop.",haz:1,why:"Don't prop doors on exit routes open. Closed doors hold back fire and smoke.",px:76.5,py:82,rx:3.5,ry:10},
- {id:'stairdoor',n:'Stairwell door',d:"Closed.",haz:0,why:"Fine. Stairwell doors should stay closed.",px:88,py:58.5,rx:3.5,ry:7},
- {id:'hall',n:'Corridor door',d:"Closed.",haz:0,why:"Fine. A closed door along the corridor holds back smoke.",px:27,py:82,rx:4,ry:5}
+ {id:'shelf',bx:[7.86,10.91,7.43,19.54,146.2,41.6],n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler head or pipe.",px:12.6,py:17.5,rx:5,ry:10},
+ {id:'banner',bx:[34.5,10.91,27.21,13.2,109.4,42.3],n:'Welcome banner',d:"Tied to the sprinkler heads.",haz:1,why:"Nothing hangs from sprinklers or pipes. It can stop them spraying in a fire.",px:47.8,py:18,rx:14,ry:6},
+ {id:'tv',bx:[5.0,28.17,3.57,34.52,-44.0,50.0],n:'Screen on the wall',d:"Mounted on the wall.",haz:0,why:"Fine. It isn't blocking an exit or any safety equipment.",px:6.7,py:45,rx:2.4,ry:15},
+ {id:'rug',bx:[8.57,32.99,17.14,31.98,116.7,83.3],n:'Projector on the rug',d:"Its cord is stretched across the rug to the wall outlet.",haz:1,why:"Cords must be protected from damage and never stretched across the floor where people walk. Route it along the wall.",px:16.5,py:51,rx:7.5,ry:14},
+ {id:'table',bx:[30.0,28.17,36.0,31.22,29.8,32.9],n:'Meeting table and chairs',d:"Set up in the middle of the room.",haz:0,why:"Fine. The table and chairs leave the door and walkways clear.",px:47.8,py:43.5,rx:16,ry:18},
+ {id:'heater',bx:[40.57,61.42,13.86,15.48,-20.6,50.0],n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"ESQ's guidance is to avoid space heaters. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
+ {id:'chair',bx:[75.86,39.34,4.57,11.42,-62.5,50.0],n:'Spare chair',d:"Set against the wall.",haz:0,why:"Fine. It isn't blocking an exit, a corridor or safety equipment.",px:78,py:44.5,rx:3.5,ry:7},
+ {id:'cart',bx:[61.71,63.2,8.57,14.47,-31.7,50.0],n:'Catering cart',d:"Parked right beside the exit door.",haz:1,why:"Exits and the routes to them must stay clear.",px:66,py:70,rx:4.5,ry:9},
+ {id:'door',bx:[73.57,71.57,5.86,19.54,148.8,88.3],n:'Exit door',d:"Propped open with a doorstop.",haz:1,why:"Don't prop doors on exit routes open. Closed doors hold back fire and smoke.",px:76.5,py:82,rx:3.5,ry:10},
+ {id:'stairdoor',bx:[85.29,51.78,5.71,13.2,50.0,142.3],n:'Stairwell door',d:"Closed.",haz:0,why:"Fine. Stairwell doors should stay closed.",px:88,py:58.5,rx:3.5,ry:7},
+ {id:'hall',bx:[23.29,78.17,8.29,7.61,134.5,53.3],n:'Corridor door',d:"Closed.",haz:0,why:"Fine. A closed door along the corridor holds back smoke.",px:27,py:82,rx:4,ry:5}
 ];
 const NUMS=[["Emergency: police, fire, ambulance","911",1],["ESQ Security, 24/7","780-428-1541",1],["ClikFix: urgent repairs, floods, unsafe conditions","1-866-254-5349"],["ClikFix: general maintenance","ClikFix.com"],["ETS Transit Watch, call or text","780-442-4900"],["Edmonton Police, non-emergency (#377 from a cell)","780-423-4567"],["Crime Stoppers","1-800-222-8477"],["Crisis Diversion, 24/7","211, press 3"],["211 resources: call, or text INFO to","211"],["U of A Protective Services","780-492-5050"],["Health Link","811"],["Poison Control","1-800-332-1414"],["Edmonton Fire, non-emergency","780-469-3800"],["Ambulance (EMS), non-emergency","780-442-0976"],["City of Edmonton","311"],["ESQ Security Manager, 24/7","587-984-4385"],["Building management (BentallGreenOak)","780-990-7000"]];
 const FACTS=()=>[["pin","Address to give 911","10230 Jasper Avenue, between 102 and 103 Streets"],["stairs","Muster point","Upper platform of the Bay/Enterprise Square LRT station (103 Street entrance)"],["heart",`Your nearest AED (${F().name})`,F().aed],["cross","First aid kits near you",F().aid],["phone","Your nearest help station",F().help],["cross","Naloxone kits","ESQ Security desk, main floor, by the elevators"],["user","Who's in charge in an alarm","Your Floor Warden (red cap and vest). After hours: Security."],["shield","When procedures don't cover it","Use common sense and sound judgement. Your personal safety always comes first."]];
@@ -2318,10 +2332,10 @@ R.pairs=(it,el)=>{head(it,el); it.auto=1; el.insertAdjacentHTML('beforeend',`<p 
     if(A.obj.k===B.obj.k){[A.btn,B.btn].forEach(x=>{x.classList.add('matched'); x.disabled=true; x.setAttribute('aria-pressed','false');}); left--; live('Matched'); if(!left) setTimeout(()=>resolve({ok:true,right:it.pairs.length-missed.size,of:it.pairs.length,title:mist?'All matched':'All matched on the first try',body:`<p>${mist?`${mist} mismatch${mist>1?'es':''} along the way.`:''} Every number is on your Safety Card.</p>`}),200);}
     else {mist++; missed.add(A.obj.k); [A.btn,B.btn].forEach(x=>{x.classList.add('bad'); x.setAttribute('aria-pressed','false'); setTimeout(()=>x.classList.remove('bad'),500);}); live('Not a match. Try again.');}}};
 R.hazards=(it,el)=>{const NH=HZ.filter(h=>h.haz).length; it.btn='Check my answers';
-  el.insertAdjacentHTML('beforeend',`<h2 class="qh">Spot the hazards</h2><p class="txt" style="font-size:17px">Tap the hazards you see in this meeting room. Some things are fine.</p>`);
+  el.insertAdjacentHTML('beforeend',`<h2 class="qh">Spot the hazards</h2><p class="txt" style="font-size:17px">Tap the hazards you see in this meeting room, or the + beside them. Some things are fine.</p>`);
   const flagged=new Set(); const tools=document.createElement('div'); tools.className='hztools'; tools.innerHTML=`<button type="button" class="link hzzoom" aria-pressed="false">Zoom in</button><span class="hzcount" aria-live="polite">0 flagged</span>`;
-  const scroll=document.createElement('div'); scroll.className='hzscroll'; const plan=document.createElement('div'); plan.className='planimg hzplan plus';
-  plan.innerHTML=`<img decoding="async" src="${HZIMG}" alt="Top-down drawing of a meeting room set up for a workshop.">`+HZ.map(h=>`<button type="button" class="hzmk" data-id="${h.id}" style="left:${h.px}%;top:${h.py}%" aria-pressed="false" aria-label="${h.n}: ${h.d}"></button>`).join('');
+  const scroll=document.createElement('div'); scroll.className='hzscroll'; const plan=document.createElement('div'); plan.className='planimg hzplan area';
+  plan.innerHTML=`<img decoding="async" src="${HZIMG}" alt="Top-down drawing of a meeting room set up for a workshop.">`+HZ.map(h=>`<button type="button" class="hzmk" data-id="${h.id}" style="left:${h.bx[0]}%;top:${h.bx[1]}%;width:${h.bx[2]}%;height:${h.bx[3]}%;--qx:${h.bx[4]}%;--qy:${h.bx[5]}%" aria-pressed="false" aria-label="${h.n}: ${h.d}"></button>`).join('');
   scroll.appendChild(plan); el.append(tools,scroll);
   el.insertAdjacentHTML('beforeend',`<div class="hint2"><img src="img/guide2.webp" alt=""><p><b>Look around carefully.</b> Some hazards are easy to miss. There are ${NH} to find.</p></div>`);
   const det=document.createElement('details'); det.className='hzlist'; det.innerHTML='<summary>Prefer a list? Flag items by name</summary>'; const list=document.createElement('div'); list.className='hz'; det.appendChild(list); el.appendChild(det);

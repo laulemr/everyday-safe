@@ -1190,17 +1190,17 @@ const LEARN={
 const unitOf=i=>UNITS.find(u=>u.ls.includes(i))||{n:'',title:'',goal:'',c:'brand',ls:[i],hidden:1};
 const HZIMG='img/478125b615.webp';
 const HZ=[
- {id:'shelf',n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler head or pipe.",px:12.6,py:17.5,rx:5,ry:10},
- {id:'banner',n:'Welcome banner',d:"Tied to the sprinkler heads.",haz:1,why:"Nothing hangs from sprinklers or pipes. It can stop them spraying in a fire.",px:47.8,py:18,rx:14,ry:6},
- {id:'tv',n:'Screen on the wall',d:"Mounted on the wall.",haz:0,why:"Fine. It isn't blocking an exit or any safety equipment.",px:6.7,py:45,rx:2.4,ry:15},
- {id:'rug',n:'Projector on the rug',d:"Its cord is stretched across the rug to the wall outlet.",haz:1,why:"Cords must be protected from damage and never stretched across the floor where people walk. Route it along the wall.",px:16.5,py:51,rx:7.5,ry:14},
- {id:'table',n:'Meeting table and chairs',d:"Set up in the middle of the room.",haz:0,why:"Fine. The table and chairs leave the door and walkways clear.",px:47.8,py:43.5,rx:16,ry:18},
- {id:'heater',n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"ESQ's guidance is to avoid space heaters. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
- {id:'chair',n:'Spare chair',d:"Set against the wall.",haz:0,why:"Fine. It isn't blocking an exit, a corridor or safety equipment.",px:78,py:44.5,rx:3.5,ry:7},
- {id:'cart',n:'Catering cart',d:"Parked right beside the exit door.",haz:1,why:"Exits and the routes to them must stay clear.",px:66,py:70,rx:4.5,ry:9},
- {id:'door',n:'Exit door',d:"Propped open with a doorstop.",haz:1,why:"Don't prop doors on exit routes open. Closed doors hold back fire and smoke.",px:76.5,py:82,rx:3.5,ry:10},
- {id:'stairdoor',n:'Stairwell door',d:"Closed.",haz:0,why:"Fine. Stairwell doors should stay closed.",px:88,py:58.5,rx:3.5,ry:7},
- {id:'hall',n:'Corridor door',d:"Closed.",haz:0,why:"Fine. A closed door along the corridor holds back smoke.",px:27,py:82,rx:4,ry:5}
+ {id:'shelf',bx:[7.86,10.91,7.43,19.54,146.2,41.6],n:'Shelf in the corner',d:"A cord is tied from the sprinkler head down to the shelf.",haz:1,why:"Never tie or hang anything from a sprinkler head or pipe.",px:12.6,py:17.5,rx:5,ry:10},
+ {id:'banner',bx:[34.5,10.91,27.21,13.2,109.4,42.3],n:'Welcome banner',d:"Tied to the sprinkler heads.",haz:1,why:"Nothing hangs from sprinklers or pipes. It can stop them spraying in a fire.",px:47.8,py:18,rx:14,ry:6},
+ {id:'tv',bx:[5.0,28.17,3.57,34.52,-44.0,50.0],n:'Screen on the wall',d:"Mounted on the wall.",haz:0,why:"Fine. It isn't blocking an exit or any safety equipment.",px:6.7,py:45,rx:2.4,ry:15},
+ {id:'rug',bx:[8.57,32.99,17.14,31.98,116.7,83.3],n:'Projector on the rug',d:"Its cord is stretched across the rug to the wall outlet.",haz:1,why:"Cords must be protected from damage and never stretched across the floor where people walk. Route it along the wall.",px:16.5,py:51,rx:7.5,ry:14},
+ {id:'table',bx:[30.0,28.17,36.0,31.22,29.8,32.9],n:'Meeting table and chairs',d:"Set up in the middle of the room.",haz:0,why:"Fine. The table and chairs leave the door and walkways clear.",px:47.8,py:43.5,rx:16,ry:18},
+ {id:'heater',bx:[40.57,61.42,13.86,15.48,-20.6,50.0],n:"Presenter's desk",d:"A space heater is running under it.",haz:1,why:"ESQ's guidance is to avoid space heaters. They can ignite things nearby.",px:47,py:72,rx:7.5,ry:7},
+ {id:'chair',bx:[75.86,39.34,4.57,11.42,-62.5,50.0],n:'Spare chair',d:"Set against the wall.",haz:0,why:"Fine. It isn't blocking an exit, a corridor or safety equipment.",px:78,py:44.5,rx:3.5,ry:7},
+ {id:'cart',bx:[61.71,63.2,8.57,14.47,-31.7,50.0],n:'Catering cart',d:"Parked right beside the exit door.",haz:1,why:"Exits and the routes to them must stay clear.",px:66,py:70,rx:4.5,ry:9},
+ {id:'door',bx:[73.57,71.57,5.86,19.54,148.8,88.3],n:'Exit door',d:"Propped open with a doorstop.",haz:1,why:"Don't prop doors on exit routes open. Closed doors hold back fire and smoke.",px:76.5,py:82,rx:3.5,ry:10},
+ {id:'stairdoor',bx:[85.29,51.78,5.71,13.2,50.0,142.3],n:'Stairwell door',d:"Closed.",haz:0,why:"Fine. Stairwell doors should stay closed.",px:88,py:58.5,rx:3.5,ry:7},
+ {id:'hall',bx:[23.29,78.17,8.29,7.61,134.5,53.3],n:'Corridor door',d:"Closed.",haz:0,why:"Fine. A closed door along the corridor holds back smoke.",px:27,py:82,rx:4,ry:5}
 ];
 const BADGES=[
  {id:'case',n:'Case cracker',d:'Solve a challenge case with every step right the first time',i:'target',c:'purple'},

@@ -1019,6 +1019,20 @@ figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;m
 .bpic path{animation:lton .35s ease-out both;animation-delay:calc(var(--k)*55ms + .25s)}
 @keyframes lton{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.bpic path{animation:none}}
+/* spot the hazards: the object itself is the button, and its small + marker sits in the empty space beside it, so nothing is covered (Laura, 2026-12-23) */
+.hzplan.area .hzmk{transform:none;min-width:0;border:0;border-radius:8px;background:transparent}
+.hzplan.area .hzmk::before{content:"+";position:absolute;left:var(--qx);top:var(--qy);width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #275D38;color:#275D38;font:700 17px/1 var(--f)}
+.hzplan.area .hzmk::after{content:none!important}
+@media (hover:hover){.hzplan.area .hzmk:not(:disabled):hover{box-shadow:0 0 0 2px rgba(39,93,56,.55)}}
+.hzplan.area .hzmk.on{box-shadow:0 0 0 3px #275D38,0 0 0 5px #F2CD00}
+.hzplan.area .hzmk.on::before,.hzplan.area .hzmk.r-ok::before{content:"✓";background:#275D38;color:#fff;font-size:15px}
+.hzplan.area .hzmk.r-ok{box-shadow:0 0 0 3px #275D38}
+.hzplan.area .hzmk.r-miss{box-shadow:0 0 0 3px #F2CD00}
+.hzplan.area .hzmk.r-miss::before{content:"!";background:#F2CD00;color:#2B292A}
+.hzplan.area .hzmk.r-wrong{box-shadow:0 0 0 2px #7A857F}
+.hzplan.area .hzmk.r-wrong::before{content:"✕";border-color:#7A857F;color:#595959;font-size:14px}
+.hzplan.area .hzmk.r-fine::before{opacity:.35}
+@media (max-width:600px){.hzplan.area:not(.zoom) .hzmk::before{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:14px;border-width:1.5px}}
 /* earned badges beside the progress bar */
 .tbdg{display:inline-flex;align-items:center;flex:none}
 .tbdg:empty{display:none}
