@@ -2062,7 +2062,7 @@ const BADGES=[
  {id:'ret25',img:'img/badge-ret25.webp',n:'Retained 25',d:'Retain 25 questions: right on two separate days',i:'check'},
  {id:'field',img:'img/badge-field.webp',n:'Out in the building',d:'Complete a field mission',i:'pin'},
  {id:'field5',img:'img/badge-field5.webp',n:'Building-ready',d:'Complete five field missions',i:'pin'}];
-const LEVELS=[['Beginner','Just getting started'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
+const LEVELS=[['Getting started','Your first lessons'],['Floor-ready','First-week essentials done'],['Building-ready','All five units done'],['Safety Champion','Final challenge passed and 25 questions retained']];
 function level(){const r=retainedN(); if(S.done.final&&r>=25) return 3; if(LESSONS.every(l=>S.done[l.id])) return 2; if(ESSENTIALS.every(id=>S.done[id])) return 1; return 0;}
 const bimg=(b,cls)=>b.img?`<img class="${cls}" src="${b.img}" alt="" width="72" height="72" decoding="async">`:'';
 /* earned badges, newest first, for the lesson header and the home card */
@@ -3463,7 +3463,7 @@ function onboard(k){ob=k; const o=$('#onb'); o.hidden=false; setInert(true); doc
     Fo.innerHTML=`<button type="button" class="btn sec" id="obSkip">Skip</button><button type="button" class="btn" id="obNext" ${S.floor?'':'disabled'}>Continue</button>`;
     $$('[data-of]',B).forEach(b=>b.onclick=()=>{S.floor=b.dataset.of; save(); $$('[data-of]',B).forEach(x=>x.setAttribute('aria-pressed',x===b)); $('#obNext').disabled=false;});
     $('#obSkip').onclick=()=>onboard(2); $('#obNext').onclick=()=>onboard(2);}
-  if(k===2){B.innerHTML=`<h1 id="onbH" tabindex="-1">How ready do you feel for an emergency at ESQ right now?</h1><p class="lead">Optional. There's no wrong answer, and we'll ask again after the final challenge.</p><div class="scale" id="c0">${[1,2,3,4,5].map(v=>`<button type="button" aria-pressed="${S.conf0===v}" data-v="${v}" aria-label="${v} of 5">${v}</button>`).join('')}</div><div class="scale-ends"><span>Not at all</span><span>Completely</span></div>`;
+  if(k===2){B.innerHTML=`<h1 id="onbH" tabindex="-1">How ready do you feel for an emergency at ESQ right now?</h1><p class="lead">Optional. There's no wrong answer. We'll ask again after the final challenge, so you can compare. Your level comes from the lessons you finish, not from this answer.</p><div class="scale" id="c0">${[1,2,3,4,5].map(v=>`<button type="button" aria-pressed="${S.conf0===v}" data-v="${v}" aria-label="${v} of 5">${v}</button>`).join('')}</div><div class="scale-ends"><span>Not at all</span><span>Completely</span></div>`;
     Fo.innerHTML=`<button type="button" class="btn" id="obNext">Start the first lesson</button>`;
     $$('#c0 button',B).forEach(b=>b.onclick=()=>{S.conf0=+b.dataset.v; save(); $$('#c0 button',B).forEach(x=>x.setAttribute('aria-pressed',x===b));});
     $('#obNext').onclick=()=>{S.onboarded=true; save(); closeOnb(); startLesson('1-1');};}
