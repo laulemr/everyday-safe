@@ -935,10 +935,10 @@ const M=[
   {t:"At the elevator lobby, near the centre of the floor",ok:1,fb:"It's marked with the blue wheelchair symbol on every plan."},
   {t:"Inside the nearest stairwell",fb:"Stairwells are for evacuation. The rescue location is the elevator lobby."},
   {t:"On the main floor only",fb:"Every floor has one, at the elevator lobby."}]},
- {type:'choice',img:'deskrow',q:"Your cubicle is in the middle of the office. How many escape routes should you know?",opts:[
-  {t:"At least two stairwells, in case one is blocked",ok:1,fb:"A stairwell can be blocked by smoke or debris."},
+ {type:'choice',img:'deskrow',q:"Your cubicle is in the middle of the office. Which exits should you know?",opts:[
+  {t:"Your nearest emergency exits, in case one is blocked",ok:1,fb:"A stairwell can be blocked by smoke or debris."},
   {t:"Just the closest one",fb:"A stairwell can be blocked by smoke or debris."}, {t:"None yet. The exit signs will show the way when it's needed",fb:"Know where your nearest exits are before an emergency."}]}
- ],recap:()=>["Red EXIT arrow: stairwell. Orange bars: exit doors. NO EXIT: closed shutter.","Blue wheelchair: rescue location at the elevator lobby. Red heart: AED.",`Know two stairwells from your desk on the ${F().name}.`]},
+ ],recap:()=>["Red EXIT arrow: stairwell. Orange bars: exit doors. NO EXIT: closed shutter.","Blue wheelchair: rescue location at the elevator lobby. Red heart: AED.",`Know your nearest emergency exits on the ${F().name}.`]},
 {id:'mobility',icon:'help',title:'Help a teammate out',blurb:"What happens when someone can't use the stairs.",steps:[
  {type:'story',time:'Wednesday · 10:05 AM',title:'Priya is on crutches',text:"Your teammate sprained an ankle and will be on crutches for six weeks. Her desk is on your floor."},
  {type:'choice',img:'crutches',q:"Priya says, “It's only for six weeks, so the plan for people who need help on stairs doesn't apply to me.” Is she right?",opts:[

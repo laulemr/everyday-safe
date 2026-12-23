@@ -352,7 +352,7 @@ const L46=()=>[ // compare vague vs specific, then revise
   opts:[{t:'"I have three deadlines this week and time for two. Could the usage report move to next week?"',ok:1,fb:'Agree on priorities, and check that the tasks fit the time available.'},
    {t:'"I\'m really overwhelmed lately."',ok:0,fb:'Agree on priorities with your lead.'},
    {t:'Send nothing, and work evenings until it\'s done.',ok:0,fb:'Fatigue is a hazard too. Agree on priorities with your lead.'}]}),
- BQ('psych-14'),BQ('psych-27'),BQ('psych-39')];
+ BQ('psych-14'),BQ('psych-27')];
 
 const L47=()=>[ // contrasting interpersonal cases
  teachS('u-psych',3,1,2),teachS('u-psych',1,2,2),

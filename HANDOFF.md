@@ -815,3 +815,9 @@ She is going through the rows that are partly stated, apply a general rule, disa
 ## Dec 23, 2026: "New situation" cards
 - Story screens whose `time` starts with "New situation" are drawn as a gold card (`R.story` in `src/app3.js`, `.scene2.newsit` in `src/head.html`). Ten were added in 2.2, 2.4, 3.1, 3.2, 3.3, 3.5, 4.1, 4.3, 4.5 and 5.1. Several say how many questions follow ("The next 5 questions..."): update the number if a question is added to or removed from that part of the flow.
 - `src/content-base.html` is cut up by line number in `build.py`: never add or remove lines in it without updating the ranges.
+
+## Documents-only pass (December 23, 2026)
+- Feedback says only what the source documents say. No 'What happens' lines on questions; the label is 'What the guidance says'. Do not add reasons or likely results that are not in the documents.
+- Removed: the 20-second safety habit question (2.1), `psych-39` (late message) and `psych-34` (survey). Their pictures stay in `img/` but are not used.
+- Reworded: 1.2 'Which exits should you know?' and `security-01` ('Which number reaches ESQ Security, day or night?').
+- Kept by Laura's decision though outside the documents: CPR/speaker, faint guidance, 9-8-8, noting dates (CCOHS), 'Go by what someone does, not how they look', 'tell others to come with you as you go'.
