@@ -1312,23 +1312,23 @@ const M=[
  {type:'hazards'},
  {type:'choice',q:"You can't untie the banner from the sprinklers safely, and the space heater isn't yours to remove. Before you go home, what do you do?",opts:[
   {t:"Report both to ClikFix (1-866-254-5349) with the room number",ok:1,fb:"Anything unsafe you can't fix yourself goes to ClikFix. Fix what you can, like moving the cart and closing the door."},
-  {t:"Leave a note on the door for whoever booked the room tomorrow",fb:"A note may not be read in time, and it doesn't get the hazard fixed. Report it to ClikFix."},
-  {t:"Tell the ESQ Security desk on your way out",fb:"Security handles threats, medical calls and check-ins. Building hazards and repairs go to ClikFix."}]},
+  {t:"Leave a note on the door for whoever booked the room tomorrow",fb:""},
+  {t:"Tell the ESQ Security desk on your way out",fb:""}]},
  {type:'choice',img:'cart',q:"Catering arrives early tomorrow. Where should the cart go?",opts:[
-  {t:"In the corridor beside the exit, out of everyone's way",fb:"That's exactly where it would block people during an evacuation."},
+  {t:"In the corridor beside the exit, out of everyone's way",fb:""},
   {t:"Inside the room, along a wall away from the door",ok:1,fb:"Exits, hallways and corridors need to stay clear at all times."},
-  {t:"On the stairwell landing",fb:"Stairwells are evacuation routes. Keep them clear, with the doors closed."}]},
+  {t:"On the stairwell landing",fb:""}]},
  {type:'choice',img:'breaker',q:"The breaker trips whenever the coffee urn and the projector run together. What do you do?",opts:[
-  {t:"Reset it and stagger the two",fb:"Resetting leaves the fault in place. Stop using the device that tripped it."},
+  {t:"Reset it and stagger the two",fb:""},
   {t:"Stop using the device that tripped it and call ClikFix",ok:1,fb:"ClikFix (1-866-254-5349) handles breaker failures and other repairs."},
-  {t:"Call Security",fb:"Security handles threats, medical calls and check-ins. Repairs go to ClikFix."}]},
+  {t:"Call Security",fb:""}]},
  {type:'choice',img:'facilitate',q:"Some people at the meeting don't know the building. What's a good 20-second safety habit before it starts?",opts:[
   {t:"Point out the nearest emergency stairwells",ok:1,fb:"Visitors may not know ESQ. A quick pointer helps if the alarm sounds. (Good practice rather than a written ESQ rule.)"},
   {t:"Leave it to the Floor Warden",mid:1,fb:"Floor Wardens do lead during an alarm. People who already know where the stairs are will get out sooner."},
-  {t:"Tell people to follow you if the alarm sounds",fb:"You might not be in the room when it sounds. Pointing out the nearest stairwells lets everyone get out on their own."}]},
+  {t:"Tell people to follow you if the alarm sounds",fb:""}]},
  {type:'choice',img:'smoking',q:"During your break, you notice someone smoking in a hallway inside ESQ.",opts:[
-  {t:"Report it to Security",ok:1,fb:"ESQ is a non-smoking building, and careless smoking is a major cause of fires."},
-  {t:"Ask them to finish it outside, and leave it at that",fb:"Asking may not stop it, and it can happen again. Smoking inside is a fire risk for everyone, so report it to Security."}, {t:"Report it to ClikFix with the location",fb:"ClikFix handles building repairs. Smoking inside goes to Security, who can respond right away.",c:"The request waits with building repairs, and nobody speaks to the person smoking."}]}
+  {t:"Report it to Security",ok:1,fb:""},
+  {t:"Ask them to finish it outside, and leave it at that",fb:""}, {t:"Report it to ClikFix with the location",fb:"",c:"The request waits with building repairs, and nobody speaks to the person smoking. Smoking inside goes to Security."}]}
  ],recap:["Stairwell doors stay closed. Exits and corridors stay clear.","Nothing hangs from sprinklers. Keep stored items 18 inches clear of them.","No cords under rugs. Avoid space heaters. Report what you can't fix to ClikFix."]},
 {id:'fire',icon:'flame',title:'Spot a fire',blurb:"What to do if you discover a fire, and the safety gear around you.",steps:[
  {type:'story',time:'Monday · 3:05 PM',title:'Smoke from the copy room',text:"Walking past the copy room, you see smoke and a small flame coming from a recycling bin."},
@@ -1429,9 +1429,9 @@ const M=[
   {t:"Message your team chat for help",fb:"That adds delay. Call Security directly."}]},
  {type:'order',img:'buildcall',q:"Build your call to Security. Two tiles don't belong.",items:["“Can you bring me a coffee?”","“I'm in 2-334…”","“…by the printers at the back.”"],extra:["“There's a threatening person here.”","“Hi, it's me from OD!”"],fb:"Phrase first, then your suite, then details only if you can give them safely."},
  {type:'choice',img:'sechears',q:"What does Security do when they hear the phrase?",opts:[
-  {t:"Call you back to confirm",fb:"A callback could tip off the person. Security acts on the phrase as said."},
+  {t:"Call you back to confirm",fb:""},
   {t:"Send an officer right away and put other staff on standby",ok:1,fb:"The phrase means you need help now. Your suite number tells them where to go."},
-  {t:"Transfer your call to 911",fb:"Security responds themselves, right away. The phrase is a code for an immediate response, so you don't have to explain."}]},
+  {t:"Transfer your call to 911",fb:""}]},
  {type:'choice',img:'shout',q:"The visitor starts shouting and moves toward you.",opts:[
   {t:"Stand your ground and reason with them",fb:"Talking someone down is a real skill, but once they move toward you, distance matters more."}, {t:"Stay at your desk and phone Security from there",fb:"Calling is right. Do it once you're out of reach, with a door between you.",c:"You're on the phone, but still within reach of someone who is moving toward you."},
   {t:"Get to a safe place, warn others, lock the door behind you, then call 911 and Security",ok:1,fb:"Put distance and barriers between you. Block the door with furniture if needed."}]},
@@ -1441,13 +1441,13 @@ const M=[
  {type:'story',time:'Friday · 11:20 AM',title:'In the kitchenette',text:"A colleague grabs the counter, collapses, and isn't responding. You're the first one there."},
  {type:'order',img:'collapse',q:"Put your actions in order.",items:["Call 911 for an ambulance","Give the address: 10230 Jasper Avenue","Stay on the line until the dispatcher hangs up","Call ESQ Security: 780-428-1541"],fb:"911 gets the ambulance moving. Security gets help to your door."},
  {type:'choice',img:'ambulance',q:"Why call Security if an ambulance is already coming?",opts:[
-  {t:"In case the ambulance can't find the building",fb:"The address you gave 911 gets them to ESQ. Security's part is getting them from the door to your floor, and bringing an AED sooner."},
+  {t:"In case the ambulance can't find the building",fb:""},
   {t:"They bring first aid and an AED, hold an elevator, and guide paramedics to you",ok:1,fb:"All ESQ Security and Operations staff are trained in first aid, CPR and AED use."},
-  {t:"So the incident gets logged",fb:"Reporting comes later. This call is about speed."}]},
+  {t:"So the incident gets logged",fb:""}]},
  {build:'aed'},
  {type:'choice',img:'spill',q:"A cleaning chemical spills and people nearby feel dizzy.",opts:[
   {t:"Call 911, keep people away, then call Security",ok:1,fb:"Fumes can make people sick quickly. Call 911 first for any hazardous or unknown spill, even if nobody feels ill yet."},
-  {t:"Open the windows and mop it up",fb:"Fresh air sounds helpful, but cleaning it up keeps you in the fumes. Keep people at a distance and call 911."}, {t:"Report the spill to ClikFix and put up a wet floor sign",fb:"That fits a water spill. A hazardous chemical is an emergency, so call 911 first.",c:"The people who feel dizzy wait for help while the request goes to building repairs."}]}
+  {t:"Open the windows and mop it up",fb:""}, {t:"Report the spill to ClikFix and put up a wet floor sign",fb:"That fits a water spill. A hazardous chemical is an emergency, so call 911 first.",c:"The people who feel dizzy wait for help while the request goes to building repairs."}]}
  ],recap:()=>["911 first, and stay on the line.","Then call ESQ Security: 780-428-1541.",`Your nearest AED: ${F().aed}.`]},
 {id:'late',icon:'moon',title:'Working late',blurb:"Check in, get out, get home safely.",steps:[
  {type:'story',time:'Thursday · 5:40 PM',title:'Deadline tomorrow',text:"Your report is due in the morning. You'll be at your desk until about 9 PM."},
@@ -1455,44 +1455,44 @@ const M=[
   {t:"Sign the After-Hours Logbook at the Security desk",ok:1,fb:"Easy if you pass the desk on your way up."},{t:"Call the Security desk: 780-428-1541",ok:1,fb:"Works from your own desk."},{t:"Email ESQ Security",ok:1,fb:"Include where you are and when you'll leave."},{t:"Tell a coworker who's staying late",fb:"Good to do as well, but it doesn't tell Security you're there."}],
   fb:"Any of the three official ways works. Working alone? Tell your supervisor too."},
  {type:'choice',img:'checkin',q:"What do you tell Security?",opts:[
-  {t:"Just your name",fb:"A good start. They also need to know where to find you and how to reach you."}, {t:"Your name and the floor you're on",fb:"Closer. A suite number, a phone number and an end time let Security find you, call you, and know when to check.",c:"Security knows the floor, but would have to search it, and can't call you."},
-  {t:"Your name, exact location, phone number and when you'll leave",ok:1,fb:"Security needs to know where to find you, how to reach you and when to expect you out. Call again if your plans change."}]},
+  {t:"Just your name",fb:""}, {t:"Your name and the floor you're on",fb:"",c:"Security knows the floor, but would have to search it, and can't call you. Add your suite, phone number and end time."},
+  {t:"Your name, exact location, phone number and when you'll leave",ok:1,fb:""}]},
  {type:'choice',img:'nightalarm',q:"You checked in with Security earlier. At 8:30 PM, the alarm sounds and you get out. Now what?",opts:[
-  {t:"Head home",fb:"If you checked in but don't report out, responders will assume you're still inside and search for you."},
-  {t:"Go to the muster point and tell Security you're out",ok:1,fb:"That stops responders from searching for you."}, {t:"Go to the muster point and wait there",fb:"Right place to go. After hours, tell Security too, since you're on their list as inside.",c:"You're safe, but Security still has you down as inside and may send someone to look."}]},
+  {t:"Head home",fb:""},
+  {t:"Go to the muster point and tell Security you're out",ok:1,fb:""}, {t:"Go to the muster point and wait there",fb:"",c:"You're safe, but Security still has you down as inside and may send someone to look. After hours, tell Security you're out."}]},
  {type:'choice',img:'car',q:"9:05 PM. It's dark and your car is a block away.",opts:[
   {t:"Ask Security for a Safe Walk",ok:1,fb:"It's safer than walking alone in the dark. Call 780-428-1541 or visit the desk, ideally an hour ahead."},
-  {t:"Stay on the phone with a friend while you walk",mid:1,fb:"It helps that someone knows where you are. With Safe Walk, someone is there with you."}, {t:"Wait inside until more people are leaving",fb:"After 9 PM that could be a long wait. A Safe Walk gets you there now.",c:"The building is quiet at this hour, so you wait a while and may still walk alone."}]},
+  {t:"Stay on the phone with a friend while you walk",mid:1,fb:""}, {t:"Wait inside until more people are leaving",fb:"",c:"The building is quiet at this hour, so you wait a while and may still walk alone. A Safe Walk gets you there now."}]},
  {type:'choice',img:'doors',q:"7:30 PM. Someone you don't recognize is trying office doors down the hall.",opts:[
-  {t:"Ask them what they're looking for",fb:"A friendly question is fine when someone just looks lost. Trying several doors is a warning sign, so keep your distance and let Security ask."}, {t:"Lock your own door and keep working",fb:"Locking your door is a good step. Call Security too, so someone checks the rest of the floor.",c:"You're behind a locked door, but no one is checking on the others who are working late."},
+  {t:"Ask them what they're looking for",fb:"A friendly question is fine when someone just looks lost. Trying several doors is a warning sign, so keep your distance and let Security ask."}, {t:"Lock your own door and keep working",fb:"",c:"You're behind a locked door, but no one is checking on the others who are working late. Call Security too."},
   {t:"Stay at a distance and call Security at 780-428-1541",ok:1,fb:"Trying several doors is a classic warning sign. Go by what someone does, not how they look. Security can check safely."}]},
  {type:'choice',img:'stranger',q:"A stranger walks into your suite, won't say why they're there, and won't leave.",opts:[
   {t:"Call Security, tell them they need to leave because they're trespassing, then call 911 and stay on the line",ok:1,fb:"They've refused to leave, so you need help on the way. Keep your distance."},
-  {t:"Physically guide them out",fb:"Even a light touch can turn a standoff into a fight. Keep your distance and call."}, {t:"Give them a few minutes and see if they leave",fb:"They've already refused to leave. Calling now means help is on its way if things change.",c:"The minutes pass, they're still there, and nobody knows you need help."}]},
+  {t:"Physically guide them out",fb:""}, {t:"Give them a few minutes and see if they leave",fb:"",c:"The minutes pass, they're still there, and nobody knows you need help. They've already refused to leave, so call now."}]},
  {type:'choice',img:'deskcall',q:"Your desk phone rings. The caller is harassing and threatening you.",opts:[
-  {t:"Hang up and block the number",fb:"Blocking doesn't stop the threat. Tell Security right away so they can act."},
-  {t:"Tell Security right away",ok:1,fb:"Security can only act on a threat they know about. Call 780-428-1541."}, {t:"Write down what was said and tell your manager tomorrow",fb:"Notes are useful, and your manager should know. Security needs to hear about a threat today.",c:"You have a good record, but nobody can act on the threat until tomorrow."}]}
+  {t:"Hang up and block the number",fb:""},
+  {t:"Tell Security right away",ok:1,fb:""}, {t:"Write down what was said and tell your manager tomorrow",fb:"",c:"You have a good record, but nobody can act on the threat until tomorrow. Security needs to hear about it today."}]}
  ],recap:["Check in: logbook, call 780-428-1541, or email Security.","After an alarm, report to Security once you're out.","Safe Walk: a free escort within two blocks."]},
 {id:'notfire',icon:'storm',title:'Power, storms & floods',blurb:"Power failures, severe weather, flooding and sheltering in place.",steps:[
  {type:'story',time:'Monday · 1:10 PM',title:'Lights out, mid-meeting',text:"You're in a meeting with twenty people when the power cuts out across the floor. The emergency lights come on, and everyone looks around."},
  {type:'choice',img:'lightsout',q:"What do you do?",opts:[
-  {t:"Evacuate everyone right away",fb:"A power cut alone isn't an evacuation. If one is needed, the alarm will sound."},
+  {t:"Evacuate everyone right away",fb:""},
   {t:"Turn off equipment, keep the group in place, and wait for building management",ok:1,fb:"That eases the load when power returns. Emergency lighting runs on a generator for up to 24 hours."},
   {t:"Carry on with the meeting by the emergency lights",fb:"Equipment left on puts a heavy load on the circuits when the power comes back. Turn it off first."}]},
  {type:'choice',img:'storm',q:"A tornado warning is issued. Your room has a wall of windows and the wind is picking up.",opts:[
   {t:"Send everyone home before it hits",fb:"If roads are dangerous, staying is safer. Be prepared to ride out the storm in the building."},
   {t:"Move away from the windows and take cover in a stairwell or under sturdy furniture if glass may break",ok:1,fb:"Breaking glass is the main danger in high wind. Protect your head and neck, and report it to Security."},
-  {t:"Stay put and watch the conditions",fb:"Windows are the main danger in high wind. Keep away from them."}]},
+  {t:"Stay put and watch the conditions",fb:""}]},
  {type:'choice',img:'shelter',q:"You're told to shelter in place because of a hazardous release nearby.",opts:[
-  {t:"Leave to get home before it gets worse",fb:"Wanting to get home is understandable, but the release is outside. Stay in until you're told it's safe."}, {t:"Go to the muster point with everyone else",fb:"That's for a fire alarm. The muster point would take you toward the outside air you're avoiding.",c:"The group leaves a protected building and moves closer to the release."},
-  {t:"Stay in, close doors and windows, keep calls short, and watch U of A updates",ok:1,fb:"Short calls leave the cell network free for responders."}]},
+  {t:"Leave to get home before it gets worse",fb:""}, {t:"Go to the muster point with everyone else",fb:"",c:"The group leaves a protected building and moves closer to the release. The muster point is for a fire alarm."},
+  {t:"Stay in, close doors and windows, keep calls short, and watch U of A updates",ok:1,fb:""}]},
  {type:'choice',img:'flood',q:"Water is spreading across the kitchenette floor from under the sink.",opts:[
-  {t:"Call ClikFix with your name and location, and if it's safe, unplug nearby equipment and move things away",ok:1,fb:"ClikFix gets the leak stopped, and moving equipment keeps water away from electricity. If you need to leave, the alarm will sound."},
+  {t:"Call ClikFix with your name and location, and if it's safe, unplug nearby equipment and move things away",ok:1,fb:""},
   {t:"Mop it up and carry on",fb:"Report it so the source gets fixed. Call ClikFix: 1-866-254-5349."},
-  {t:"Call 911",fb:"A leak isn't a 911 emergency. Call ClikFix."}]},
+  {t:"Call 911",fb:""}]},
  {type:'choice',img:'icy',q:"After the storm, the roads are icy and dangerous. You're still at ESQ.",opts:[
   {t:"Stay put or arrange to stay nearby, and keep calls to family short",ok:1,fb:"Travelling on icy roads is riskier than waiting. Building management decides whether people can stay in the building."},
-  {t:"Drive home quickly before it gets worse",fb:"The roads are already dangerous. Waiting, or staying nearby, is safer."}, {t:"Walk to a friend's place a few blocks away",fb:"If it's icy enough to stop driving, a fall on foot is a real risk too. Wait for conditions to improve.",c:"You're on icy sidewalks in the dark, where a fall is likely and help is slower to reach you."}]}
+  {t:"Drive home quickly before it gets worse",fb:"The roads are already dangerous. Waiting, or staying nearby, is safer."}, {t:"Walk to a friend's place a few blocks away",fb:"",c:"You're on icy sidewalks in the dark, where a fall is likely and help is slower to reach you. Wait for conditions to improve."}]}
  ],recap:["Power cut: equipment off, wait for instructions. Evacuate only if the alarm sounds.","Storm: stay away from windows. Take cover in a stairwell or under sturdy furniture.","Flood: call ClikFix. Shelter in place: stay in, close up."]},
 {id:'threats',icon:'phone',title:'Calls & packages',blurb:"A threat by phone, or a package that looks wrong.",steps:[
  {type:'story',time:'Wednesday · 2:20 PM',title:'An unusual call',text:"Your desk phone rings. A calm voice says there's a bomb in the building."},
@@ -1501,33 +1501,33 @@ const M=[
   fb:"The checklist also asks where they're calling from, why, and their name, plus details about their voice, accent and manner."},
  {type:'order',img:'bomb',q:"Put your response in order.",items:["Stay calm and don't interrupt","Keep them talking and write everything down","Don't hang up, even after they do","Tell your supervisor","From another phone, call 911, then Security","Wait at your desk without alarming others"],fb:"Police, Security and building management decide what happens next."},
  {type:'choice',img:'package',q:"There's an unattended box in the hallway. It has no address, and it has a strange smell. What do you do?",opts:[
-  {t:"Open it to see whose it is",fb:"It could be dangerous, and opening it could hurt you and others."},
+  {t:"Open it to see whose it is",fb:""},
   {t:"Don't touch it. Tell Security where it is, what it looks like and why it seems off",ok:1,fb:"A box with no address and a strange smell could be dangerous. Stains, powder or misspelled words are warning signs too. After Security, call Edmonton Police non-emergency: 780-423-4567."},
-  {t:"Move it out of the way",fb:"Moving it carries the same risk as opening it. Leave it, keep people away, and tell Security."}]}
+  {t:"Move it out of the way",fb:""}]}
  ],recap:["Keep the caller talking, note everything, leave the line open.","Call 911, then Security, from another phone.","Suspicious package: don't touch. Tell Security where, why and what."]},
 {id:'downtown',icon:'city',title:'Downtown smarts',blurb:"Street and LRT situations, and who can help.",steps:[
  {type:'story',time:'Tuesday · 8:05 AM',title:'Walking in from the LRT',text:"ESQ sits in a busy part of downtown, beside the LRT. The sidewalks and the LRT are City jurisdiction, so Security's authority is limited outside the building."},
  {type:'choice',img:'overdose',q:"Someone slumped on the sidewalk is barely breathing. You think it's an overdose.",opts:[
   {t:"Call ESQ Security and let them handle it",fb:"It's a medical emergency, and Security's authority is limited outside. Call 911 first."},
-  {t:"Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to",ok:1,fb:"Barely breathing is an emergency, and naloxone can help with an opioid overdose. Kits are at the Security desk. Give 911 the nearest intersection."},
-  {t:"Call 211 and press 3 for Crisis Diversion",fb:"Crisis Diversion is for someone who isn't in immediate danger. Barely breathing is an emergency: call 911."}]},
+  {t:"Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to",ok:1,fb:"Barely breathing is an emergency. Kits are at the Security desk. Give 911 the nearest intersection."},
+  {t:"Call 211 and press 3 for Crisis Diversion",fb:""}]},
  {type:'choice',img:'intox',q:"Someone near the entrance is very intoxicated and confused, but not in danger.",opts:[
   {t:"Call 211 and press 3 for Crisis Diversion",ok:1,fb:"That 24/7 team is set up for exactly this. Calling ESQ Security works too."},
-  {t:"Call 911",fb:"Keep 911 for emergencies, for example if the person becomes unresponsive."},
+  {t:"Call 911",fb:""},
   {t:"Ask them firmly to move along",fb:"Engaging can escalate things. Connect them with Crisis Diversion."}]},
  {type:'choice',img:'panhandle',q:"Someone asking for money follows you and blocks your way. You feel intimidated.",opts:[
-  {t:"Stop and explain you don't carry cash, then keep walking",fb:"Stopping to talk keeps you in a situation where you feel intimidated. Get to a safe place first. Being followed or blocked is aggressive panhandling, and you can report it."},
-  {t:"Move to a safe place and call police non-emergency: 780-423-4567",ok:1,fb:"Following you or blocking your way is aggressive, so get away first, then report it. Call 911 if it's an emergency."}, {t:"Walk away quickly and try to forget about it",fb:"Leaving is the right start. A quick report helps police notice if it keeps happening in the same spot.",c:"You're out of it, but if it happens to someone else tomorrow, police won't see a pattern."}]},
+  {t:"Stop and explain you don't carry cash, then keep walking",fb:""},
+  {t:"Move to a safe place and call police non-emergency: 780-423-4567",ok:1,fb:"Following you or blocking your way is aggressive, so get away first, then report it. Call 911 if it's an emergency."}, {t:"Walk away quickly and try to forget about it",fb:"",c:"You're out of it, but if it happens to someone else tomorrow, police won't see a pattern. A quick report helps."}]},
  {type:'choice',img:'tailgate',q:"After hours, someone you don't recognize slips in behind you at the door.",opts:[
   {t:"Ask, “Hi, can I help you find someone?”",mid:1,fb:"Fine if you feel safe. Keep some distance. If they avoid the question or you feel uneasy, step away and call Security."}, {t:"Assume they work here and head up to your floor",fb:"They probably do. A short call to Security makes sure, without accusing anyone.",c:"If they don't work here, they're now inside after hours and nobody knows."},
-  {t:"Don't confront them. Call Security and describe them",ok:1,fb:"You can't tell whether they belong here. Security can check, so you don't have to."}]},
+  {t:"Don't confront them. Call Security and describe them",ok:1,fb:""}]},
  {type:'choice',img:'bikes',q:"Near the bike racks, you see someone using illegal drugs. No one is in danger.",opts:[
-  {t:"Call police non-emergency: 780-423-4567 (or #377 from a cell)",ok:1,fb:"Police can respond, but no one is in immediate danger, so it isn't a 911 call. Give the location or nearest intersection."},
-  {t:"Call 911",fb:"Keep 911 for emergencies, like someone who is unresponsive or overdosing."},
-  {t:"Ask them to leave",fb:"They may not take it well, and you'd be on your own. Report it from a distance."}]},
+  {t:"Call police non-emergency: 780-423-4567 (or #377 from a cell)",ok:1,fb:""},
+  {t:"Call 911",fb:""},
+  {t:"Ask them to leave",fb:""}]},
  {type:'choice',img:'police',q:"Police dealt with an incident involving you outside ESQ. What's left to do?",opts:[
-  {t:"Submit a U of A incident report",ok:1,fb:"Once the authorities have responded, report it so the U of A can track and follow up."},
-  {t:"Nothing. The police have it",fb:"The police file stays with the police. Your report is how the U of A finds out and follows up with you."}, {t:"Mention it to your supervisor when you get a chance",fb:"Do tell your supervisor. The incident report is what gets it tracked and followed up.",c:"Your supervisor knows, but nothing is on record at the U of A."}]}
+  {t:"Submit a U of A incident report",ok:1,fb:""},
+  {t:"Nothing. The police have it",fb:""}, {t:"Mention it to your supervisor when you get a chance",fb:"",c:"Your supervisor knows, but nothing is on record at the U of A. The incident report is what gets it tracked."}]}
  ],recap:["Emergency anywhere: 911. Then submit a U of A incident report.","Non-emergency outside: start with ESQ Security, unless there's a direct line. Crisis Diversion: 211, press 3. Drug use: police non-emergency.","Naloxone kits: Security desk, main floor."]},
 {id:'alerts',icon:'bell',title:'Alerts & close calls',blurb:"How you'll be warned, and what to report.",steps:[
  {type:'multi',img:'channels',q:"In an emergency, how could U of A Protective Services reach you at ESQ?",opts:[
@@ -1535,7 +1535,7 @@ const M=[
   fb:"There's also a banner on the U of A website. The MyUAlberta app reaches you wherever you are."},
  {type:'choice',img:'campus',q:"There's an emergency on North Campus, not at ESQ. Which will alert you?",opts:[
   {t:"The MyUAlberta app, email and X",ok:1,fb:"Those cover incidents on all campuses. Another reason to install the app."},
-  {t:"The ESQ public address (PA) system and Alertus",fb:"Those are only used for incidents that affect ESQ."}, {t:"None of them, since you work at ESQ",fb:"The app, email and X cover every campus, so you'd hear about it even from downtown.",c:"You'd assume it doesn't reach you, and might miss an alert before heading to North Campus."}]},
+  {t:"The ESQ public address (PA) system and Alertus",fb:""}, {t:"None of them, since you work at ESQ",fb:"The app, email and X cover every campus, so you'd hear about it even from downtown.",c:"You'd assume it doesn't reach you, and might miss an alert before heading to North Campus."}]},
  {type:'choice',img:'over',q:"How will you find out the emergency is over?",opts:[
   {t:"Updates by email or on the U of A website",ok:1,fb:"Check your U of A email or the U of A website."},
   {t:"A call from your manager",fb:"Official updates come by email or on the U of A website."},
@@ -1543,13 +1543,13 @@ const M=[
  {type:'choice',img:'redx',q:"Your Alertus icon shows a red X instead of a green check. What does it mean?",opts:[
   {t:"There's an active emergency",fb:"Emergencies show as a full-screen message."},
   {t:"Your computer can't reach the Alertus server. Log an IST ticket",ok:1,fb:"It's often caused by Wi-Fi (UWS), not being on the VPN, or the wrong VPN setting. Alertus works only on U of A computers on the wired network."},
-  {t:"Alertus is updating. It will clear on its own",fb:"A red X means your computer can't reach the Alertus server, so you won't get alerts until it's fixed. Log an IST ticket."}]},
+  {t:"Alertus is updating. It will clear on its own",fb:""}]},
  {type:'choice',img:'nearmiss',q:"A box slides off a shelf and lands where you were standing a second ago. Nobody's hurt.",opts:[
-  {t:"No need to report it",fb:"A close call is a near miss, and the U of A tracks those too."}, {t:"Move the box to a lower shelf and carry on",fb:"Moving it helps today. Reporting it lets someone check the shelf and the way boxes are stored.",c:"Today's box is safe. The shelf hasn't been checked, and nobody else knows about it."},
-  {t:"Submit a U of A incident report as a near miss, and tell your supervisor",ok:1,fb:"Near-miss reports get hazards fixed before someone gets hurt."}]},
+  {t:"No need to report it",fb:"A close call is a near miss, and the U of A tracks those too."}, {t:"Move the box to a lower shelf and carry on",fb:"",c:"Today's box is safe. The shelf hasn't been checked, and nobody else knows about it. Reporting it gets the shelf checked."},
+  {t:"Submit a U of A incident report as a near miss, and tell your supervisor",ok:1,fb:""}]},
  {type:'choice',img:'lrt',q:"Someone is harassing riders on the LRT platform under ESQ.",opts:[
-  {t:"Call or text ETS Transit Watch: 780-442-4900",ok:1,fb:"ETS covers the LRT. If anyone is in danger, call 911."},
-  {t:"Call ESQ Security",fb:"Security can pass it on, but the LRT is City jurisdiction. Transit Watch reaches ETS directly."}, {t:"Step in and ask the person to stop",fb:"It comes from a good place, but it can turn on you. Move to a safe spot and get ETS there.",c:"Their attention turns to you, and help still hasn't been called."}]}
+  {t:"Call or text ETS Transit Watch: 780-442-4900",ok:1,fb:""},
+  {t:"Call ESQ Security",fb:""}, {t:"Step in and ask the person to stop",fb:"",c:"Their attention turns to you, and help still hasn't been called. Move to a safe spot and contact ETS."}]}
  ],recap:["Get the MyUAlberta app: it covers all campuses, wherever you are.","Red X on Alertus? Log an IST ticket. Updates come by email or the website.","Close call? File a U of A incident report and tell your supervisor."]},
 {id:'final',icon:'trophy',title:'Everyday Safe challenge',blurb:"Match the numbers, then 10 rapid-fire situations.",final:1,steps:()=>[
  {type:'pairs',q:"Match each contact to its number.",pairs:[["Emergency","911"],["ESQ Security","780-428-1541"],["ClikFix","1-866-254-5349"],["ETS Transit Watch","780-442-4900"],["Police non-emergency","780-423-4567"]]},
@@ -2262,12 +2262,13 @@ R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic(
 R.story=(it,el)=>{const m=PL.l&&PL.l.m;
   el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
 function optBtn(o,k){const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.key=k+1; b.setAttribute('aria-pressed','false'); b.innerHTML=`<span class="key" aria-hidden="true">${'ABCDEFGH'[k]}</span><span class="ot">${o.t}${o.sub?`<span class="sub">${o.sub}</span>`:''}</span>`; return b;}
+function cqText(x){return x.c||CONSEQ[x.t.replace(/<[^>]+>/g,'')]||'';}
 R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.className='opts'+(it.type==='dialogue'?' say':''); box.setAttribute('role','group'); box.setAttribute('aria-label','Options'); let sel=null;
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});
   el.appendChild(box);
   PL.cur.eval=()=>{const o=it.opts[sel], right=it.opts.find(x=>x.ok); $$('.opt',box).forEach((x,k)=>{x.disabled=true; x.setAttribute('aria-pressed','false'); const tx=$('.ot',x);
       if(it.opts[k].ok){x.classList.add('ok'); tx.insertAdjacentHTML('beforeend',markL(k===sel?'✓ Your choice · best move':'✓ Best move','ok'));} else if(k===sel){x.classList.add(o.mid?'ok':'no'); tx.insertAdjacentHTML('beforeend',o.mid?markL('Your choice · works too','ok'):markL('Your choice','you'));}});
-    const cq=x=>x.c||CONSEQ[x.t.replace(/<[^>]+>/g,'')]||'';
+    const cq=cqText;
     const youC=cq(o), bestC=cq(right);
     if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">${youC?'What happens':'Why it works'}</p><p>${youC||o.fb||it.fb||''}</p></div>${youC&&(o.fb||it.fb)?`<p class="why"><b>Why it works:</b> ${o.fb||it.fb}</p>`:''}`};
     const one=(c,f,w)=>c||(f?`<b>${w}:</b> ${f}`:'');
@@ -2598,43 +2599,43 @@ NONQ.push('convo');
 /* Consequences for the curated unit 2–5 choices, by module and step index */
 const CQM={
  room:{2:{"Report both to ClikFix (1-866-254-5349) with the room number":"Facilities removes the banner and the heater before anyone arrives, and the sprinklers can do their job.",
-   "Leave a note on the door for whoever booked the room tomorrow":"Whoever finds it tomorrow may not know who to call. The banner and heater are still there when 30 people walk in.",
+   "Leave a note on the door for whoever booked the room tomorrow":"Whoever finds it tomorrow may not know who to call. The banner and heater are still there when 30 people walk in. Report it to ClikFix.",
    "Tell the ESQ Security desk on your way out":"Security takes the message, but building repairs go through ClikFix, so it may not reach the right people before the meeting."},
   3:{"In the corridor beside the exit, out of everyone's way":"If the alarm sounds, the cart is in the route people need to get out.",
    "Inside the room, along a wall away from the door":"Coffee is ready, and the way out stays clear.",
    "On the stairwell landing":"The stairwell is an escape route. In an alarm, people would have to squeeze past it on the stairs."},
-  4:{"Reset it and stagger the two":"The cause hasn't been checked, so the problem comes back, maybe in the middle of the meeting.",
+  4:{"Reset it and stagger the two":"The cause hasn't been checked, so the problem comes back, maybe in the middle of the meeting. Stop using the device that tripped it.",
    "Stop using the device that tripped it and call ClikFix":"Someone qualified finds out why it tripped, and the circuit is safe for the meeting.",
    "Call Security":"Security doesn't repair circuits. You lose time before the problem reaches ClikFix."},
   5:{"Point out the nearest emergency stairwells":"If the alarm sounds, 30 people already know which way to go.",
    "Leave it to the Floor Warden":"The Floor Warden may not be in your room. Visitors who don't know ESQ head for the elevators.",
-   "Tell people to follow you if the alarm sounds":"The alarm sounds while you're down the hall. Thirty people wait for you instead of leaving."},
+   "Tell people to follow you if the alarm sounds":"The alarm sounds while you're down the hall. Thirty people wait for you instead of leaving. Pointing out the stairwells lets everyone get out on their own."},
   6:{"Report it to Security":"Security deals with it. ESQ is non-smoking, and careless smoking is a major cause of fires.",
-   "Ask them to finish it outside, and leave it at that":"It may happen again tomorrow, and no one who can act on it knows."}},
+   "Ask them to finish it outside, and leave it at that":"It may happen again tomorrow, and no one who can act on it knows. Report it to Security."}},
  notfire:{1:{"Evacuate everyone right away":"Twenty people head into dim stairwells with no alarm and no reason to leave. If you need to go, the alarm will sound.",
    "Turn off equipment, keep the group in place, and wait for building management":"The emergency lights hold, equipment is protected when power comes back, and you get clear instructions.",
    "Carry on with the meeting by the emergency lights":"The projector and laptops are still switched on when the power comes back, and nobody is listening for building instructions."},
   2:{"Send everyone home before it hits":"People end up outside or on the roads just as the storm arrives.",
    "Move away from the windows and take cover in a stairwell or under sturdy furniture if glass may break":"If the glass breaks, no one is near it, and heads and necks are protected.",
    "Stay put and watch the conditions":"Watching from the window puts you right where breaking glass would land."},
-  3:{"Leave to get home before it gets worse":"You walk out into the hazardous release you were told to shelter from.",
-   "Stay in, close doors and windows, keep calls short, and watch U of A updates":"Outside air stays out, phone lines stay free, and you'll know when it's safe."},
-  4:{"Call ClikFix with your name and location, and if it's safe, unplug nearby equipment and move things away":"Facilities stops the leak, and nothing electrical is sitting in the water.",
+  3:{"Leave to get home before it gets worse":"You walk out into the hazardous release you were told to shelter from. Stay in until you're told it's safe.",
+   "Stay in, close doors and windows, keep calls short, and watch U of A updates":"Outside air stays out, phone lines stay free for responders, and you'll know when it's safe."},
+  4:{"Call ClikFix with your name and location, and if it's safe, unplug nearby equipment and move things away":"Facilities stops the leak, and nothing electrical is sitting in the water. If you need to leave, the alarm will sound.",
    "Mop it up and carry on":"The leak keeps going under the sink, and the water can reach cords and outlets.",
-   "Call 911":"No one is in danger, so 911 isn't the right line. The water keeps spreading while you wait."},
+   "Call 911":"No one is in danger, so 911 isn't the right line. The water keeps spreading while you wait. Call ClikFix."},
   5:{"Stay put or arrange to stay nearby, and keep calls to family short":"You stay safe and warm, and phone lines stay free for emergencies.",
    "Drive home quickly before it gets worse":"You're on icy roads in the dark, the very risk the procedure is meant to avoid."}},
  medical:{2:{"In case the ambulance can't find the building":"Paramedics have the address. What saves time is Security meeting them, holding an elevator and bringing the AED.",
    "They bring first aid and an AED, hold an elevator, and guide paramedics to you":"Paramedics come straight to your floor instead of searching the building.",
    "So the incident gets logged":"Logging can wait. Calling Security gets first aid, an AED and paramedics to your colleague faster."},
   4:{"Call 911, keep people away, then call Security":"Paramedics are on the way, no one else breathes the fumes, and Security secures the area.",
-   "Open the windows and mop it up":"You stay in the fumes, and so does everyone helping you."}},
+   "Open the windows and mop it up":"You stay in the fumes, and so does everyone helping you. Keep people at a distance and call 911."}},
  coffee:{3:{"Call you back to confirm":"A callback could tip off the visitor. Security acts on the phrase alone.",
    "Send an officer right away and put other staff on standby":"An officer is on the way within moments, and backup is ready.",
-   "Transfer your call to 911":"Security handles it and sends an officer. If it turns threatening, you call 911 yourself."}},
- threats:{3:{"Open it to see whose it is":"If it's dangerous, you've just disturbed it, with your hands on it.",
+   "Transfer your call to 911":"Security handles it and sends an officer, so you don't have to explain. If it turns threatening, you call 911 yourself."}},
+ threats:{3:{"Open it to see whose it is":"If it's dangerous, you've just disturbed it, and it could hurt you and others.",
    "Don't touch it. Tell Security where it is, what it looks like and why it seems off":"Security can assess it safely and bring in police, and no one disturbs it.",
-   "Move it out of the way":"Moving it could set it off, and responders no longer know where it was."}},
+   "Move it out of the way":"Moving it could set it off, and responders no longer know where it was. Leave it, keep people away, and tell Security."}},
  alerts:{1:{"The MyUAlberta app, email and X":"You hear about the North Campus emergency wherever you are.",
    "The ESQ public address (PA) system and Alertus":"Those are for ESQ incidents only. You'd hear nothing about North Campus."},
   2:{"Updates by email or on the U of A website":"You know it's really over, and whether there's anything to do next.",
@@ -2642,36 +2643,36 @@ const CQM={
    "The Alertus icon turns green":"The green check only means Alertus is connected. It says nothing about the emergency."},
   3:{"There's an active emergency":"You'd react to an emergency that isn't happening, while real alerts still can't reach you.",
    "Your computer can't reach the Alertus server. Log an IST ticket":"IST fixes the connection, and the next alert reaches your screen.",
-   "Alertus is updating. It will clear on its own":"It may not. Until it's fixed, an emergency alert won't reach your screen."},
+   "Alertus is updating. It will clear on its own":"It may not. Until it's fixed, an emergency alert won't reach your screen. Log an IST ticket."},
   4:{"No need to report it":"The shelf stays as it is, and next time the box may land on someone.",
    "Submit a U of A incident report as a near miss, and tell your supervisor":"The shelf gets fixed before anyone gets hurt."},
-  5:{"Call or text ETS Transit Watch: 780-442-4900":"ETS, who are responsible for the LRT, send help to the platform.",
-   "Call ESQ Security":"Security's authority is limited outside. They'd have to pass it on, so help takes longer."}},
+  5:{"Call or text ETS Transit Watch: 780-442-4900":"ETS, who are responsible for the LRT, send help to the platform. If anyone is in danger, call 911.",
+   "Call ESQ Security":"Security's authority is limited outside. They'd have to pass it on, so help takes longer. Transit Watch reaches ETS directly."}},
  late:{2:{"Just your name":"Security knows you're in the building, but not where, how to reach you, or when to check on you.",
-   "Your name, exact location, phone number and when you'll leave":"If something happens, Security knows exactly where you are and when to check on you."},
+   "Your name, exact location, phone number and when you'll leave":"If something happens, Security knows exactly where you are and when to check on you. Call again if your plans change."},
   3:{"Head home":"Responders may search the building for you, putting themselves at risk.",
    "Go to the muster point and tell Security you're out":"Responders know you're safe and don't go looking for you."},
   4:{"Ask Security for a Safe Walk":"Someone walks with you to your car. It's free within two blocks.",
-   "Stay on the phone with a friend while you walk":"Your friend knows where you are and could call for help. Nobody is with you on the street."},
+   "Stay on the phone with a friend while you walk":"Your friend knows where you are and could call for help, but nobody is with you on the street. With Safe Walk, someone is."},
   5:{"Ask them what they're looking for":"You're now face to face, alone and after hours, with someone who may be up to something.",
    "Stay at a distance and call Security at 780-428-1541":"An officer checks it out, and you stay out of reach."},
   6:{"Call Security, tell them they need to leave because they're trespassing, then call 911 and stay on the line":"Security and police are on the way, and the person knows they have to leave.",
-   "Physically guide them out":"Touching them can escalate things quickly, and you could get hurt."},
-  7:{"Hang up and block the number":"The threat is still out there, and no one who can act on it knows.",
-   "Tell Security right away":"Security can assess the threat, keep watch, and bring in police if needed."}},
+   "Physically guide them out":"Touching them can escalate things quickly, and you could get hurt. Keep your distance and call."},
+  7:{"Hang up and block the number":"The threat is still out there, and no one who can act on it knows. Tell Security right away.",
+   "Tell Security right away":"Security can assess the threat, keep watch, and bring in police if needed. Call 780-428-1541."}},
  downtown:{1:{"Call ESQ Security and let them handle it":"Minutes pass before anyone calls 911, and with an overdose, minutes matter.",
    "Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to":"Paramedics are on the way, and naloxone can help while you wait.",
-   "Call 211 and press 3 for Crisis Diversion":"The Crisis Diversion team isn't an ambulance, and this person needs one now."},
+   "Call 211 and press 3 for Crisis Diversion":"The Crisis Diversion team isn't an ambulance, and this person needs one now. Call 911."},
   2:{"Call 211 and press 3 for Crisis Diversion":"A crisis team comes to help them, and 911 stays free for emergencies.",
-   "Call 911":"They're not in danger, so 911 isn't the right line. Crisis Diversion is built for this.",
+   "Call 911":"They're not in danger, so 911 isn't the right line. Crisis Diversion is built for this. If they become unresponsive, call 911.",
    "Ask them firmly to move along":"Someone confused may not understand you, and they still don't get help."},
-  3:{"Stop and explain you don't carry cash, then keep walking":"Stopping keeps you close to someone who is already blocking your way.",
+  3:{"Stop and explain you don't carry cash, then keep walking":"Stopping keeps you close to someone who is already blocking your way. Get to a safe place first, then report it.",
    "Move to a safe place and call police non-emergency: 780-423-4567":"You're out of reach, and police can follow up."},
   4:{"Ask, “Hi, can I help you find someone?”":"They may be here for a meeting. If they brush you off, you still need Security.",
-   "Don't confront them. Call Security and describe them":"Security finds and checks on them, and you stay safe."},
-  5:{"Call police non-emergency: 780-423-4567 (or #377 from a cell)":"Police can respond, and 911 stays free for emergencies.",
-   "Call 911":"No one is in danger, so 911 isn't the right line. Police non-emergency handles this.",
-   "Ask them to leave":"You'd be confronting someone alone, outside Security's authority."},
+   "Don't confront them. Call Security and describe them":"Security finds and checks on them, and you stay safe. You don't have to decide whether they belong here."},
+  5:{"Call police non-emergency: 780-423-4567 (or #377 from a cell)":"Police can respond, and 911 stays free for emergencies. Give the location or nearest intersection.",
+   "Call 911":"No one is in danger, so 911 isn't the right line. Police non-emergency handles this. Call 911 if someone is unresponsive or overdosing.",
+   "Ask them to leave":"You'd be confronting someone alone, outside Security's authority. Report it from a distance."},
   6:{"Submit a U of A incident report":"The U of A knows what happened and can follow up with you.",
    "Nothing. The police have it":"The U of A never hears about it, so no one follows up with you or watches for a pattern near the building."}}};
 (function(){const strip=s=>String(s).replace(/<[^>]+>/g,'').trim();
@@ -3364,7 +3365,7 @@ function teamRender(){const b=$('#tBody'), m=$('#tMain'), pv=$('#tPrev');
   else if(s.k==='setup') h=`<p class="eyebrow">Mini story · ${s.it.title}</p><h2 class="tq">${s.it.setup}</h2><p class="disc">Three decisions follow. For each one, agree on what you'd do.</p>`;
   else if(s.k==='node'){const best=s.n.choices.find(c=>c.good); h=`<p class="eyebrow">${s.it.title} · decision ${s.j+1}</p><h2 class="tq">${s.n.prompt}</h2><ul class="tlist">${s.n.choices.map((c,k)=>`<li class="${rv&&c.good?'ok':''}"><span><b>${LET[k]}.</b> ${c.t}${rv&&c.good?' <b>✓ strongest choice</b>':''}</span>${rv?`<span class="why">${c.consequence}</span>`:''}</li>`).join('')}</ul>${rv?'':disc}`;}
   else {const it=s.it;
-    if(['choice','multi','dialogue'].includes(it.type)) h=`<p class="eyebrow">${it.type==='dialogue'?'What would you say?':it.type==='multi'?'Select all that apply':'Choose the best action'}</p><h2 class="tq">${it.q}</h2>${it.img2&&it.img2[0]==='plan'?`<figure class="vis plan-img"><img src="${VPLAN[it.img2[1]]}" alt="ESQ emergency floor plan."></figure>`:''}<ul class="tlist">${it.opts.map((o,k)=>`<li class="${rv&&o.ok?'ok':''}"><span><b>${LET[k]}.</b> ${o.t}${rv&&o.ok?' <b>✓</b>':''}</span>${rv&&o.fb?`<span class="why">${o.fb}</span>`:''}</li>`).join('')}</ul>${rv?(it.fb&&it.type==='multi'?`<p class="disc">${it.fb}</p>`:''):disc}`;
+    if(['choice','multi','dialogue'].includes(it.type)) h=`<p class="eyebrow">${it.type==='dialogue'?'What would you say?':it.type==='multi'?'Select all that apply':'Choose the best action'}</p><h2 class="tq">${it.q}</h2>${it.img2&&it.img2[0]==='plan'?`<figure class="vis plan-img"><img src="${VPLAN[it.img2[1]]}" alt="ESQ emergency floor plan."></figure>`:''}<ul class="tlist">${it.opts.map((o,k)=>`<li class="${rv&&o.ok?'ok':''}"><span><b>${LET[k]}.</b> ${o.t}${rv&&o.ok?' <b>✓</b>':''}</span>${rv&&(o.fb||cqText(o))?`<span class="why">${o.fb||cqText(o)}</span>`:''}</li>`).join('')}</ul>${rv?(it.fb&&it.type==='multi'?`<p class="disc">${it.fb}</p>`:''):disc}`;
     else if(it.type==='sort') h=`<p class="eyebrow">Sort it · ${it.buckets.join(' · ')}</p><h2 class="tq">${it.q}</h2><ul class="tlist">${it.cards.map(c=>`<li class="${rv?'ok':''}"><span>${c.t}${rv?` → <b>${c.bucket}</b>`:''}</span>${rv?`<span class="why">${c.fb}</span>`:''}</li>`).join('')}</ul>${rv?'':disc}`;
     else if(it.type==='order'){const tl=TM.sh&&TM.sh[TM.i]||(TM.sh=TM.sh||{},TM.sh[TM.i]=shuffle(it.items.concat(it.extra||[]))); h=`<p class="eyebrow">Put the steps in order</p><h2 class="tq">${it.q}</h2>${rv?`<ol class="tlist">${it.items.map(x=>`<li class="ok">${x}</li>`).join('')}</ol>${it.extra.length?`<p class="disc"><b>Doesn't belong:</b> ${it.extra.join('; ')}</p>`:''}<p class="disc">${it.fb}</p>`:`<ul class="tlist">${tl.map((x,k)=>`<li><span><b>${LET[k]}.</b> ${x}</span></li>`).join('')}</ul>${disc}`}`;}
     else if(it.type==='rank'){const tl=TM.sh&&TM.sh[TM.i]||(TM.sh=TM.sh||{},TM.sh[TM.i]=shuffle(it.items)); h=`<p class="eyebrow">Rank the fixes, strongest first</p><h2 class="tq">${it.q}</h2>${rv?`<ol class="tlist">${it.items.map(x=>`<li class="ok"><span>${x.t}</span><span class="why">${x.reason}</span></li>`).join('')}</ol>`:`<ul class="tlist">${tl.map((x,k)=>`<li><span><b>${LET[k]}.</b> ${x.t}</span></li>`).join('')}</ul>${disc}`}`;}

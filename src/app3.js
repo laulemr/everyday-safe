@@ -173,12 +173,13 @@ R.bridge=(it,el)=>{el.innerHTML=`<p class="tag" style="color:var(--green)">${ic(
 R.story=(it,el)=>{const m=PL.l&&PL.l.m;
   el.innerHTML=`<p class="tag">${ic('pin',16,3)} Your situation</p><div class="scene2 ${it.alarm?'alarm':''}">${ic(it.alarm?'bell':'pin',28)}<div><p class="when">${it.time}</p><h2 class="qh">${it.title}</h2></div></div><p class="txt">${it.text}</p>`;}; // 'Your situation' pictures removed at Laura's request (Dec 2026); it.simg and STORYIMG data are kept
 function optBtn(o,k){const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.key=k+1; b.setAttribute('aria-pressed','false'); b.innerHTML=`<span class="key" aria-hidden="true">${'ABCDEFGH'[k]}</span><span class="ot">${o.t}${o.sub?`<span class="sub">${o.sub}</span>`:''}</span>`; return b;}
+function cqText(x){return x.c||CONSEQ[x.t.replace(/<[^>]+>/g,'')]||'';}
 R.choice=(it,el)=>{head(it,el); const box=document.createElement('div'); box.className='opts'+(it.type==='dialogue'?' say':''); box.setAttribute('role','group'); box.setAttribute('aria-label','Options'); let sel=null;
   it.opts.forEach((o,k)=>{const b=optBtn(o,k); b.onclick=()=>{if(PL.res[PL.view]) return; $$('.opt',box).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); sel=k; PL.cur.ready=true; can(true);}; box.appendChild(b);});
   el.appendChild(box);
   PL.cur.eval=()=>{const o=it.opts[sel], right=it.opts.find(x=>x.ok); $$('.opt',box).forEach((x,k)=>{x.disabled=true; x.setAttribute('aria-pressed','false'); const tx=$('.ot',x);
       if(it.opts[k].ok){x.classList.add('ok'); tx.insertAdjacentHTML('beforeend',markL(k===sel?'✓ Your choice · best move':'✓ Best move','ok'));} else if(k===sel){x.classList.add(o.mid?'ok':'no'); tx.insertAdjacentHTML('beforeend',o.mid?markL('Your choice · works too','ok'):markL('Your choice','you'));}});
-    const cq=x=>x.c||CONSEQ[x.t.replace(/<[^>]+>/g,'')]||'';
+    const cq=cqText;
     const youC=cq(o), bestC=cq(right);
     if(o.ok) return {ok:true,title:'Good call',body:`<div class="cq good"><p class="lab">${youC?'What happens':'Why it works'}</p><p>${youC||o.fb||it.fb||''}</p></div>${youC&&(o.fb||it.fb)?`<p class="why"><b>Why it works:</b> ${o.fb||it.fb}</p>`:''}`};
     const one=(c,f,w)=>c||(f?`<b>${w}:</b> ${f}`:'');
