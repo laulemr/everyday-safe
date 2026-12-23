@@ -38,7 +38,7 @@ const CQM={
    "So the incident gets logged":"Logging can wait. Calling Security gets first aid, an AED and paramedics to your colleague faster."},
   4:{"Call 911, keep people away, then call Security":"Paramedics are on the way, no one else breathes the fumes, and Security secures the area.",
    "Open the windows and mop it up":"You stay in the fumes, and so does everyone helping you. Keep people at a distance and call 911."}},
- coffee:{3:{"Call you back to confirm":"Checking makes sense, but a callback could tip off the visitor. Security acts on the phrase alone.",
+ coffee:{3:{"Call you back to confirm":"Security doesn't need to call back. When they hear the phrase, they send an officer right away.",
    "Send an officer right away and put other staff on standby":"An officer is on the way within moments, and backup is ready.",
    "Transfer your call to 911":"Security handles it and sends an officer, so you don't have to explain. If it turns threatening, you call 911 yourself."}},
  threats:{3:{"Open it to see whose it is":"If it's dangerous, you've just disturbed it, and it could hurt you and others.",
