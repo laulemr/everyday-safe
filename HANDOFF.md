@@ -801,3 +801,4 @@ She is going through the rows that are partly stated, apply a general rule, disa
 8. **Missing colleague at the muster point** (Lesson 1.1 screen 9): Laura decided to leave it as it is.
 9. **Boxes in the doorway after an injury** (`incidents-31`): feedback now adds "Ask your supervisor before you move the boxes." HSE to confirm.
 10. **WCB and a missed shift** (`incidents-34`): Omar now misses the next two days of work, which meets both the course and WCB-Alberta's narrower wording. No confirmation needed.
+11. **What to report to your supervisor** (`psych-42`): the visitor's threat, which should go to Security, is replaced by a teammate repeatedly left out of emails she needs. Matches Working Safely slide 27. No confirmation needed.
