@@ -2367,7 +2367,7 @@ R.episode=(it,el)=>{const e=it.e, w=weekTheme();
   el.innerHTML=`<p class="tag">${ic('target',16,3)} Keep Ready · Week ${krWeekN()}${it.mode==='catchup'?' · catch-up':''}</p><h2 class="qh">${it.mode==='catchup'?'Welcome back':w?esc(w.title):'This week at ESQ'}</h2>
    <div class="scene2">${ic('pin',26)}<div><p class="when">${e.time} · ${e.where}</p><p class="txt">${e.text}</p></div></div>
    <ul class="chips"><li>${ic('target',16)} ${it.nq} question${it.nq>1?'s':''}</li><li>About 3 min</li>${it.mix.map(m=>`<li>${m}</li>`).join('')}</ul>
-   <p class="muted">${it.mode==='catchup'?'It\'s been a while, so this one starts with the most important things to keep fresh.':'A mix of questions you\'ve seen and some you haven\'t. Each answer explains the reason.'}</p>`;};
+   <p class="muted">${it.mode==='catchup'?'It\'s been a while, so this one starts with the most important things to keep fresh. Each question is its own situation.':'Each question is its own situation. Some you\'ve seen, some are new. Each answer tells you what the guidance says.'}</p>`;};
 
 /* ===== part 3b: instructional patterns (Unit 1) =====
    Demonstrate → Guide → Apply (procedures) · Explore → Locate → Retrieve (spatial) · Compare → Explain → Transfer (discrimination) */
