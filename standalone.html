@@ -2389,7 +2389,7 @@ const planImg=f=>`<img src="${VPLAN[f]}" alt="Official ESQ emergency procedure p
 
 /* Demonstrate: an approved model, step by step, with the decision cue for each step */
 R.model=(it,el)=>{el.innerHTML=`<p class="tag">${ic('book',16,3)} Watch it done · ${it.kicker||'the approved steps'}</p><h2 class="qh">${it.title}</h2>${it.text?`<p class="txt">${it.text}</p>`:''}
-  <ol class="model">${it.steps.map((s,k)=>`<li><div class="mb">${s.img?figure(s.img,'intro-img mimg'):''}<div class="mrow"><span class="mn">${k+1}</span><p class="ma">${s.act}</p></div><p class="mc"><b>Guidance:</b> ${s.cue}</p></div></li>`).join('')}</ol>
+  <ol class="model">${it.steps.map((s,k)=>`<li><div class="mb">${s.img?figure(s.img,'intro-img mimg'):''}<div class="mrow"><span class="mn">${k+1}</span><p class="ma">${s.act}</p></div>${s.cue?`<p class="mc"><b>Guidance:</b> ${s.cue}</p>`:''}</div></li>`).join('')}</ol>
   ${it.note?`<p class="phrase">${it.note}</p>`:''}${it.more&&it.more.length?`<details class="more"><summary>More detail</summary><ul>${it.more.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}`;};
 
 /* Explain: two situations side by side, with the cue that tells them apart */
