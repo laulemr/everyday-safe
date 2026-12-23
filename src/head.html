@@ -1021,6 +1021,8 @@ figure.intro-img img,figure.qimg img,figure.mimg img{width:auto;max-width:100%;m
 .bpic path{animation:lton .35s ease-out both;animation-delay:calc(var(--k)*55ms + .25s)}
 @keyframes lton{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.bpic path{animation:none}}
+/* 'New situation' cards: gold, so a change of story is easy to spot (Laura, 2026-12-23) */
+.scene2.newsit{background:#FFF6D6;border:1px solid #E6C200;border-left:6px solid #F2CD00}
 /* spot the hazards: the object itself is the button, and its small + marker sits in the empty space beside it, so nothing is covered (Laura, 2026-12-23) */
 .hzplan.area .hzmk{transform:none;min-width:0;border:0;border-radius:8px;background:transparent}
 .hzplan.area .hzmk::before{content:"+";position:absolute;left:var(--qx);top:var(--qy);width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #275D38;color:#275D38;font:700 17px/1 var(--f)}

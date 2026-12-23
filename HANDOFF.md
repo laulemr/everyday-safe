@@ -811,3 +811,7 @@ She is going through the rows that are partly stated, apply a general rule, disa
 - **Badges beside the progress bar.** `badgeRow()` and `drawTopBadges()` in `src/app2.js` show earned badges, newest first, in the lesson header and on the home card. No points (Laura agreed badges are enough).
 - **Save and sync removed.** The course runs as a SCORM package, so the LMS keeps progress. The More page now only has a short "Your data" note. The unused sync and user-name code is still in `src/app5.js`, switched off.
 - **Spot the hazards (Lesson 2.1).** Each `HZ` item in `src/content-base.html` has `bx`: the object's box (left, top, width, height in %) and where its small + marker sits, in the empty space beside it. The object itself is the button, so nothing is covered.
+
+## Dec 23, 2026: "New situation" cards
+- Story screens whose `time` starts with "New situation" are drawn as a gold card (`R.story` in `src/app3.js`, `.scene2.newsit` in `src/head.html`). Ten were added in 2.2, 2.4, 3.1, 3.2, 3.3, 3.5, 4.1, 4.3, 4.5 and 5.1. Several say how many questions follow ("The next 5 questions..."): update the number if a question is added to or removed from that part of the flow.
+- `src/content-base.html` is cut up by line number in `build.py`: never add or remove lines in it without updating the ranges.
