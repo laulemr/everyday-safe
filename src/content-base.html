@@ -935,7 +935,7 @@ const M=[
   {t:"At the elevator lobby, near the centre of the floor",ok:1,fb:"It's marked with the blue wheelchair symbol on every plan."},
   {t:"Inside the nearest stairwell",fb:"Stairwells are for evacuation. The rescue location is the elevator lobby."},
   {t:"On the main floor only",fb:"Every floor has one, at the elevator lobby."}]},
- {type:'choice',img:'deskrow',q:"Your cubicle is in the middle of the floor. How many escape routes should you know?",opts:[
+ {type:'choice',img:'deskrow',q:"Your cubicle is in the middle of the office. How many escape routes should you know?",opts:[
   {t:"At least two stairwells, in case one is blocked",ok:1,fb:"If smoke blocks one, you need a second way out."},
   {t:"Just the closest one",fb:"A good start. If smoke blocks it, you'll want a second one already in mind."}, {t:"None yet. The exit signs will show the way when it's needed",fb:"The signs do help. Knowing two stairwells ahead of time saves you working it out in smoke or a crowd.",c:"You'd be reading signs and choosing a route while everyone else is moving."}]}
  ],recap:()=>["Red EXIT arrow: stairwell. Orange bars: exit doors. NO EXIT: closed shutter.","Blue wheelchair: rescue location at the elevator lobby. Red heart: AED.",`Know two stairwells from your desk on the ${F().name}.`]},
