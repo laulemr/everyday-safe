@@ -169,7 +169,7 @@ const L13=()=>[
  {type:'order',img:'kitchfire',q:"New situation, on your own: you smell smoke and see flames in the kitchenette. Put your response in order.",items:FIRE,fb:"Same five moves wherever you find a fire in ESQ."}];
 const L14=()=>[
  {type:'model',kicker:'Watch how it works',title:"Priya's plan, before and during an alarm",text:"Priya sprained an ankle and will be on crutches for six weeks. Here's what happens, and who does what.",
-  steps:[{img:'mob1',act:"Priya tells her manager, privately, that she'll need help on the stairs for a while.",cue:"Anyone who needs help on stairs counts, permanent or temporary. It's up to her to speak up. No one asks in a group."},
+  steps:[{img:'mob1',act:"Priya tells her manager, privately, that she'll need help on the stairs for a while.",cue:"Anyone who needs help on stairs counts, permanent or temporary. She tells her manager or Floor Warden, so they can plan with her."},
    {img:'mob2',act:"The Floor Warden assigns her two helpers, and Security is told.",cue:"Security can then brief the fire department when it arrives."},
    {img:'mob3',act:"The alarm sounds. Her two helpers go to her, and together they go to the elevator lobby on her floor.",cue:"The elevator lobby, marked with the blue wheelchair sign, is the designated area on every floor. Elevators aren't used to evacuate."},
    {img:'mob4',act:"They wait there until emergency responders arrive or Security gives the All Clear.",cue:"Responders come to the elevator lobby. Helpers never take her down the stairs."}]},

@@ -1283,7 +1283,7 @@ const FINAL=[
  {t:"Water is pooling under the kitchen sink.",img:'flood',bin:'clik',fb:"Report floods with your name and location."},
  {t:"A wastebasket is on fire and spreading.",img:'firebin',bin:'911',fb:"Get clear, close the door, pull the fire alarm, call 911."},
  {t:"Someone on the sidewalk outside looks like they're overdosing.",img:'overdose',bin:'911',fb:"Then get a naloxone kit from the Security desk, or ask someone to."},
- {t:"A person outside the entrance is very intoxicated and confused, but not in danger.",img:'intox',bin:'211',also:'sec',fb:"Crisis Diversion responds 24/7. Calling ESQ Security works too."},
+ {t:"A person outside the entrance seems very intoxicated and confused, but not in danger.",img:'intox',bin:'211',also:'sec',fb:"Crisis Diversion responds 24/7. Calling ESQ Security works too."},
  {t:"A panhandler follows you down the block and you feel threatened.",img:'panhandle',bin:'pol',fb:"Aggressive panhandling can be reported. In an emergency, call 911."}
 ];
 
@@ -1401,8 +1401,8 @@ const M=[
   {t:"Yes. The plan is only for permanent disabilities",fb:"Temporary needs count too. Broken limbs and sports injuries are named in ESQ's procedures."},
   {t:"Only if she uses a wheelchair",fb:"It's about needing help on the stairs, not the kind of mobility aid."}]},
  {type:'choice',img:'crutches',q:"Who should Priya tell, so a plan is in place before any alarm?",opts:[
-  {t:"Her manager or the Floor Warden",ok:1,fb:"It's up to Priya to speak up. The Floor Warden assigns her two helpers, and Security is told so they can brief the fire department when it arrives."},
-  {t:"No one. Security checks every floor during an alarm",fb:"Nobody can plan for someone they don't know about. Priya needs to tell her manager or Floor Warden."},
+  {t:"Her manager or the Floor Warden",ok:1,fb:"Once Priya tells them, they can plan with her. The Floor Warden assigns her two helpers, and Security is told so they can brief the fire department when it arrives."},
+  {t:"No one. Security checks every floor during an alarm",fb:"Priya tells her manager or Floor Warden, so they can plan with her."},
   {t:"Her teammates, so someone can help her on the day",fb:"Her manager or the Floor Warden makes sure two helpers are assigned ahead of time."}]},
  {type:'choice',img:'lobby',q:"The alarm sounds. What does Priya do?",opts:[
   {t:"Take the stairs slowly, holding the rail",fb:"People who need help on stairs don't evacuate down them on their own. They wait in the elevator lobby for emergency responders."},
@@ -1507,7 +1507,7 @@ const M=[
   {t:"Call ESQ Security and let them handle it",fb:"It's a medical emergency, and Security's authority is limited outside. Call 911 first."},
   {t:"Call 911, and get a naloxone kit from the ESQ Security desk or ask someone to",ok:1,fb:"Naloxone kits are at the Security desk, main floor, by the elevators. Give 911 the nearest intersection."},
   {t:"Call 211 and press 3 for Crisis Diversion",fb:"Crisis Diversion is for someone who isn't in immediate danger. Call 911."}]},
- {type:'choice',img:'intox',q:"Someone near the entrance is very intoxicated and confused, but not in danger.",opts:[
+ {type:'choice',img:'intox',q:"Someone near the entrance seems very intoxicated and confused, but not in danger.",opts:[
   {t:"Call 211 and press 3 for Crisis Diversion",ok:1,fb:"That 24/7 team is set up for exactly this. Calling ESQ Security works too."},
   {t:"Call 911",fb:"Keep 911 for emergencies, for example if the person becomes unresponsive."},
   {t:"Ask them firmly to move along",fb:"Call 211 and press 3 for Crisis Diversion."}]},
@@ -1920,7 +1920,7 @@ const QV={
  bomb:['A calm caller on your desk phone making a threat.',`${FL}${DESK(80)}${DPHONE(117,72)}${RING(117,72)}<rect x="210" y="30" width="70" height="80" rx="3" class="s f-card"/>${[0,1,2,3].map(i=>`<path d="M220 ${48+i*14}h50" class="s" style="stroke-width:2"/>`).join('')}`],
  package:['An unattended box in a hallway that looks out of place.',`${FL}${DOOR(30)}${BOXP(150,84)}${QM(172,58)}${DOOR(254)}`],
  overdose:['Someone slumped on the sidewalk, barely breathing.',`${FL}<rect x="10" y="100" width="300" height="18" class="f-soft"/>${SLUMP(150,108)}${pp(250,64,'var(--c)',.9)}`],
- intox:['Someone near the entrance who is very intoxicated and confused.',`${FL}${DOOR(30,40,40)}<g transform="translate(140 64) rotate(12)">${pp(0,0,'var(--ink)',.9)}</g><path d="M164 44c4-4 8 4 12 0M168 52c4-4 8 4 12 0" class="s" style="stroke-width:2"/>${pp(260,64,'var(--c)',.9)}`],
+ intox:['Someone near the entrance who seems very intoxicated and confused.',`${FL}${DOOR(30,40,40)}<g transform="translate(140 64) rotate(12)">${pp(0,0,'var(--ink)',.9)}</g><path d="M164 44c4-4 8 4 12 0M168 52c4-4 8 4 12 0" class="s" style="stroke-width:2"/>${pp(260,64,'var(--c)',.9)}`],
  panhandle:['Someone following you and blocking your way on the sidewalk.',`${FL}${pp(110,62,'var(--red)',.9)}<path d="M126 74h30" class="s s-red" marker-end="url(#ah-red)"/>${pp(200,62,'var(--c)',.9)}`],
  tailgate:['Someone slipping in behind you at the door after hours.',`${FL}${DOOR(130,30,46,88)}${pp(110,62,'var(--c)',.9)}${pp(70,64,'var(--red)',.8)}<g transform="translate(270 30)"><path d="M8 4A10 10 0 1 1-4-8 8 8 0 0 0 8 4z" class="f-yel"/></g>`],
  bikes:['Bike racks near the building, with someone using drugs nearby.',`${FL}${[0,1,2].map(i=>`<g transform="translate(${50+i*44} 96)"><circle cx="-10" cy="10" r="10" class="s"/><circle cx="14" cy="10" r="10" class="s"/><path d="M-10 10l8-14h12l4 14" class="s" style="stroke-width:2"/></g>`).join('')}${pp(240,62,'var(--ink)',.9)}`],
@@ -2534,7 +2534,7 @@ const L13=()=>[
  {type:'order',img:'kitchfire',q:"New situation, on your own: you smell smoke and see flames in the kitchenette. Put your response in order.",items:FIRE,fb:"Same five moves wherever you find a fire in ESQ."}];
 const L14=()=>[
  {type:'model',kicker:'Watch how it works',title:"Priya's plan, before and during an alarm",text:"Priya sprained an ankle and will be on crutches for six weeks. Here's what happens, and who does what.",
-  steps:[{img:'mob1',act:"Priya tells her manager, privately, that she'll need help on the stairs for a while.",cue:"Anyone who needs help on stairs counts, permanent or temporary. It's up to her to speak up. No one asks in a group."},
+  steps:[{img:'mob1',act:"Priya tells her manager, privately, that she'll need help on the stairs for a while.",cue:"Anyone who needs help on stairs counts, permanent or temporary. She tells her manager or Floor Warden, so they can plan with her."},
    {img:'mob2',act:"The Floor Warden assigns her two helpers, and Security is told.",cue:"Security can then brief the fire department when it arrives."},
    {img:'mob3',act:"The alarm sounds. Her two helpers go to her, and together they go to the elevator lobby on her floor.",cue:"The elevator lobby, marked with the blue wheelchair sign, is the designated area on every floor. Elevators aren't used to evacuate."},
    {img:'mob4',act:"They wait there until emergency responders arrive or Security gives the All Clear.",cue:"Responders come to the elevator lobby. Helpers never take her down the stairs."}]},
