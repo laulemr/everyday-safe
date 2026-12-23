@@ -133,7 +133,7 @@ const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?
  const aedList=f=>[{t:FLOORS[f].aed,ok:1},...[...new Set(Object.values(FLOORS).map(x=>x.aed))].filter(a=>a!==FLOORS[f].aed).slice(0,2).map(t=>({t,ok:0}))];
  const steps=[
  {type:'explore',title:'Read the real plan',text:"This is the official emergency procedure plan posted on your floor. Tap each symbol to see where it is. Check another floor too."},
- {type:'bridge',nq:0,titles:[],s:{time:'By the elevators',title:'The plan on your floor',text:"You stop at the emergency plan posted on your floor. The next questions use it."}},
+ {type:'bridge',nq:0,titles:['Red EXIT arrow: stairwell','Blue wheelchair: rescue location','Red heart: AED'],s:{time:'By the elevators',title:'The plan on your floor',text:"You stop at the emergency plan posted on your floor. The next questions use it."}},
  MBY('plan').steps.find(s=>s.type==='pairs'),
  {type:'locate',floor:'mine',kind:'exit',q:"Plan for the {floor}. Tap any emergency stairwell.",list:[{t:"A red EXIT sign with an arrow, along the outside walls",ok:1},{t:"An orange striped bar beside a door",ok:0},{t:"The blue wheelchair sign in the middle of the floor",ok:0}],fb:"Red EXIT arrows mark the emergency stairwells, along the outside walls. Know the nearest ones to your desk."},
  {type:'locate',floor:'mine',kind:'wheel',q:"Tap the mobility rescue location on the {floor}.",list:[{t:"The elevator lobby, near the centre of the floor (blue wheelchair sign)",ok:1},{t:"Inside the nearest stairwell",ok:0},{t:"Beside the main floor exit",ok:0}]}];

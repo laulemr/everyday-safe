@@ -825,4 +825,5 @@ She is going through the rows that are partly stated, apply a general rule, disa
 ## "Your turn" cards (December 23, 2026)
 - Every lesson (1.1 to 5.2) has exactly one "Your turn" card (`type:'bridge'` with `s:{time,title,text}`), right before independent practice. It holds the situation for the first question(s) and the count of practice items, which is worked out automatically.
 - Opening "Your situation" story cards were moved into it. 4.3 keeps one opening story (the swaying shelf, used by the teaching cards), labelled "Setting the scene". "New situation" cards still mark later changes of scene.
+- Every card also has a short "Keep in mind" list, taken only from what the lesson has already taught by that point.
 - Lesson flows use `YT(...)` / `YTS(story)` in app3c.js and `bridgeS(n,titles,s)` in app3b.js.
