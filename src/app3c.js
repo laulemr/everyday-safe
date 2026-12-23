@@ -107,16 +107,19 @@ const MI=(m,i)=>{const s=MBY(m)&&MBY(m).steps[i]; return s?Object.assign({},s):n
 const CH=o=>Object.assign({type:'choice'},o,{opts:shuffle(o.opts)});
 const QF=(id,given,extra)=>{const q=QB[id]; if(!q||!q.order) return null; return Object.assign({type:'fade',q:escR(q.q).replace(/\s*One step doesn(?:'|&#39;|&#x27;|’)t belong\.?/,''),items:q.order.steps.map(escR),given,fb:escR(q.order.fb||'')},extra||{});};
 const UST=id=>{const st=ULES[id].story; return {type:'story',time:st.time,title:st.title,text:st.text};};
+/* every lesson has one "Your turn" card, with its situation, right before the first practice question (Laura, Dec 2026) */
+const YT=(time,title,text,alarm)=>({type:'bridge',nq:0,titles:[],s:{time,title,text,alarm}});
+const YTS=st=>st?YT(st.time,st.title,st.text,st.alarm):null; // an opening story becomes the situation on the card
 const MSN=(ids,text)=>({type:'mission',title:'Now check it for real',text:text||'A couple of minutes, from your desk.',ids});
 
 /* ---------- Unit 2 · At your desk ---------- */
 const L21=()=>[ // Compare → Explain → Transfer
- MI('room',0),
  {type:'compare',title:'Fix it now, or report it?',
   a:{k:"You're able to fix it safely, right now",h:'Fix it',pts:['Close a stairwell door that has been wedged open','Restack boxes well below a sprinkler','Move a cart off the stairwell landing','Clear the path to an extinguisher']},
   b:{k:"You can't, or it isn't yours to touch",h:'Report it',pts:['A banner tied to sprinkler pipes: ClikFix','A space heater or a tripped breaker: ClikFix','An exit light that is out: ClikFix, 1-866-254-5349','Someone smoking inside: Security']},
   cue:"Are you able to fix it safely, right now? Then fix it. Too heavy, too high, or not yours to touch? Report it before you leave, with the room number. Reporting counts just as much as fixing."},
  teachS('room',1,1,2),teachS('room',2,2,2),
+ YTS(MI('room',0)),
  MI('room',1),
  MI('room',2),MI('room',3),MI('room',4),MI('room',5),
  {type:'story',noimg:1,time:'New situation',title:'Your morning walk',text:"Same habits, different spot. You walk past the stairwell on your floor on the way to your desk."},
@@ -124,16 +127,15 @@ const L21=()=>[ // Compare → Explain → Transfer
  MSN(['cords'])];
 
 const L22=()=>[ // Problem → Model → Solve
- Object.assign(UST('u-control'),{simg:['img/hazmgmt-13-cord-fixes.webp','In an open office, a colleague stands with a hand on their chin, looking down at a power cord that runs across the walkway from the shared printer to the desks.']}),
  teachS('u-control',0,1,2),teachS('u-control',1,2,2),
- {type:'model',kicker:'Watch an expert weigh the options',title:'Three fixes for the printer cord',text:"After yesterday's move, the big shared printer sits across the walkway from the only free outlet. Its cord runs over the floor, and two people have already caught a foot on it. Your team suggests three fixes. An expert checks each one against the five levels you just saw, then looks at the two levels nobody mentioned.",
+ {type:'model',kicker:'Watch an expert weigh the options',title:'Three fixes for the printer cord',text:"Your team moved into a new space yesterday. The movers left the big shared printer where there was room, but the only free outlet is on the other side of the walkway. Now the cord runs across the floor, and two people have already caught a foot on it. Your team suggests three fixes. An expert checks each one against the five levels you just saw, then looks at the two levels nobody mentioned.",
   steps:[{img:'l22demo1',act:'Move the printer next to the outlet, so no cord crosses the walkway.',cue:"Elimination. The hazard is physically removed. The printer is heavy, so the move takes some arranging, but this is the strongest fix."},
    {img:'l22demo2',act:"If the printer can't be moved right away, cover the cord with a rubber cord protector strip.",cue:"Engineering. It separates feet from the cord, but the cord is still there. Use it to keep people safe until the printer is moved."},
    {img:'l22demo3',act:'If the printer can\'t be moved right away, put up a bright "Watch your step" sign.',cue:"Administrative. It changes how people act, and the cord is still there."},
    {img:'l22demo4b',act:'Check the two levels nobody suggested.',cue:"Substitution: a different cord would still be a cord to trip on. PPE: no protective gear stops a trip."},
    {img:'l22demo4',act:'Pick the highest one you can, then reassess.',cue:"Cover the cord today and arrange the move. Once the printer is moved, walk the route again. Is the walkway clear? Then the risk is acceptable."}]},
- ...workedSteps('u-control').map((s,i)=>i===0?Object.assign(s,{simg:QIMG.boxhall}):Object.assign(s,{img:'boxhall'})),
- {type:'story',simg:['img/hazmgmt-f01-top-shelf.webp','A colleague looks down at a dented box lying on the floor in front of a tall open storage cabinet. The cabinet\'s shelves hold more boxes, with a gap on the top shelf where one is missing.'],time:'New situation',title:'The top shelf',text:"A box slid off the top shelf of a tall storage cabinet and landed where a colleague had been standing a second earlier. Nobody was hurt. Your turn to be the expert."},
+ ...workedSteps('u-control').flatMap((s,i)=>i===0?[Object.assign(s,{simg:QIMG.boxhall}),YT('In the hallway','The box is still there',"The box of printer paper is still on the floor of the narrow hallway to the kitchen. The first question starts there.")]:[Object.assign(s,{img:'boxhall'})]),
+ {type:'story',simg:['img/hazmgmt-f01-top-shelf.webp','A colleague looks down at a dented box lying on the floor in front of a tall open storage cabinet. The cabinet\'s shelves hold more boxes, with a gap on the top shelf where one is missing.'],time:'New situation',title:'The top shelf',text:"A box slid off the top shelf of a tall storage cabinet and landed where a colleague had been standing a second earlier. Nobody was hurt."},
  BQ('hazmgmt-f01'),
  {type:'story',time:'New situations',title:'Around your workspace',text:"The next 2 questions are separate situations."},
  BQ('hazmgmt-07'),BQ('hazmgmt-10')];
@@ -144,6 +146,7 @@ const L23=()=>[ // Compare → Explain → Transfer
   a:{k:'A hazard you can see',h:'A cord across the walkway',pts:['Identify: someone could trip','Assess: likely, and a fall could hurt','Control: reroute it, then check it worked']},
   b:{k:"A hazard you can't see",h:'Three late nights, then heavy tables at 7 AM',pts:['Identify: fatigue is a psychological hazard','Assess: heavy lifting on very little sleep','Control: tell your supervisor so plans can change']},
   cue:"Fatigue, shift work, working alone and bullying affect mental health and well-being. Run them through the same cycle: identify, assess, control."},
+ YT('Team meeting','Listing hazards',"Your team is listing the hazards in your work area. The first question starts there. The others are separate situations."),
  BQ('psych-01'),BQ('hazmgmt-34'),BQ('psych-44'),
  teachS('hidden',1,2,2),
  {type:'compare',title:'Contractors: hazards travel both ways',
@@ -153,13 +156,13 @@ const L23=()=>[ // Compare → Explain → Transfer
  BQ('hazmgmt-30'),BQ('hazmgmt-31'),BQ('hazmgmt-32')];
 
 const L24=()=>[ // conditional decision modelling
- MI('notfire',0),
  {type:'model',kicker:'If this happens, do this',title:"It's not a fire. What now?",text:"Each event has its own first move. Watch for the cue that tells you which one you're in.",
   steps:[{img:'l24demo1',act:'<b>Power cut:</b> turn off equipment, keep people where they are, and wait for building instructions.',cue:"Emergency and exit lights run on a generator for up to 24 hours. If you need to leave, the alarm will sound."},
    {img:'l24demo2',act:'<b>Severe weather:</b> move away from windows. If glass may break, take cover in a stairwell or under sturdy furniture.',cue:"Report it to Security and follow building staff. Protect your head and neck."},
    {img:'l24demo3',act:'<b>Danger outside, like a chemical release nearby:</b> if you\'re told to shelter in place, stay inside, close doors and windows, and follow U of A updates.',cue:"Shelter in place means staying somewhere safe indoors. Avoid using your phone unless you need to. Emergency responders need the network."},
    {img:'l24demo4',act:'<b>Water leak:</b> call ClikFix (1-866-254-5349) with your name and location. If it\'s safe, power down nearby equipment.',cue:"Move belongings away and follow building staff."},
    {img:'l24demo5',act:'<b>Dangerous roads:</b> plan to stay put or arrange somewhere nearby.',cue:"Let family know where you are, and keep calls to a minimum."}]},
+ YTS(MI('notfire',0)),
  Object.assign(MI('notfire',1),{q:"You're in a meeting with twenty people when the power cuts out across the floor. The emergency lights come on, and everyone looks around. What do you do?"}),
  {type:'story',time:'New situations',title:'Not just power cuts',text:"The next 5 questions are separate events. Read each one on its own."},
  BQ('notfire-f01'),
@@ -176,8 +179,9 @@ const L31=()=>[ // Demonstrate → Guide → Apply
    {img:'lunchroom4',act:'Then calls ESQ Security at 780-428-1541: an ambulance is coming, and here is exactly where.',cue:"Security brings first aid and an AED, holds an elevator, and meets paramedics at the street."},
    {img:'report5',act:'Once things are stable, tells the supervisor and submits a U of A incident report.',cue:"Reporting comes last, once help is on the way."}]},
  QF('medical-f01',[0,1],{img:'kitchenette'}),
- bridgeS(3,['911 first, with the address','Stay on the line','Then Security: first aid, AED, elevator']),
- Object.assign(MI('medical',0),{simg:['img/kitchenette.webp','In an office kitchenette, a colleague is slumped forward over a small table, eyes closed, beside a tipped-over mug. No one else is there.']}),MI('medical',2),MI('medical',3),
+ bridgeS(5,['911 first, with the address','Stay on the line','Then Security: first aid, AED, elevator'],
+  {time:'Friday · 11:20 AM',title:'In the kitchenette',text:"A colleague grabs the counter, collapses, and isn't responding. You're the first one there."}),
+ MI('medical',2),MI('medical',3),
  {type:'story',time:'New situation',title:'A chemical spill',text:"This isn't about your colleague in the kitchenette. A cleaning chemical has spilled, and people nearby feel dizzy."},
  MI('medical',4),
  {type:'story',simg:['img/entrance.webp','Near the main entrance, a visitor lies on the floor, not responding, while a colleague calls 911.'],time:'New situation',title:'At the main entrance',text:"A visitor collapses near the main entrance. A colleague is already on the phone with 911."},
@@ -190,7 +194,8 @@ const L32=()=>[ // situation demonstration + branch
    {img:'coffeesay',act:'Says, "Can you bring me a coffee?" and then her suite.',cue:"Security knows it means: send someone now."},
    {img:'coffeedetail',act:'Adds more detail only if she can do it without raising suspicion.',cue:"The phrase and the suite are enough. An officer comes right away, and others are put on standby."},
    {img:'coffeelock',act:"If the visitor turns threatening, she doesn't confront them. She gets to a safe place, warns others, locks the door, then calls 911 and Security.",cue:"Distance and a locked door come first."}]},
- Object.assign(MI('coffee',0)||{},{simg:STORYIMG.coffee}),MI('coffee',1),Object.assign(MI('coffee',2)||{},{img:'buildcall'}),MI('coffee',3),
+ YTS(MI('coffee',0)),
+ MI('coffee',1),Object.assign(MI('coffee',2)||{},{img:'buildcall'}),MI('coffee',3),
  {type:'story',time:'New situations',title:'More than one kind of threat',text:"The next 3 questions are separate events. First, compare leaving for a fire alarm with leaving because of possible gunfire."},
  {type:'compare',title:'Two reasons to get out',
   a:{k:'Fire alarm',h:'Get out, with your things',pts:['Grab keys, wallet and coat','Nearest stairwell, main floor exit','Wait at the muster point']},
@@ -201,11 +206,11 @@ const L32=()=>[ // situation demonstration + branch
  BQ('security-07')];
 
 const L33=()=>[ // Compare → Explain → Transfer
- MI('threats',0),
  {type:'compare',title:'A caller or a package?',
   a:{k:'A threat by phone',h:'Keep them talking',pts:["Stay calm and don't interrupt",'Ask when, where, what it looks like and who they are',"Don't hang up. From another phone: 911, then Security"]},
   b:{k:'A suspicious package',h:"Don't touch it",pts:["Don't open or move it",'Tell Security where it is, what it looks like and why it seems off','Then call police non-emergency: 780-423-4567']},
   cue:"A caller is a source of information, so you gather it. A package is a source of danger, so you leave it alone and report it."},
+ YTS(MI('threats',0)),
  Object.assign(MI('threats',1)||{},{img:'bombcheck'}),Object.assign(MI('threats',2)||{},{img:'bomborder',q:"A caller on your desk phone says there's a bomb in the building. Put your response in order, starting while they're still on the line."}),
  {type:'story',time:'New situations',title:'Packages and calls',text:"The bomb threat call is over. The next 3 questions are separate events."},
  Object.assign(MI('threats',3)||{},{img:'boxsusp'}),
@@ -220,6 +225,7 @@ const L34=()=>[ // guided software walkthrough
    {img:'l34demo3',act:'Anywhere: the MyUAlberta app, your U of A email, the U of A website and X.',cue:"These cover every campus. Install the app so alerts reach you away from ESQ."},
    {img:'l34demo4',act:'Check the Alertus icon at the bottom right of your screen. A green check means it works.',cue:"A red X often means you're on Wi-Fi or the wrong VPN setting. Log an IST ticket."},
    {img:'l34demo5',act:"When it's over, the update comes by email or on the U of A website.",cue:""}]},
+ YT('At your ESQ desk','Will alerts reach you?',"You're at your U of A computer at ESQ, and you want to be sure emergency alerts will reach you."),
  BQ('alerts-f01'),
  MI('alerts',0),MI('alerts',1),MI('alerts',3),
  {type:'story',time:'New situation',title:'Working from home',text:"It's a home day, and you're on your personal laptop."},
@@ -227,17 +233,18 @@ const L34=()=>[ // guided software walkthrough
  MSN(['alertus'])];
 
 const L35=()=>[ // contrasting cases
- UST('u-report'),
  teachS('u-report',0,1,2),
  {type:'compare',title:'Nobody got hurt. Report it anyway?',
   a:{k:'Near miss',h:'A box lands where you just stood',pts:['Nobody hurt, nothing damaged','It could have hurt someone, so it is an incident','Tell your supervisor and report it the same day']},
   b:{k:'Damage, no injury',h:'A coat rack tips and cracks a monitor',pts:['Nobody hurt, but something is damaged','Tell your supervisor','Report it on the U of A incident form']},
   cue:"Don't ask \"Was anyone hurt?\" Ask \"Could it have hurt someone, or did it damage something?\" If yes, report it."},
- {type:'story',time:'New situations',title:'Report it, or not?',text:"The next 5 questions are separate events. Read each one on its own."},
+ YTS(UST('u-report')),
+ BQ('incidents-02'),
+ {type:'story',time:'New situations',title:'Report it, or not?',text:"The next 4 questions are separate events. Read each one on its own."},
  Object.assign(MI('alerts',4)||{},{img:'boxfell'}),BQ('incidents-f01'),
  teachS('u-report',1,2,2),
  ...workedSteps('u-report').map((s,i)=>i===1?Object.assign(s,{img:'chairfell'}):s),
- BQ('incidents-02'),BQ('incidents-11'),
+ BQ('incidents-11'),
  {type:'story',time:'New situation',title:'At the front desk',text:"Not every incident is a box or a cord."},
  BQ('incidents-09')];
 
@@ -246,6 +253,7 @@ const L36=()=>{const S6=QB['incidents-f02']?QB['incidents-f02'].order.steps:[]; 
  {type:'model',kicker:'Demonstrate',title:'A cut during setup, start to finish',text:"Tuesday, 8:40 AM. Setting up a workshop, a colleague trips over a stack of boxes and cuts her forearm on a table edge. Here's the full timeline.",
   steps:S6.map((t,k)=>({img:'l36demo'+(k+1),act:escR(t),cue:cues[k]||''}))},
  teachS('u-report',2,1,2),teachS('u-report',3,2,2),
+ YT('Workshop setup','A cut arm',"You're setting up a workshop when a colleague trips over a stack of boxes and cuts her arm. The first 2 questions are about her. The others are separate events."),
  QF('incidents-f02',[0,1],{img:'cutarm'}),
  BQ('incidents-31'),BQ('incidents-32'),
  {type:'story',time:'New situation',title:'At a North Campus meeting',text:"You're in a North Campus building, not ESQ, when a colleague collapses."},
@@ -253,14 +261,14 @@ const L36=()=>{const S6=QB['incidents-f02']?QB['incidents-f02'].order.steps:[]; 
 
 /* ---------- Unit 4 · With your team ---------- */
 const L41=()=>[ // behaviour modelling
- UST('u-care'),
  teachS('u-care',0,1,2),teachS('u-care',1,2,2),
- {type:'convo',title:'How Lee stops it',text:"Same scene, another office. Lee sees a colleague about to stand on a wheeled chair.",
+ {type:'convo',title:'How Lee stops it',text:"Lee sees a colleague about to stand on a wheeled chair.",
   lines:[{who:'Lee',me:1,say:'"Hang on a sec, that chair could roll out from under you."',note:'Stops it now, kindly, before anyone gets hurt.'},
    {who:'Colleague',say:'"It\'s fine, it\'s just one box."'},
    {who:'Lee',me:1,say:'"Let me grab a step stool. I\'ll hold it while you reach."',note:'Offers the right tool instead of a lecture.'},
    {who:'Lee',me:1,say:'"Should we move those boxes to a lower shelf, so nobody has to reach up there?"',note:'Fixes the hazard, so it doesn\'t come back.'}],
   cue:'See it, stop it, fix it. Kind, quick and practical, and no title needed.'},
+ YTS(UST('u-care')),
  BQ('care-05'),
  {type:'compare',title:'Easy to miss, or easy to help?',
   a:{k:'Easy to miss',bad:1,h:'"Someone else will say something"',pts:['Notices the hazard and moves on','Assumes HSE or a manager knows','The hazard is still there tomorrow']},
@@ -281,6 +289,7 @@ const L42=()=>[ // Observe → Interpret → Respond
   a:{k:'Asks them to fit in',bad:1,h:'"Just get a soda"',pts:['Treats the difference as their problem','They have to hide part of who they are','They may not feel accepted or respected']},
   b:{k:'Changes the arrangement',h:'"Let\'s mix it up"',pts:['Thanks them for saying so','Adjusts the plan so everyone can come','Everyone is respected for who they are']},
   cue:"Everyone should feel accepted and respected for who they are."},
+ YT('This month','On your team',"Small plans and comments can leave someone out. Each question is a separate moment with your team."),
  BQ('care-22'),BQ('care-23'),BQ('care-21'),
  CH({type:'dialogue',tag:'Repair it',img:'pubtable',q:'Your team has a Friday social after work. Last month, when someone suggested trying a new place, you said, "Let\'s just keep it at the pub, everyone likes it." Since then, two teammates haven\'t come once. What do you say at the next team meeting?',
   opts:[{t:'"I think our Friday spot leaves some people out. Could we rotate where we go?"',ok:1,fb:'Employees are diverse in faith and culture.'},
@@ -295,8 +304,7 @@ const L43=()=>[ // case comparison
   a:{k:'An acting lead is named',h:'A colleague is covering today',pts:['That colleague directs your work today','So they are your supervisor for safety','Raise the swaying shelf with them now']},
   b:{k:"No one said who's covering",h:"You're not sure who to ask",pts:['Ask: "Who\'s in charge today?"',"Don't wait for your manager to come back","Unsafe in the meantime? Don't start the task"]},
   cue:"Your supervisor is whoever directs your work today, whatever their title."},
- {type:'story',time:'New situations',title:'Other tasks, other days',text:"The next 3 questions are separate situations. The first one is about a heavy filing cabinet."},
- ...workedSteps('u-rights').map((s,i)=>i===0?Object.assign(s,{text:"Your manager is away and a colleague is acting lead. They ask you to move a heavy filing cabinet on your own. You've never done it, and there's no dolly.",steps:s.steps.map(x=>[x[0],x[1].replace('Priya.','The acting lead.')])}):Object.assign(s,{opts:s.opts.map(o=>Object.assign({},o,{t:o.t.replace('Tell Priya what','Tell the acting lead what'),fb:o.fb.replace('Priya is in charge today','The acting lead is in charge today')}))})),
+ ...workedSteps('u-rights').flatMap((s,i)=>i===0?[Object.assign(s,{text:"Your manager is away and a colleague is acting lead. They ask you to move a heavy filing cabinet on your own. You've never done it, and there's no dolly.",steps:s.steps.map(x=>[x[0],x[1].replace('Priya.','The acting lead.')])}),YT('Your manager is away','The heavy cabinet',"The acting lead is waiting for you to move the filing cabinet. The first question is about that. The others are separate situations.")]:[Object.assign(s,{opts:s.opts.map(o=>Object.assign({},o,{t:o.t.replace('Tell Priya what','Tell the acting lead what'),fb:o.fb.replace('Priya is in charge today','The acting lead is in charge today')}))})]),
  BQ('rights-01'),BQ('rights-12'),
  {type:'story',time:'New situation',title:'Now you direct the work',text:"Your manager asks you to lead a small project team for six months."},
  BQ('rights-30'),BQ('rights-11')];
@@ -310,13 +318,13 @@ const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const 
   a:{k:'Raise it and fix it together',h:'An unfamiliar task, no dolly',pts:['Not a serious, immediate threat yet','Ask for the right equipment and a competent worker','Work with your supervisor to make it safe']},
   b:{k:'Refuse',h:'A shelf that sways under you',pts:['A fall could seriously hurt you, right now',"You tried to make it safe with your supervisor and couldn't",'Confirm the refusal, then call 780-492-5555']},
   cue:"Refusal is for work you reasonably believe is a serious and immediate threat, after you've tried to make it safe with your supervisor."},
+ YT('In the storage room','The swaying shelf',"A coworker asks you to climb a storage shelving unit that sways when you touch it. You believe a fall could seriously hurt you."),
  QF('rights-f01',[0,1],{img:'swayshelf'}),
  BQ('rights-06'),BQ('rights-07'),BQ('rights-08')];};
 
 const L45=()=>[ // Observe → Interpret → Respond, with repair
- UST('u-psych'),
  teachS('u-psych',0,1,1),
- {type:'convo',title:'Another meeting, another way',text:"A different team, a similar moment. A new coordinator spots a problem in the report on screen.",
+ {type:'convo',title:'How a lead responds',text:"A new coordinator spots a problem in the report on screen.",
   lines:[{who:'New coordinator',say:'"Sorry, I think the totals in row 4 might be off?"'},
    {who:'Lead',me:1,say:'"Good catch, thank you. Can you show us?"',note:'Thanks her first, in front of the group.'},
    {who:'New coordinator',say:'"Row 4 still counts the cancelled sessions."'},
@@ -326,6 +334,7 @@ const L45=()=>[ // Observe → Interpret → Respond, with repair
   a:{k:'Thanked and acted on',h:'"Good catch, thank you"',pts:['The error gets fixed','People can raise concerns without fear','Others learn it\'s safe to raise things']},
   b:{k:'Dismissed',bad:1,h:'A sigh, then "Moving on"',pts:['The error stays in the report','Where trust is broken, mistakes stay hidden','Conflicts can escalate']},
   cue:"Where trust is broken, mistakes stay hidden."},
+ YTS(UST('u-psych')),
  BQ('psych-15'),
  {type:'story',time:'New situations',title:'Other conversations',text:"The next 4 questions are separate situations. Read each one on its own."},
  Object.assign(BQ('psych-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
@@ -347,6 +356,7 @@ const L46=()=>[ // compare vague vs specific, then revise
    {who:'Lead',say:'"A draft by the 15th is perfect. We\'ll polish it together."'},
    {who:'You',me:1,say:'"Great. And how does it fit the team\'s goals this term?"',note:'Connects the task to the bigger picture.'}],
   cue:"Too much work and unclear expectations are workplace stressors. Ask early, and be specific."},
+ YT('After the kickoff','A new module',"A project kickoff just ended, and you have part of a new onboarding module to do. The first question starts there. The others are separate situations."),
  BQ('psych-24'),BQ('psych-36'),
  CH({type:'dialogue',tag:'Revise it',img:'draftmsg',q:'You drafted this message to your lead: "I can\'t keep up with everything." Which version would you send instead?',
   opts:[{t:'"I have three deadlines this week and time for two. Could the usage report move to next week?"',ok:1,fb:'Agree on priorities, and check that the tasks fit the time available.'},
@@ -360,6 +370,7 @@ const L47=()=>[ // contrasting interpersonal cases
   a:{k:'Specific',h:'"Sorting the shared drive saved me an hour today."',pts:['Names what they did','Says why it mattered','Comes soon after']},
   b:{k:'Generic',bad:1,h:'"Thanks for everything!"',pts:['Doesn\'t name what they did',"Doesn't say what helped",'Not tied to a specific effort']},
   cue:"Recognize effort specifically and promptly, even on work that gets shelved."},
+ YT('This morning','The shared drive',"You found what you needed in seconds, because Aisha sorted the shared drive. The first question starts there. The others are separate situations."),
  BQ('psych-31'),BQ('psych-11'),
  {type:'compare',title:'Different needs, different doors',
   a:{k:'A colleague is struggling',h:'"I\'ve been having a hard few weeks."',pts:['Listen, and thank them for telling you','Point them to EFAP Immediate Resources','Respect their privacy']},
@@ -369,13 +380,13 @@ const L47=()=>[ // contrasting interpersonal cases
 
 /* ---------- Unit 5 · End of day ---------- */
 const L51=()=>[ // scenario planning + decision branch
- MI('late',0),
  {type:'model',kicker:'Watch the plan',title:'Plan the evening before it starts',text:"Before a late night alone, an experienced colleague does five things.",
   steps:[{img:'l51demo1',act:'Tells Security their name, exact location, phone number and when they\'ll leave.',cue:"Call 780-428-1541, sign the After-Hours Logbook, or email ESQ Security."},
    {img:'l51demo2',act:"Tells their supervisor they're working alone tonight.",cue:"Working alone is a hazard, so your supervisor should know."},
    {img:'l51demo3',act:'If plans change, calls Security to update the time.',cue:"Tell Security whenever your plans change."},
    {img:'l51demo4',act:'Books a Safe Walk through Security for the walk to the car.',cue:"It's a free escort within two blocks. Book about an hour ahead if you can."},
    {img:'l51demo5',act:"If the alarm sounds, gets out, then tells Security they're out.",cue:"Otherwise responders may search the building for you."}]},
+ YTS(MI('late',0)),
  MI('late',1),MI('late',2),MI('late',3),MI('late',4),
  {type:'story',time:'New situations',title:'Other evenings',text:"The next 5 questions are separate events on different evenings."},
  {type:'compare',title:'Down the hall, or in your space?',
@@ -387,13 +398,13 @@ const L51=()=>[ // scenario planning + decision branch
  BQ('late-03')];
 
 const L52=()=>[ // Compare → Explain → Transfer
- MI('downtown',0),
  teachS('downtown',0,1,2),
  {type:'compare',title:'Inside the doors, or outside?',
   a:{k:'Inside ESQ',h:'Security has authority here',pts:['Emergency: 911, then ESQ Security','Not urgent: ESQ Security, 780-428-1541','Afterwards: a U of A incident report']},
   b:{k:'Sidewalks, roads and the LRT',h:'City jurisdiction',pts:['Emergency: 911','Not urgent: start with ESQ Security, unless there\'s a direct line','Someone intoxicated: 211, press 3','On the LRT: ETS Transit Watch, 780-442-4900']},
   cue:"Is someone in danger right now? Call 911, wherever you are. If not, start with ESQ Security, unless there's a direct line. Outside the doors, police or ETS may take over."},
  teachS('downtown',1,2,2),
+ YTS(MI('downtown',0)),
  Object.assign(MI('downtown',1)||{},{img:'l52overdose'}),Object.assign(MI('downtown',2)||{},{img:'l52intox'}),Object.assign(MI('downtown',3)||{},{img:'l52panhandle'}),Object.assign(MI('downtown',4)||{},{img:'l52tailgate'}),Object.assign(MI('downtown',5)||{},{img:'l52bikes'}),Object.assign(MI('alerts',5)||{},{img:'l52lrt'}),Object.assign(MI('downtown',6)||{},{img:'l52police'}), // Laura's pictures for the questions written into Lesson 5.2 (Dec 2026)
  BQ('downtown-f01'),BQ('downtown-05'),
  MSN(['safewalk'])];

@@ -111,7 +111,7 @@ QIMG.mobq1=['img/mobq1.webp','A colleague on crutches stands between a closed st
 QIMG.grab=['img/l11-demo-1.webp','Under a flashing red alarm light, Monica stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk.'];
 const MS=(m,img)=>{const s=MBY(m).steps.find(x=>x.img===img); return s?Object.assign({},s):null;};
 const teachS=(src,k,n,of)=>({type:'teach',c:LEARN[src][k],vkey:src+'-'+k,n,of});
-const bridgeS=(n,titles)=>({type:'bridge',nq:n,titles});
+const bridgeS=(n,titles,s)=>({type:'bridge',nq:n,titles,s}); // s: the situation the practice opens with {time,title,text,alarm}
 const BQ=id=>QB[id]?toItem(QB[id]):null;
 const EVAC=["Grab keys, wallet and coat","Go to the nearest stairwell","If the door beeps and stays shut, hold the push bar 15 seconds","Exit at the main floor","Meet at the upper LRT platform","Wait for the All Clear"];
 const FIRE=["Leave the area and warn people nearby","Close the door behind you","Pull the nearest fire alarm","Call 911 with the address and the fire's location","Evacuate by the stairs"];
@@ -125,21 +125,22 @@ const L11=()=>[
    {img:'l11demo6',act:"Waits for the All Clear sign and the PA announcement before going back in.",cue:"A quiet alarm doesn't mean it's safe. Floor Wardens wear red caps and vests. She tells one if someone may still be inside."}],
   more:LEARN.evac[1].x.concat(LEARN.evac[2].x)},
  {type:'fade',img:'alarm',q:"Your turn, with help. Finish Kim's route.",items:EVAC,given:[0,1],fb:"Desk to All Clear in six steps. Doors that open right away don't need the 15 seconds."},
- bridgeS(5,['Stairs, not elevators','Door stays shut? Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear']),
- {type:'story',alarm:1,simg:['img/escalator-faster.webp','In a building lobby, a hurried colleague points toward the escalators while the colleague beside him looks unsure.'],time:'Thursday · 10:20 AM',title:'A different morning',text:"Now it's you. You're with two colleagues when the alarm sounds, and things don't go to plan. You'll make four decisions, from the first moment until it's safe to go back in."},
+ bridgeS(5,['Stairs, not elevators','Door stays shut? Hold the bar 15 seconds','Main floor exit','Upper LRT platform','Wait for the All Clear'],
+  {alarm:1,time:'Thursday · 10:20 AM',title:'A different morning',text:"You're with two colleagues when the alarm sounds, and things don't go to plan. You'll make four decisions, from the first moment until it's safe to go back in."}),
  MS('evac','escalator'),MS('evac','smokestair'),MS('evac','missing'),MS('evac','quiet'),
  {type:'order',img:'route3f',q:"New situation: you're in a 3rd-floor meeting room when the alarm sounds. Put your whole route in order, on your own.",items:EVAC,fb:"Same route from anywhere in ESQ. Smoke in your stairwell? Use another one or a crossover section."}];
 const L12=()=>{const mine=S.floor&&PLANS[S.floor]?S.floor:'2', other=mine==='3'?'2':'3';
  const aedList=f=>[{t:FLOORS[f].aed,ok:1},...[...new Set(Object.values(FLOORS).map(x=>x.aed))].filter(a=>a!==FLOORS[f].aed).slice(0,2).map(t=>({t,ok:0}))];
  const steps=[
  {type:'explore',title:'Read the real plan',text:"This is the official emergency procedure plan posted on your floor. Tap each symbol to see where it is. Check another floor too."},
+ {type:'bridge',nq:0,titles:[],s:{time:'By the elevators',title:'The plan on your floor',text:"You stop at the emergency plan posted on your floor. The next questions use it."}},
  MBY('plan').steps.find(s=>s.type==='pairs'),
  {type:'locate',floor:'mine',kind:'exit',q:"Plan for the {floor}. Tap any emergency stairwell.",list:[{t:"A red EXIT sign with an arrow, along the outside walls",ok:1},{t:"An orange striped bar beside a door",ok:0},{t:"The blue wheelchair sign in the middle of the floor",ok:0}],fb:"Red EXIT arrows mark the emergency stairwells, along the outside walls. Know the nearest ones to your desk."},
  {type:'locate',floor:'mine',kind:'wheel',q:"Tap the mobility rescue location on the {floor}.",list:[{t:"The elevator lobby, near the centre of the floor (blue wheelchair sign)",ok:1},{t:"Inside the nearest stairwell",ok:0},{t:"Beside the main floor exit",ok:0}]}];
  if(PLANS[mine].items.some(x=>x[0]==='aed')) steps.push({type:'locate',floor:'mine',kind:'aed',q:"Tap an AED on the {floor}.",list:aedList(mine)});
  else if(PLANS[mine].items.some(x=>x[0]==='noexit')) steps.push({type:'locate',floor:'mine',kind:'noexit',q:"Tap the spot on the {floor} that is NOT a way out during an alarm.",list:[{t:"The red NO EXIT sign: a roll shutter that closes during an alarm",ok:1},{t:"A red EXIT arrow",ok:0},{t:"The blue wheelchair sign",ok:0}]});
  steps.push(MS('plan','deskrow'));
- steps.push({type:'story',simg:['img/faint.webp','In a meeting room with chairs in a half circle, a participant sits bent forward with a hand to their forehead. The person beside them offers a glass of water.'],time:'Wednesday · 1:00 PM',title:'Another floor',text:`You're at a workshop on the ${FLOORS[other].name}, a floor you don't know well. The person beside you feels unwell.`},
+ steps.push({type:'story',simg:['img/faint.webp','In a meeting room with chairs in a half circle, a participant sits bent forward with a hand to their forehead. The person beside them offers a glass of water.'],time:'New situation',title:'Another floor',text:`You're at a workshop on the ${FLOORS[other].name}, a floor you don't know well. The person beside you feels unwell.`},
   {type:'locate',floor:other,kind:'aed',q:"Tap the AED on the {floor} plan.",list:aedList(other),fb:`The red heart with a lightning bolt marks the AED. On the ${FLOORS[other].name}: ${FLOORS[other].aed}. Call 911 first, then ESQ Security, who will bring an AED.`},
   {type:'choice',img:'faint',q:"You're halfway through the workshop. The person beside you leans forward, holds their forehead and says, “I feel faint.” They're awake, breathing normally and talking clearly. What do you do?",opts:shuffle([{t:"Help them lie or sit down, stay with them, and call 911 if they get worse",ok:1,fb:"Feeling faint often passes once someone lies down. Call 911, then ESQ Security, if they pass out, have chest pain or trouble breathing, or don't improve."},{t:"Call 911 right away, then ESQ Security",mid:1,fb:"If you're worried or unsure, calling is always fine. If they pass out, have chest pain or can't breathe well, it's the first thing to do."},{t:"Give them some space and carry on with the workshop",ok:0,fb:"It feels polite, but they could pass out. Someone should stay with them."}])},
   {type:'mission',title:'Now find them for real',text:"The walk makes the plan easier to remember. These take a couple of minutes from your desk.",ids:['stairs','aed']});
@@ -164,7 +165,8 @@ const L13=()=>[
    {t:"The alarm goes quiet after a minute, and someone says it's probably a drill.",bucket:"The alarm is sounding: evacuate",fb:"Drills are random. Treat every alarm as real and wait outside for the All Clear."}]},
  {type:'fade',img:'firebin',q:"Your turn, with help. Finish Jae's response.",items:FIRE,given:[0],fb:"Leave and warn, close the door, pull the alarm, call 911, evacuate."},
  teachS('fire',0,1,2),teachS('fire',2,2,2),
- bridgeS(4,['Found it? Alarm and 911','Heard it? Get out','Extinguisher only if trained and safe']),
+ bridgeS(4,['Found it? Alarm and 911','Heard it? Get out','Extinguisher only if trained and safe'],
+  {time:'By the copy room',title:'A small fire',text:"You find a small fire in a recycling bin. The first question starts there. The others are separate situations."}),
  MS('fire','extinguisher'),MS('fire','gear'),MS('fire','helpstation'),
  {type:'order',img:'kitchfire',q:"New situation, on your own: you smell smoke and see flames in the kitchenette. Put your response in order.",items:FIRE,fb:"Same five moves wherever you find a fire in ESQ."}];
 const L14=()=>[
@@ -173,7 +175,8 @@ const L14=()=>[
    {img:'mob2',act:"The Floor Warden assigns her two helpers, and Security is told.",cue:"Security can then brief the fire department when it arrives."},
    {img:'mob3',act:"The alarm sounds. Her two helpers go to her, and together they go to the elevator lobby on her floor.",cue:"The elevator lobby, marked with the blue wheelchair sign, is the designated area on every floor. Elevators aren't used to evacuate."},
    {img:'mob4',act:"They wait there until emergency responders arrive or Security gives the All Clear.",cue:"Responders come to the elevator lobby. Helpers never take her down the stairs."}]},
- bridgeS(4,['Tell your manager or Floor Warden','Two helpers','Elevator lobby, then wait']),
+ bridgeS(4,['Tell your manager or Floor Warden','Two helpers','Elevator lobby, then wait'],
+  {time:'On your floor',title:'Priya is on crutches',text:"Your colleague Priya sprained an ankle and will be on crutches for six weeks. The first 3 questions are about her. The last one is about you, alone on a late evening."}),
  Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[0],{img:'mobq1'}), Object.assign({},MBY('mobility').steps.filter(s=>s.type==='choice')[1],{img:'mobq2'}),
  Object.assign(BQ('mobility-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
  MS('mobility','alone')];
