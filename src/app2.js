@@ -1,4 +1,4 @@
-/* ===== part 2: curriculum (5 units, 26 lessons + final) ===== */
+/* ===== part 2: curriculum (5 units, 23 lessons + final) ===== */
 Object.assign(VIS,UVIS());
 Object.keys(ULES).forEach(id=>{LEARN[id]=ULES[id].cards.map(c=>({i:ULES[id].icon,t:c.t,p:c.p,x:c.x}));});
 LEARN.hidden=[
