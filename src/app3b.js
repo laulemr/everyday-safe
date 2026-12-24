@@ -118,7 +118,7 @@ const FIRE=["Leave the area and warn people nearby","Close the door behind you",
 const L11=()=>[
  {type:'model',kicker:'Demonstrate',title:'Monica gets out: desk to All Clear',text:"Tuesday, 2:47 PM. Monica is on a call when the strobes flash. Watch what she does, and the cue behind each move.",
   steps:[{img:'l11demo1',act:"Ends her call and grabs her keys, wallet, coat and good shoes.",cue:"At ESQ, an alarm means everyone leaves. Drills are random, so treat every alarm as real. She may be outside a while in Edmonton weather."},
-   {img:'l11demo2',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators return to the main floor and stop. ESQ has 8 emergency stairwells."},
+   {img:'l11demo2',act:"Heads to the nearest emergency stairwell, not the elevator or escalator, and closes the stairwell door behind her.",cue:"Elevators go to the main floor, and their touch pads go blank. ESQ has 8 emergency stairwells."},
    {img:'l11demo3',act:"The stairwell door beeps but stays shut. She keeps holding the push bar for 15 seconds.",cue:"The delay is built in. The beeping is normal."},
    {img:'l11demo4',act:"Leaves at the main floor exit, not the concourse.",cue:"Shutters close the LRT entrance and the pedway during an alarm. If the exit is locked, she pulls the blue pull station."},
    {img:'l11demo5',act:"Walks to the muster point: the upper platform of the Bay/Enterprise Square LRT station.",cue:"Exit doors have to stay clear. She uses the 103 Street entrance to the station."},

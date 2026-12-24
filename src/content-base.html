@@ -888,7 +888,7 @@ const M=[
   {t:"Calls 911 automatically",fb:"It connects to the Security desk, which can call for help."}]},
  {type:'choice',img:'vent',q:"When the alarm sounds, why does the building's ventilation shut off?",opts:[
   {t:"To stop smoke spreading between floors",ok:1,fb:"At the same time, smoke exhaust fans pull smoke out of the building."},
-  {t:"To save power for the elevators",fb:"Elevators return to the main floor and stop during an alarm. Ventilation shuts off to contain smoke."}]}
+  {t:"To save power for the elevators",fb:"During an alarm, elevators go to the main floor and their touch pads go blank. Ventilation shuts off to contain smoke."}]}
  ],recap:()=>["Leave, close the door, pull the alarm, call 911, evacuate.","Use an extinguisher only if it's small, safe and you're trained.",`Your nearest help station: ${F().help}.`]},
 {id:'evac',icon:'stairs',title:'Out by the stairs',blurb:"Seven decisions between your desk and the muster point.",steps:[
  {type:'story',alarm:1,time:'Tuesday · 2:47 PM',title:'The alarm sounds',text:"You're on a call at your desk. Strobes flash and the elevator panels go blank. At ESQ, an alarm means everyone leaves."},
@@ -899,7 +899,7 @@ const M=[
  {type:'choice',img:'escalator',q:"You're near the escalators. One of your colleagues says, “Escalators are faster.” What do you do?",opts:[
   {t:"Take the escalators together",fb:"Never evacuate by elevator or escalator."},
   {t:"Take the nearest emergency stairwell, and take your colleague with you",ok:1,fb:"ESQ has 8 emergency stairwells. Close the stairwell doors behind you."},
-  {t:"Wait for an elevator",fb:"Elevators return to the main floor and stop. Only people who need help on stairs wait at the elevators."}]},
+  {t:"Wait for an elevator",fb:"Elevators go to the main floor, and their touch pads go blank. Take the stairs, not the elevator."}]},
  {type:'choice',img:'pushbar',q:"You push the bar on the stairwell door. It beeps, but stays shut.",opts:[
   {t:"Keep holding the bar for 15 seconds",ok:1,fb:"The delay is built in, and the beeping is normal."},
   {t:"Try a different stairwell",fb:"This door will open. Hold the bar for 15 seconds."},
@@ -918,7 +918,7 @@ const M=[
  {type:'choice',img:'smokestair',q:"You reach the nearest stairwell, but smoke is filling it. What do you do?",opts:[
   {t:"Use another stairwell or a crossover section, and close the door behind you",ok:1,fb:"Six of ESQ's 8 stairwells have crossover sections, in case one is blocked by smoke or debris."},
   {t:"Cover your mouth and keep going down, since it's the shortest way",fb:"Don't go through smoke. Use another stairwell or a crossover section."},
-  {t:"Take the elevator instead",fb:"Elevators return to the main floor and stop during an alarm."}]},
+  {t:"Take the elevator instead",fb:"During an alarm, elevators go to the main floor and their touch pads go blank."}]},
  {type:'choice',img:'missing',q:"At the muster point, you realize a colleague who was in the washroom isn't there.",opts:[
   {t:"Tell your Floor Warden or Security right away",ok:1,fb:"Floor Wardens report to Security at the 103 Street south entrance on anyone who may still be inside."},
   {t:"Go back in to find them",fb:"Nobody goes back in until the All Clear."}, {t:"Text them, and wait for a reply before telling anyone",fb:"Tell your Floor Warden or Security right away."}]},
@@ -951,7 +951,7 @@ const M=[
   {t:"Her teammates, so someone can help her on the day",fb:"Her manager or the Floor Warden makes sure two helpers are assigned ahead of time."}]},
  {type:'choice',img:'lobby',q:"The alarm sounds. What does Priya do?",opts:[
   {t:"Take the stairs slowly, holding the rail",fb:"People who need help on stairs don't evacuate down them on their own. They wait in the elevator lobby for emergency responders."},
-  {t:"Take the elevator down",fb:"Elevators go to the main floor and stop during an alarm. They aren't used to evacuate."},
+  {t:"Take the elevator down",fb:"During an alarm, elevators go to the main floor and their touch pads go blank. They aren't used to evacuate."},
   {t:"Wait for her two helpers, then go with them to the elevator lobby on her floor",ok:1,fb:"She ends her call and grabs her keys, wallet and coat while she waits. The elevator lobby is the designated area on every floor, and emergency responders come to her there."}]},
  {type:'choice',img:'crutches',q:"You're one of Priya's two helpers. The alarm sounds. What do you do?",opts:[
   {t:"Go to Priya, then go with her to the elevator lobby and wait there together",ok:1,fb:"Helpers stay with her in the elevator lobby until emergency responders arrive or Security gives the All Clear."},
