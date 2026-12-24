@@ -235,7 +235,7 @@ const L34=()=>[ // guided software walkthrough
 const L35=()=>[ // contrasting cases
  teachS('u-report',0,1,2),
  {type:'compare',title:'Nobody got hurt. Report it anyway?',
-  a:{k:'Near miss',h:'A box lands where you just stood',pts:['Nobody hurt, nothing damaged','It could have hurt someone, so it is an incident','Tell your supervisor and report it the same day']},
+  a:{k:'Near miss',h:'A box lands where you just stood',pts:['Nobody hurt, nothing damaged','It could have hurt someone, so it is an incident','Tell your supervisor and report it']},
   b:{k:'Damage, no injury',h:'A coat rack tips and cracks a monitor',pts:['Nobody hurt, but something is damaged','Tell your supervisor','Report it on the U of A incident form']},
   cue:"Don't ask \"Was anyone hurt?\" Ask \"Could it have hurt someone, or did it damage something?\" If yes, report it."},
  YTS(UST('u-report'),["Near misses count","Tell your supervisor","Report it, even if nobody was hurt"]),
@@ -309,7 +309,7 @@ const L43=()=>[ // case comparison
  {type:'story',time:'New situation',title:'Now you direct the work',text:"Your manager asks you to lead a small project team for six months."},
  BQ('rights-30'),BQ('rights-11')];
 
-const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const cues=["Most unsafe tasks get fixed here. Refusing is a last resort.","Say it clearly, so you both know the refusal process has started.","HSE helps you and your supervisor through it.","Refusing in good faith is protected.","You know what changed before the work goes ahead.","You can still escalate if the danger remains."];
+const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const cues=["Work together to fix it first. Refusing is a last resort.","Say it clearly, so you both know the refusal process has started.","HSE helps you and your supervisor through it.","You can't be threatened with discipline for it either.","You get this report unless the danger is fixed immediately.","You can still escalate if the danger remains."];
  return [
  {type:'model',kicker:'Demonstrate',title:'The swaying shelf: refusing, step by step',text:"A coworker asks you to climb a storage shelving unit that sways when you touch it. A fall could seriously hurt you. Here's the approved process.",
   steps:S4.map((t,k)=>({img:'l44demo'+(k+1),act:escR(t),cue:cues[k]||''})),note:"Never do work you believe is a serious and immediate threat, not even \"just quickly\" while someone holds it steady."},
@@ -385,7 +385,7 @@ const L51=()=>[ // scenario planning + decision branch
    {img:'l51demo2',act:"Tells their supervisor they're working alone tonight.",cue:"Working alone is a hazard, so your supervisor should know."},
    {img:'l51demo3',act:'If plans change, calls Security to update the time.',cue:"Tell Security whenever your plans change."},
    {img:'l51demo4',act:'Books a Safe Walk through Security for the walk to the car.',cue:"It's a free escort within two blocks. Book about an hour ahead if you can."},
-   {img:'l51demo5',act:"If the alarm sounds, gets out, then tells Security they're out.",cue:"Otherwise responders may search the building for you."}]},
+   {img:'l51demo5',act:"If the alarm sounds, gets out, then tells Security they're out.",cue:"Otherwise responders will assume you're still inside and need help."}]},
  YTS(MI('late',0),["Check in with Security","Tell your supervisor","Plans change? Call Security","After an alarm, tell Security you're out"]),
  MI('late',1),MI('late',2),MI('late',3),MI('late',4),
  {type:'story',time:'New situations',title:'Other evenings',text:"The next 5 questions are separate events on different evenings."},
