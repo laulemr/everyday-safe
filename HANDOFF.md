@@ -832,3 +832,7 @@ She is going through the rows that are partly stated, apply a general rule, disa
 
 ## Home layout (December 23, 2026)
 - From 700px wide: the greeting spans the full width, with Your building, Up next and This week in one row under it. The cards wrap when there is no room and stretch when there are only two. "Your next step" takes its own full row. Phones keep one column. Styles are in head.html, under "Home, tablet and desktop".
+
+## Rise 360 package
+
+`python3 build_rise.py` (after `build.py`) writes `dist/everyday-safe-rise.zip` for a Rise code block (Code > Upload project). `index.html` is a fixed-height frame around `app.html`, the whole app with its fonts; pictures are in `img/`. The app's own SCORM connection is off in this package because Rise reports to the LMS. The block sends Rise's `complete` message when the final challenge is passed (80% or more). Rise does not receive scores or lesson progress, and progress is kept in the learner's browser only. Rebuild and upload the ZIP again after each change to the app.
