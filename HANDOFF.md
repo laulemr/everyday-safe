@@ -838,4 +838,4 @@ She is going through the rows that are partly stated, apply a general rule, disa
 
 ## What can happen (2026-12-24)
 
-24 questions show a "What can happen" card under the feedback, for right and wrong answers. Each line is a result stated in a source document: 13 from official texts and transcriptions, 11 from the Psychologically Safe Workplaces summary, which is a paraphrase. The exact quotes are in the Trace sheet. Bank questions carry the line in `con` (data/bank.json); lesson questions carry `con` in the step. Only add one when a source states the result, and don't repeat the feedback.
+24 questions show a "What can happen" card under the feedback, for right and wrong answers. Each line is a result stated in a source document: 12 from official texts and transcriptions, 12 from the Psychologically Safe Workplaces summary, which is a paraphrase. The exact quotes are in the Trace sheet. Bank questions carry the line in `con` (data/bank.json); lesson questions carry `con` in the step. Only add one when a source states the result, and don't repeat the feedback.
