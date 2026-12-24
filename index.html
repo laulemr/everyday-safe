@@ -663,6 +663,7 @@ h1,h2,h3,.qh,.hero h2,.unit h2{font-family:var(--serif);font-weight:600;letter-s
 
 .cq{border-radius:8px;padding:10px 12px;background:#FFF8D1;display:grid;gap:4px}
 .cq.good{background:#EAF1EC}
+.cq.con{background:#fff;border:1px solid #CCCCCC;border-left:5px solid #275D38}
 .cq .lab{font-size:14.5px;font-weight:700;color:#2B292A}
 .cq.good .lab{color:#275D38}
 .cq .why,.fb .why{font-size:15.5px;color:var(--muted)}
@@ -1440,7 +1441,7 @@ const M=[
   {t:"Tell them firmly to calm down",fb:"If you feel unsafe, call ESQ Security and use the safety phrase."},
   {t:"Call Security at 780-428-1541 and use the safety phrase",ok:1,fb:"The phrase is for when asking for help openly could raise suspicion or make things worse."},
   {t:"Message your team chat for help",fb:"Call ESQ Security. They send an officer right away."}]},
- {type:'order',img:'buildcall',q:"Build your call to Security. Two tiles don't belong.",items:["“Can you bring me a coffee?”","“I'm in 2-334…”","“…by the printers at the back.”"],extra:["“There's a threatening person here.”","“Hi, it's me from OD!”"],fb:"Phrase first, then your suite, then details only if you can give them safely."},
+ {type:'order',con:"When Security hears the phrase first, they know what's happening and write down what you say next.",img:'buildcall',q:"Build your call to Security. Two tiles don't belong.",items:["“Can you bring me a coffee?”","“I'm in 2-334…”","“…by the printers at the back.”"],extra:["“There's a threatening person here.”","“Hi, it's me from OD!”"],fb:"Phrase first, then your suite, then details only if you can give them safely."},
  {type:'choice',img:'sechears',q:"What does Security do when they hear the phrase?",opts:[
   {t:"Call you back to confirm",fb:"Security doesn't need to call back. When they hear the phrase, they send an officer right away."},
   {t:"Send an officer right away and put other staff on standby",ok:1,fb:"That's why your suite number matters most."},
@@ -1464,7 +1465,7 @@ const M=[
  ],recap:()=>["911 first, and stay on the line.","Then call ESQ Security: 780-428-1541.",`Your nearest AED: ${F().aed}.`]},
 {id:'late',icon:'moon',title:'Working late',blurb:"Check in, get out, get home safely.",steps:[
  {type:'story',time:'Thursday · 5:40 PM',title:'Deadline tomorrow',text:"Your report is due in the morning. You'll be at your desk until about 9 PM."},
- {type:'multi',img:'evening',q:"Which of these check you in with Security?",opts:[
+ {type:'multi',con:"Without a check-in, you could be unaccounted for if the building is evacuated after hours.",img:'evening',q:"Which of these check you in with Security?",opts:[
   {t:"Sign the After-Hours Logbook at the Security desk",ok:1,fb:"It's at the Security desk."},{t:"Call the Security desk: 780-428-1541",ok:1,fb:"The desk is open 24 hours."},{t:"Email ESQ Security",ok:1,fb:"Include where you are and when you'll leave."},{t:"Tell a coworker who's staying late",fb:"Check in with ESQ Security."}],
   fb:"Any of the three official ways works. Working alone? Tell your supervisor too."},
  {type:'choice',img:'checkin',q:"What do you tell Security?",opts:[
@@ -1476,7 +1477,7 @@ const M=[
  {type:'choice',img:'car',q:"9:05 PM. It's dark and your car is a block away.",opts:[
   {t:"Ask Security for a Safe Walk",ok:1,fb:"It's free within two blocks of ESQ. Call 780-428-1541 or visit the desk, ideally an hour ahead."},
   {t:"Stay on the phone with a friend while you walk",mid:1,fb:"With Safe Walk, someone is there with you."}, {t:"Wait inside until more people are leaving",fb:"Call Security for a Safe Walk."}]},
- {type:'choice',img:'doors',q:"7:30 PM. Someone you don't recognize is trying office doors down the hall.",opts:[
+ {type:'choice',con:"Your call can help reduce crime at ESQ.",img:'doors',q:"7:30 PM. Someone you don't recognize is trying office doors down the hall.",opts:[
   {t:"Ask them what they're looking for",fb:"A friendly question is fine when someone just looks lost. Trying several doors is a warning sign, so keep your distance and let Security ask."}, {t:"Lock your own door and keep working",fb:"Call Security too."},
   {t:"Stay at a distance and call Security at 780-428-1541",ok:1,fb:"Trying several doors is a listed warning sign. Security can check safely."}]},
  {type:'choice',img:'stranger',q:"A stranger walks into your suite, won't say why they're there, and won't leave.",opts:[
@@ -1557,7 +1558,7 @@ const M=[
   {t:"There's an active emergency",fb:"Emergencies show as a full-screen message."},
   {t:"Your computer can't reach the Alertus server. Log an IST ticket",ok:1,fb:"It's often caused by Wi-Fi (UWS), not being on the VPN, or the wrong VPN setting. Alertus works only on U of A computers on the wired network."},
   {t:"Alertus is updating. It will clear on its own",fb:"A red X means your computer can't reach the Alertus server, so you won't get alerts until it's fixed. Log an IST ticket."}]},
- {type:'choice',img:'nearmiss',q:"A box slides off a shelf and lands where you were standing a second ago. Nobody's hurt.",opts:[
+ {type:'choice',con:"Reports show the U of A where the trends are, which helps prevent similar incidents.",img:'nearmiss',q:"A box slides off a shelf and lands where you were standing a second ago. Nobody's hurt.",opts:[
   {t:"No need to report it",fb:"A close call is a near miss, and the U of A tracks those too."}, {t:"Move the box to a lower shelf and carry on",fb:"A near miss is reported too."},
   {t:"Submit a U of A incident report as a near miss, and tell your supervisor",ok:1,fb:"Report it even if nobody was hurt and nothing was damaged."}]},
  {type:'choice',img:'lrt',q:"Someone is harassing riders on the LRT platform under ESQ.",opts:[
@@ -1612,7 +1613,7 @@ const LEARN={
  coffee:[
   {i:'coffee',t:'The safety phrase',p:["Call Security: <b>780-428-1541</b>.","Say <b>“Can you bring me a coffee?”</b> then your <b>suite</b>.","An officer comes <b>right away</b>."],x:["Add more detail only if you can without raising suspicion.","Security also puts other officers on standby."]},
   {i:'shield',t:'If someone turns threatening',p:["<b>Don't confront.</b> Get to a safe place.","Warn others. <b>Lock and block</b> the door.","Call <b>911</b>, then Security."]},
-  {i:'x',t:'Possible gunfire',p:["<b>Get out</b> if you can. Tell others to come with you <b>as you go</b>.","Can't? <b>Hide</b>: lock, block, lights off, silent.","<b>Fight</b> only as a last resort."],x:["Leave your things.","Leaving belongings is different from a fire alarm, when you grab your keys and coat.","Once you're safe, call 911."]}],
+  {i:'x',t:'Possible gunfire',p:["<b>Get out</b> if you can. <b>Warn others</b>, but don't wait for them.","Can't? <b>Hide</b>: lock, block, lights off, silent.","<b>Fight</b> only as a last resort."],x:["Leave your things.","Leaving belongings is different from a fire alarm, when you grab your keys and coat.","Once you're safe, call 911."]}],
  medical:[
   {i:'phone',t:'Call 911 first',p:["Ask for an <b>ambulance</b>.","Give <b>10230 Jasper Ave</b> (between 102 and 103 St), your <b>name, phone</b> and exact location.","Stay on until the <b>dispatcher hangs up</b>."],x:["Also give your unit.","Put the phone on speaker and follow the dispatcher's instructions, including CPR if they tell you to.","Someone nearby? Ask them to call ESQ Security now for the AED."]},
   {i:'heart',t:'Then call Security',p:()=>["Call <b>780-428-1541</b>. They bring <b>first aid and an AED</b>.",`Your nearest AED: <b>${F().aed}</b>.`,"Hazardous or unknown spill, or people feel ill? <b>911</b>, keep people away, then Security."],x:()=>["Security also holds an elevator and meets paramedics at the street.",`First aid kits near you: ${F().aid}.`]}],
@@ -2135,7 +2136,7 @@ const topicName=id=>{const t=BANK&&BANK.topics.find(x=>x.id===id); return t?t.na
 const weekTheme=()=>BANK&&BANK.weeks.length?BANK.weeks[WEEK()%BANK.weeks.length]:null;
 const epiOf=()=>EPIS[WEEK()%EPIS.length];
 
-function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
+function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier}; if(q.con) b.con=escR(q.con); /* "What can happen": a result stated in a source document */
   if(Array.isArray(q.img)&&q.img[0]){QIMG['bank-'+q.id]=q.img; b.img='bank-'+q.id;} // optional question image from bank.json: "img":["img/file.webp","alt text"]
   const f=q.format;
   if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
@@ -2246,7 +2247,7 @@ function resolve(r){const it=PL.q[PL.view]; if(PL.res[PL.view]) return;
   PL.total=PL.q.length; setBar();
   const box=PL.cur.el; const old=$('.fb',box); if(old) old.remove();
   const title=r.title||(ok?'Good call':"There's a stronger move");
-  box.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'no'}" role="status" tabindex="-1"><div class="fbh"><span class="fbi">${ok?ic('check',22,3):'<b aria-hidden="true" style="font:700 22px var(--serif)">!</b>'}</span><div><p class="fbt">${title}</p>${r.sub?`<p class="fbs">${r.sub}</p>`:''}</div></div><div class="fbb">${r.body||''}${!ok&&PL.kind==='lesson'&&(it._n||0)<2?'<p class="muted small">You\'ll get another situation like this before the lesson ends.</p>':''}</div></div>`);
+  box.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'no'}" role="status" tabindex="-1"><div class="fbh"><span class="fbi">${ok?ic('check',22,3):'<b aria-hidden="true" style="font:700 22px var(--serif)">!</b>'}</span><div><p class="fbt">${title}</p>${r.sub?`<p class="fbs">${r.sub}</p>`:''}</div></div><div class="fbb">${r.body||''}${it.con?`<div class="cq con"><p class="lab">What can happen</p><p>${it.con}</p></div>`:''}${!ok&&PL.kind==='lesson'&&(it._n||0)<2?'<p class="muted small">You\'ll get another situation like this before the lesson ends.</p>':''}</div></div>`);
   addReport(box,it); const fb=$('.fb',box); fb.focus({preventScroll:true}); fb.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
   pMain.hidden=false; pMain.disabled=false; pMain.textContent=PL.view>=PL.q.length-1?'Finish':'Next question →'; pPrev.hidden=true; refreshMeta(); saveProg();}
 function addReport(el,it){if(!it||!it.bid) return; const fb=$('.fb',el); if(!fb) return;
@@ -2915,7 +2916,7 @@ const L45=()=>[ // Observe → Interpret → Respond, with repair
  {type:'story',time:'New situations',title:'Other conversations',text:"The next 4 questions are separate situations. Read each one on its own."},
  Object.assign(BQ('psych-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
  BQ('psych-23'),
- CH({type:'dialogue',tag:'Repair it',img:'notnow',q:'In a rushed meeting, a teammate started to raise a concern and you said, "Not now." Afterwards, you realize how it landed. What do you say?',
+ CH({type:'dialogue',tag:'Repair it',con:"When people don't feel safe raising concerns, conflicts can escalate.",img:'notnow',q:'In a rushed meeting, a teammate started to raise a concern and you said, "Not now." Afterwards, you realize how it landed. What do you say?',
   opts:[{t:'"Earlier I cut you off, and that wasn\'t fair. Can you tell me what you noticed?"',ok:1,fb:'People should be able to raise concerns without fear.'},
    {t:"Leave it. She'll bring it up again if it matters.",ok:0,fb:'Where trust is broken, mistakes stay hidden.'},
    {t:'"You know how busy those meetings are. Just email me next time."',ok:0,fb:"People should be able to raise concerns without fear."}]}),
@@ -2934,7 +2935,7 @@ const L46=()=>[ // compare vague vs specific, then revise
   cue:"Too much work and unclear expectations are workplace stressors. Ask early, and be specific."},
  YT('After the kickoff','A new module',"A project kickoff just ended, and you have part of a new onboarding module to do.",["Name the tasks and the time","Agree on priorities","Unsure? Ask"],1),
  BQ('psych-24'),BQ('psych-36'),
- CH({type:'dialogue',tag:'Revise it',img:'draftmsg',q:'You drafted this message to your lead: "I can\'t keep up with everything." Which version would you send instead?',
+ CH({type:'dialogue',tag:'Revise it',con:"When the workload is manageable, people get more done and go home with energy left.",img:'draftmsg',q:'You drafted this message to your lead: "I can\'t keep up with everything." Which version would you send instead?',
   opts:[{t:'"I have three deadlines this week and time for two. Could the usage report move to next week?"',ok:1,fb:'Agree on priorities, and check that the tasks fit the time available.'},
    {t:'"I\'m really overwhelmed lately."',ok:0,fb:'Agree on priorities with your lead.'},
    {t:'Send nothing, and work evenings until it\'s done.',ok:0,fb:'Fatigue is a hazard too. Agree on priorities with your lead.'}]}),

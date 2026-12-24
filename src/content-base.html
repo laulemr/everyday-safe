@@ -968,7 +968,7 @@ const M=[
   {t:"Tell them firmly to calm down",fb:"If you feel unsafe, call ESQ Security and use the safety phrase."},
   {t:"Call Security at 780-428-1541 and use the safety phrase",ok:1,fb:"The phrase is for when asking for help openly could raise suspicion or make things worse."},
   {t:"Message your team chat for help",fb:"Call ESQ Security. They send an officer right away."}]},
- {type:'order',img:'buildcall',q:"Build your call to Security. Two tiles don't belong.",items:["“Can you bring me a coffee?”","“I'm in 2-334…”","“…by the printers at the back.”"],extra:["“There's a threatening person here.”","“Hi, it's me from OD!”"],fb:"Phrase first, then your suite, then details only if you can give them safely."},
+ {type:'order',con:"When Security hears the phrase first, they know what's happening and write down what you say next.",img:'buildcall',q:"Build your call to Security. Two tiles don't belong.",items:["“Can you bring me a coffee?”","“I'm in 2-334…”","“…by the printers at the back.”"],extra:["“There's a threatening person here.”","“Hi, it's me from OD!”"],fb:"Phrase first, then your suite, then details only if you can give them safely."},
  {type:'choice',img:'sechears',q:"What does Security do when they hear the phrase?",opts:[
   {t:"Call you back to confirm",fb:"Security doesn't need to call back. When they hear the phrase, they send an officer right away."},
   {t:"Send an officer right away and put other staff on standby",ok:1,fb:"That's why your suite number matters most."},
@@ -992,7 +992,7 @@ const M=[
  ],recap:()=>["911 first, and stay on the line.","Then call ESQ Security: 780-428-1541.",`Your nearest AED: ${F().aed}.`]},
 {id:'late',icon:'moon',title:'Working late',blurb:"Check in, get out, get home safely.",steps:[
  {type:'story',time:'Thursday · 5:40 PM',title:'Deadline tomorrow',text:"Your report is due in the morning. You'll be at your desk until about 9 PM."},
- {type:'multi',img:'evening',q:"Which of these check you in with Security?",opts:[
+ {type:'multi',con:"Without a check-in, you could be unaccounted for if the building is evacuated after hours.",img:'evening',q:"Which of these check you in with Security?",opts:[
   {t:"Sign the After-Hours Logbook at the Security desk",ok:1,fb:"It's at the Security desk."},{t:"Call the Security desk: 780-428-1541",ok:1,fb:"The desk is open 24 hours."},{t:"Email ESQ Security",ok:1,fb:"Include where you are and when you'll leave."},{t:"Tell a coworker who's staying late",fb:"Check in with ESQ Security."}],
   fb:"Any of the three official ways works. Working alone? Tell your supervisor too."},
  {type:'choice',img:'checkin',q:"What do you tell Security?",opts:[
@@ -1004,7 +1004,7 @@ const M=[
  {type:'choice',img:'car',q:"9:05 PM. It's dark and your car is a block away.",opts:[
   {t:"Ask Security for a Safe Walk",ok:1,fb:"It's free within two blocks of ESQ. Call 780-428-1541 or visit the desk, ideally an hour ahead."},
   {t:"Stay on the phone with a friend while you walk",mid:1,fb:"With Safe Walk, someone is there with you."}, {t:"Wait inside until more people are leaving",fb:"Call Security for a Safe Walk."}]},
- {type:'choice',img:'doors',q:"7:30 PM. Someone you don't recognize is trying office doors down the hall.",opts:[
+ {type:'choice',con:"Your call can help reduce crime at ESQ.",img:'doors',q:"7:30 PM. Someone you don't recognize is trying office doors down the hall.",opts:[
   {t:"Ask them what they're looking for",fb:"A friendly question is fine when someone just looks lost. Trying several doors is a warning sign, so keep your distance and let Security ask."}, {t:"Lock your own door and keep working",fb:"Call Security too."},
   {t:"Stay at a distance and call Security at 780-428-1541",ok:1,fb:"Trying several doors is a listed warning sign. Security can check safely."}]},
  {type:'choice',img:'stranger',q:"A stranger walks into your suite, won't say why they're there, and won't leave.",opts:[
@@ -1085,7 +1085,7 @@ const M=[
   {t:"There's an active emergency",fb:"Emergencies show as a full-screen message."},
   {t:"Your computer can't reach the Alertus server. Log an IST ticket",ok:1,fb:"It's often caused by Wi-Fi (UWS), not being on the VPN, or the wrong VPN setting. Alertus works only on U of A computers on the wired network."},
   {t:"Alertus is updating. It will clear on its own",fb:"A red X means your computer can't reach the Alertus server, so you won't get alerts until it's fixed. Log an IST ticket."}]},
- {type:'choice',img:'nearmiss',q:"A box slides off a shelf and lands where you were standing a second ago. Nobody's hurt.",opts:[
+ {type:'choice',con:"Reports show the U of A where the trends are, which helps prevent similar incidents.",img:'nearmiss',q:"A box slides off a shelf and lands where you were standing a second ago. Nobody's hurt.",opts:[
   {t:"No need to report it",fb:"A close call is a near miss, and the U of A tracks those too."}, {t:"Move the box to a lower shelf and carry on",fb:"A near miss is reported too."},
   {t:"Submit a U of A incident report as a near miss, and tell your supervisor",ok:1,fb:"Report it even if nobody was hurt and nothing was damaged."}]},
  {type:'choice',img:'lrt',q:"Someone is harassing riders on the LRT platform under ESQ.",opts:[
@@ -1155,7 +1155,7 @@ const LEARN={
  coffee:[
   {i:'coffee',t:'The safety phrase',p:["Call Security: <b>780-428-1541</b>.","Say <b>“Can you bring me a coffee?”</b> then your <b>suite</b>.","An officer comes <b>right away</b>."],x:["Add more detail only if you can without raising suspicion.","Security also puts other officers on standby."]},
   {i:'shield',t:'If someone turns threatening',p:["<b>Don't confront.</b> Get to a safe place.","Warn others. <b>Lock and block</b> the door.","Call <b>911</b>, then Security."]},
-  {i:'x',t:'Possible gunfire',p:["<b>Get out</b> if you can. Tell others to come with you <b>as you go</b>.","Can't? <b>Hide</b>: lock, block, lights off, silent.","<b>Fight</b> only as a last resort."],x:["Leave your things.","Leaving belongings is different from a fire alarm, when you grab your keys and coat.","Once you're safe, call 911."]}],
+  {i:'x',t:'Possible gunfire',p:["<b>Get out</b> if you can. <b>Warn others</b>, but don't wait for them.","Can't? <b>Hide</b>: lock, block, lights off, silent.","<b>Fight</b> only as a last resort."],x:["Leave your things.","Leaving belongings is different from a fire alarm, when you grab your keys and coat.","Once you're safe, call 911."]}],
  medical:[
   {i:'phone',t:'Call 911 first',p:["Ask for an <b>ambulance</b>.","Give <b>10230 Jasper Ave</b> (between 102 and 103 St), your <b>name, phone</b> and exact location.","Stay on until the <b>dispatcher hangs up</b>."],x:["Also give your unit.","Put the phone on speaker and follow the dispatcher's instructions, including CPR if they tell you to.","Someone nearby? Ask them to call ESQ Security now for the AED."]},
   {i:'heart',t:'Then call Security',p:()=>["Call <b>780-428-1541</b>. They bring <b>first aid and an AED</b>.",`Your nearest AED: <b>${F().aed}</b>.`,"Hazardous or unknown spill, or people feel ill? <b>911</b>, keep people away, then Security."],x:()=>["Security also holds an elevator and meets paramedics at the street.",`First aid kits near you: ${F().aid}.`]}],

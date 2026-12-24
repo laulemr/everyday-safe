@@ -52,7 +52,7 @@ Run `python3 ../build.py` first; it creates `tests/test.html` (the build with te
 
 - **Brand:** U of A 2025/26 Master Brand. Green `#275D38`, Gold `#F2CD00`, Rich Black `#2B292A`, grey `#595959`, Digital White `#F5F5F5`, coral `#E56A54` only as non-text accent. Fonts Roboto Slab (headings) / Roboto (body). Light theme forced. Corners 8px (6px small). Laura rejected coloured accent stripes — keep secondary colours out except progress-state bars.
 - **Images:** flat illustration style, U of A palette, off-white bg ~#EEEFE7/#F8F4EC. Lesson image frame = 2:1, `object-fit:contain`, never cropped; pad sides with matching background. Unit cards use `img/uN-scene.webp`.
-- **Pedagogy:** lessons follow patterns Demonstrate→Guide→Apply, Explore→Locate→Retrieve, Compare→Explain→Transfer, Problem→Model→Solve, Observe→Interpret→Respond, Retrieve→Feedback→Reapply (Keep Ready). Feedback shows the **consequence** of the choice, not just right/wrong. Wrong answers requeue a new situation (max 2).
+- **Pedagogy:** lessons follow patterns Demonstrate→Guide→Apply, Explore→Locate→Retrieve, Compare→Explain→Transfer, Problem→Model→Solve, Observe→Interpret→Respond, Retrieve→Feedback→Reapply (Keep Ready). Feedback shows what the guidance says, and on 24 questions a "What can happen" line taken from a source document. Wrong answers requeue a new situation (max 2).
 - **Branching stories:** weaker choice = gold warning ("Careful. What happens:"), strongest = green.
 - **Order questions** may include distractor tiles; Submit unlocks once enough tiles are placed; extra tiles count as wrong.
 - **Progress:** saved automatically (localStorage key `esq-ready-v2`; synced to the user's claude.ai account when available). Home shows "Welcome back · Pick up where you left off"; reopening a half-done lesson asks Continue / Start over. Full reset is More → Start over. Progress codes start `ESQ2.` (kept for compatibility).
@@ -779,7 +779,6 @@ Source list: project doc `claude/revision-preguntas-feedback.md` (59 items). App
 - **New option flag `mid`** (bank options and built-in options): the option works, but another is stronger. It shows "That works" and "An even stronger move", counts as right, and is not repeated. Used in `care-24`, `psych-15`, `psych-27`, `psych-39`, lesson 2.1 (Floor Warden) and 5.1 (phone a friend).
 - **`hunt`** (set by `toItem` for `hotspot`): "You found them all." replaces `miss_fb` when every answer is right.
 - Feedback no longer starts with "Right.", "Correct.", "Yes." or a redundant "No.". Keep it that way: the screen already says it.
-- `CONSEQ` and `CQM` are keyed by exact option text. Change an option, change its key.
 - Dialogues: the right answer is no longer the longest one. Two-option questions in the lessons have a third, believable option.
 - `hazmgmt-13` left the 2.2 flow (still in the bank). `alerts-07` moved to 3.5; `late-04` and `late-05` moved to 5.1.
 - The review view appends the whole bank pool after each lesson. Learners do not see those questions in the lesson, so repetition there is not real.
@@ -836,3 +835,7 @@ She is going through the rows that are partly stated, apply a general rule, disa
 ## Rise 360 package
 
 `python3 build_rise.py` (after `build.py`) writes `dist/everyday-safe-rise.zip` for a Rise code block (Code > Upload project). `index.html` is a fixed-height frame around `app.html`, the whole app with its fonts; pictures are in `img/`. The app's own SCORM connection is off in this package because Rise reports to the LMS. The block sends Rise's `complete` message when the final challenge is passed (80% or more). Rise does not receive scores or lesson progress, and progress is kept in the learner's browser only. Rebuild and upload the ZIP again after each change to the app.
+
+## What can happen (2026-12-24)
+
+24 questions show a "What can happen" card under the feedback, for right and wrong answers. Each line is a result stated in a source document: 13 from official texts and transcriptions, 11 from the Psychologically Safe Workplaces summary, which is a paraphrase. The exact quotes are in the Trace sheet. Bank questions carry the line in `con` (data/bank.json); lesson questions carry `con` in the step. Only add one when a source states the result, and don't repeat the feedback.

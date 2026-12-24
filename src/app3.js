@@ -33,7 +33,7 @@ const topicName=id=>{const t=BANK&&BANK.topics.find(x=>x.id===id); return t?t.na
 const weekTheme=()=>BANK&&BANK.weeks.length?BANK.weeks[WEEK()%BANK.weeks.length]:null;
 const epiOf=()=>EPIS[WEEK()%EPIS.length];
 
-function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier};
+function toItem(q){const b={bid:q.id,q:escR(q.q),tier:q.tier}; if(q.con) b.con=escR(q.con); /* "What can happen": a result stated in a source document */
   if(Array.isArray(q.img)&&q.img[0]){QIMG['bank-'+q.id]=q.img; b.img='bank-'+q.id;} // optional question image from bank.json: "img":["img/file.webp","alt text"]
   const f=q.format;
   if(!f) return Object.assign(b,{type:q.type==='multi'?'multi':'choice',opts:shuffle(q.opts).map(o=>({t:escR(o.t),ok:o.ok?1:0,mid:o.mid?1:0,fb:escR(o.fb||'')})),fb:escR(q.fb||'')});
@@ -144,7 +144,7 @@ function resolve(r){const it=PL.q[PL.view]; if(PL.res[PL.view]) return;
   PL.total=PL.q.length; setBar();
   const box=PL.cur.el; const old=$('.fb',box); if(old) old.remove();
   const title=r.title||(ok?'Good call':"There's a stronger move");
-  box.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'no'}" role="status" tabindex="-1"><div class="fbh"><span class="fbi">${ok?ic('check',22,3):'<b aria-hidden="true" style="font:700 22px var(--serif)">!</b>'}</span><div><p class="fbt">${title}</p>${r.sub?`<p class="fbs">${r.sub}</p>`:''}</div></div><div class="fbb">${r.body||''}${!ok&&PL.kind==='lesson'&&(it._n||0)<2?'<p class="muted small">You\'ll get another situation like this before the lesson ends.</p>':''}</div></div>`);
+  box.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'no'}" role="status" tabindex="-1"><div class="fbh"><span class="fbi">${ok?ic('check',22,3):'<b aria-hidden="true" style="font:700 22px var(--serif)">!</b>'}</span><div><p class="fbt">${title}</p>${r.sub?`<p class="fbs">${r.sub}</p>`:''}</div></div><div class="fbb">${r.body||''}${it.con?`<div class="cq con"><p class="lab">What can happen</p><p>${it.con}</p></div>`:''}${!ok&&PL.kind==='lesson'&&(it._n||0)<2?'<p class="muted small">You\'ll get another situation like this before the lesson ends.</p>':''}</div></div>`);
   addReport(box,it); const fb=$('.fb',box); fb.focus({preventScroll:true}); fb.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
   pMain.hidden=false; pMain.disabled=false; pMain.textContent=PL.view>=PL.q.length-1?'Finish':'Next question →'; pPrev.hidden=true; refreshMeta(); saveProg();}
 function addReport(el,it){if(!it||!it.bid) return; const fb=$('.fb',el); if(!fb) return;
