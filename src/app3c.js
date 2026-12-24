@@ -18,8 +18,8 @@ QIMG.sechears=["img/coffee-security-hears.webp","Seated at a desk in an office, 
 STORYIMG.room=['img/care-31-cord-aisle.webp','An empty session room set up with tables, chairs and a projector screen. A power cord runs from a wall outlet across the centre aisle to a laptop on a table.'];
 /* Watch it done pictures, one per step */
 QIMG.l11demo1=["img/l11-demo-1.webp","Under a flashing red alarm light, Monica stands at her desk with her coat over one arm, picking up her keys. Her wallet and phone are on the desk."];
-QIMG.l11demo2=["img/l11-demo-2.webp","Monica walks past closed elevator doors and opens a stairwell door marked with a green stairs sign."];
-QIMG.l11demo3=["img/l11-demo-3.webp","Inside the stairwell, Monica holds the door's push bar down with both hands. The lock beeps, and an hourglass sign shows that she is waiting."];
+QIMG.l11demo2=["img/l11-demo-2.webp","Monica, wearing her coat, has walked past the closed elevator and puts her hand on the push bar of the stairwell door. A green stairs sign is beside the door."];
+QIMG.l11demo3=["img/l11-demo-3.webp","Close view of Monica's two hands holding the push bar of a closed door. The lock above the bar is beeping."];
 QIMG.l11demo4=["img/l11-demo-4.webp","Monica steps out of a ground-floor exit door onto the sidewalk. The stairwell is visible behind her."];
 QIMG.l11demo5=["img/l11-demo-5.webp","Monica walks along a transit station platform toward three colleagues gathered at a green muster point sign."];
 QIMG.l11demo6=["img/l11-demo-6.webp","Monica, wearing her coat, waits on the platform with three colleagues beside the muster point sign. The office tower is in the distance, and a loudspeaker hangs on a post."];
@@ -199,7 +199,7 @@ const L32=()=>[ // situation demonstration + branch
  {type:'story',time:'New situations',title:'More than one kind of threat',text:"The next 3 questions are separate events. First, compare leaving for a fire alarm with leaving because of possible gunfire."},
  {type:'compare',title:'Two reasons to get out',
   a:{k:'Fire alarm',h:'Get out, with your things',pts:['Grab keys, wallet and coat','Nearest stairwell, main floor exit','Wait at the muster point']},
-  b:{k:'Possible gunfire',h:'Get out, hide, fight only as a last resort',pts:["Leave your things, and tell others to come with you as you go",'Can\'t get out? Lock, block, lights off, silent','Once you\'re safe, call 911']},
+  b:{k:'Possible gunfire',h:'Get out, hide, fight only as a last resort',pts:["Leave your things. Warn others, but don't wait for them",'Can\'t get out? Lock, block, lights off, silent','Once you\'re safe, call 911']},
   cue:"Both start with getting out. In a fire you take your coat to the muster point. With a threat you leave everything and get away from the sound."},
  MI('coffee',5),
  Object.assign(BQ('security-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
@@ -235,7 +235,7 @@ const L34=()=>[ // guided software walkthrough
 const L35=()=>[ // contrasting cases
  teachS('u-report',0,1,2),
  {type:'compare',title:'Nobody got hurt. Report it anyway?',
-  a:{k:'Near miss',h:'A box lands where you just stood',pts:['Nobody hurt, nothing damaged','It could have hurt someone, so it is an incident','Tell your supervisor and report it the same day']},
+  a:{k:'Near miss',h:'A box lands where you just stood',pts:['Nobody hurt, nothing damaged','It could have hurt someone, so it is an incident','Tell your supervisor and report it']},
   b:{k:'Damage, no injury',h:'A coat rack tips and cracks a monitor',pts:['Nobody hurt, but something is damaged','Tell your supervisor','Report it on the U of A incident form']},
   cue:"Don't ask \"Was anyone hurt?\" Ask \"Could it have hurt someone, or did it damage something?\" If yes, report it."},
  YTS(UST('u-report'),["Near misses count","Tell your supervisor","Report it, even if nobody was hurt"]),
@@ -309,7 +309,7 @@ const L43=()=>[ // case comparison
  {type:'story',time:'New situation',title:'Now you direct the work',text:"Your manager asks you to lead a small project team for six months."},
  BQ('rights-30'),BQ('rights-11')];
 
-const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const cues=["Most unsafe tasks get fixed here. Refusing is a last resort.","Say it clearly, so you both know the refusal process has started.","HSE helps you and your supervisor through it.","Refusing in good faith is protected.","You know what changed before the work goes ahead.","You can still escalate if the danger remains."];
+const L44=()=>{const S4=QB['rights-f01']?QB['rights-f01'].order.steps:[]; const cues=["Work together to fix it first. Refusing is a last resort.","Say it clearly, so you both know the refusal process has started.","HSE helps you and your supervisor through it.","You can't be threatened with discipline for it either.","You get this report unless the danger is fixed immediately.","You can still escalate if the danger remains."];
  return [
  {type:'model',kicker:'Demonstrate',title:'The swaying shelf: refusing, step by step',text:"A coworker asks you to climb a storage shelving unit that sways when you touch it. A fall could seriously hurt you. Here's the approved process.",
   steps:S4.map((t,k)=>({img:'l44demo'+(k+1),act:escR(t),cue:cues[k]||''})),note:"Never do work you believe is a serious and immediate threat, not even \"just quickly\" while someone holds it steady."},
@@ -339,7 +339,7 @@ const L45=()=>[ // Observe → Interpret → Respond, with repair
  {type:'story',time:'New situations',title:'Other conversations',text:"The next 4 questions are separate situations. Read each one on its own."},
  Object.assign(BQ('psych-f01')||{type:'story',time:'',title:'',text:''},{tag:'Mini story · your choices change what happens'}),
  BQ('psych-23'),
- CH({type:'dialogue',tag:'Repair it',img:'notnow',q:'In a rushed meeting, a teammate started to raise a concern and you said, "Not now." Afterwards, you realize how it landed. What do you say?',
+ CH({type:'dialogue',tag:'Repair it',con:"When people don't feel safe raising concerns, conflicts can escalate.",img:'notnow',q:'In a rushed meeting, a teammate started to raise a concern and you said, "Not now." Afterwards, you realize how it landed. What do you say?',
   opts:[{t:'"Earlier I cut you off, and that wasn\'t fair. Can you tell me what you noticed?"',ok:1,fb:'People should be able to raise concerns without fear.'},
    {t:"Leave it. She'll bring it up again if it matters.",ok:0,fb:'Where trust is broken, mistakes stay hidden.'},
    {t:'"You know how busy those meetings are. Just email me next time."',ok:0,fb:"People should be able to raise concerns without fear."}]}),
@@ -358,7 +358,7 @@ const L46=()=>[ // compare vague vs specific, then revise
   cue:"Too much work and unclear expectations are workplace stressors. Ask early, and be specific."},
  YT('After the kickoff','A new module',"A project kickoff just ended, and you have part of a new onboarding module to do.",["Name the tasks and the time","Agree on priorities","Unsure? Ask"],1),
  BQ('psych-24'),BQ('psych-36'),
- CH({type:'dialogue',tag:'Revise it',img:'draftmsg',q:'You drafted this message to your lead: "I can\'t keep up with everything." Which version would you send instead?',
+ CH({type:'dialogue',tag:'Revise it',con:"When the workload is manageable, people get more done and go home with energy left.",img:'draftmsg',q:'You drafted this message to your lead: "I can\'t keep up with everything." Which version would you send instead?',
   opts:[{t:'"I have three deadlines this week and time for two. Could the usage report move to next week?"',ok:1,fb:'Agree on priorities, and check that the tasks fit the time available.'},
    {t:'"I\'m really overwhelmed lately."',ok:0,fb:'Agree on priorities with your lead.'},
    {t:'Send nothing, and work evenings until it\'s done.',ok:0,fb:'Fatigue is a hazard too. Agree on priorities with your lead.'}]}),
@@ -385,7 +385,7 @@ const L51=()=>[ // scenario planning + decision branch
    {img:'l51demo2',act:"Tells their supervisor they're working alone tonight.",cue:"Working alone is a hazard, so your supervisor should know."},
    {img:'l51demo3',act:'If plans change, calls Security to update the time.',cue:"Tell Security whenever your plans change."},
    {img:'l51demo4',act:'Books a Safe Walk through Security for the walk to the car.',cue:"It's a free escort within two blocks. Book about an hour ahead if you can."},
-   {img:'l51demo5',act:"If the alarm sounds, gets out, then tells Security they're out.",cue:"Otherwise responders may search the building for you."}]},
+   {img:'l51demo5',act:"If the alarm sounds, gets out, then tells Security they're out.",cue:"Otherwise responders will assume you're still inside and need help."}]},
  YTS(MI('late',0),["Check in with Security","Tell your supervisor","Plans change? Call Security","After an alarm, tell Security you're out"]),
  MI('late',1),MI('late',2),MI('late',3),MI('late',4),
  {type:'story',time:'New situations',title:'Other evenings',text:"The next 5 questions are separate events on different evenings."},

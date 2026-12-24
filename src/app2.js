@@ -27,7 +27,7 @@ const LESSONS=[
  {id:'3-2',u:3,title:'The coffee code',goal:'Get Security without saying so, and stay safe.',icon:'coffee',m:'coffee',bank:['security-f01'],mis:'save'},
  {id:'3-3',u:3,title:'Calls and packages',goal:'Handle a threatening call or a suspicious package.',icon:'phone',m:'threats',bank:['threats-f01','mix-f01']},
  {id:'3-4',u:3,title:'Alerts',goal:'Make sure emergency alerts reach you.',icon:'bell',m:'alerts',bank:['alerts-f01'],mis:'alertus'},
- {id:'3-5',u:3,title:'Near misses count',goal:'Report a near miss the same day.',icon:'book',cards:[['u-report',0],['u-report',1]],worked:'u-report',story:'u-report',bank:['incidents-f01'],n:2},
+ {id:'3-5',u:3,title:'Near misses count',goal:'Report a near miss.',icon:'book',cards:[['u-report',0],['u-report',1]],worked:'u-report',story:'u-report',bank:['incidents-f01'],n:2},
  {id:'3-6',u:3,title:'Respond, report, recover',goal:'Know the order after an incident.',icon:'book',cards:[['u-report',2],['u-report',3]],bank:['incidents-f02'],n:3},
  {id:'4-1',u:4,title:"Safety is everyone's job",goal:'Stop unsafe work and alert a colleague right away.',icon:'heart',cards:[['u-care',0],['u-care',1],['u-care',2]],worked:'u-care',story:'u-care',n:4},
  {id:'4-2',u:4,title:'Come as you are',goal:'Help make the team a place where no one has to mask who they are.',icon:'heart',cards:[['u-care',3]],bank:['care-22','care-23','care-24'],n:1},
